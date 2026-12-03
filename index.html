@@ -83,7 +83,7 @@ img{display:block}
 .btn-turma img{width:22px;height:22px;border-radius:50%}
 .btn-turma:hover{color:var(--text)}
 
-main{flex:1;position:relative;padding:0 18px calc(84px + env(safe-area-inset-bottom,0px));}
+main{flex:1;position:relative;padding:0 18px calc(100px + env(safe-area-inset-bottom,0px));}
 
 /* ---------- abas: barra flutuante (estilo Instagram) ----------
    Pílula de vidro presa no rodapé, por cima do conteúdo. Uma bolha
@@ -590,6 +590,61 @@ tr.fav .linha-time .nm{color:var(--gold)}
 .papel{font-size:10px;font-weight:800;color:#0A1014;background:var(--gold);border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
 .podio .sub4{font-size:11px;color:var(--faint);margin-left:auto}
 .sem-link{cursor:default}
+/* Escudos: inteiros, sem corte em círculo, todos na mesma caixa
+   (como no 365Scores). As imagens já vêm sem fundo e centralizadas. */
+img[src*="escudos/"]{border-radius:0!important;object-fit:contain;background:none}
+.tab[aria-selected="true"] .escudo-aba{box-shadow:none!important;filter:drop-shadow(0 0 3px rgba(197,155,71,.7))}
+
+/* ---------- aba A Copa (inspirada no 365Scores) ---------- */
+.copa-topo{display:flex;flex-direction:column;align-items:center;padding:14px 0 4px;position:relative}
+.copa-topo img{width:84px;height:84px}
+.copa-topo h1{font-size:18px;font-weight:700;margin:8px 0 0;letter-spacing:-.01em}
+.copa-topo .ed{font-size:12.5px;color:var(--muted);margin-top:2px}
+.copa-topo .acoes{position:absolute;right:0;top:12px;display:flex;gap:6px}
+.copa-topo .acoes a{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;color:var(--text)}
+.copa-topo .acoes svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+.abas-copa{display:grid;grid-template-columns:1fr 1fr;margin:12px -18px 0;border-bottom:1px solid var(--line-solid)}
+.abas-copa button{padding:11px 0 10px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);border-bottom:2px solid transparent;margin-bottom:-1px}
+.abas-copa button[aria-pressed="true"]{color:var(--text);border-bottom-color:var(--gold)}
+.ccard{background:var(--surface);border:1px solid var(--line-solid);border-radius:14px;margin-top:12px;overflow:hidden}
+.ccard>h3{margin:0;padding:12px 14px 10px;font-size:13.5px;font-weight:700;border-bottom:1px solid var(--line-solid)}
+.ccard .rodape{display:block;width:100%;padding:11px;text-align:center;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line-solid)}
+.det-topo{display:grid;grid-template-columns:1fr 1px 1fr;padding:16px 8px 12px;align-items:start}
+.det-topo .sep{background:var(--line-solid);align-self:stretch}
+.det-time{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;cursor:pointer}
+.det-time img{width:44px;height:44px}
+.det-time .nm{font-size:14px;font-weight:600;line-height:1.2}
+.det-time .k{font-size:11.5px;color:var(--faint)}
+.det-nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-solid);padding:12px 6px}
+.det-nums div{text-align:center}
+.det-nums .v{font-size:15px;font-weight:700}
+.det-nums .k{font-size:11.5px;color:var(--faint);margin-top:1px}
+.mini-tab{width:100%;border-collapse:collapse;font-size:13px}
+.mini-tab th{font-size:11px;color:var(--faint);font-weight:600;text-align:center;padding:9px 6px 6px}
+.mini-tab th:first-child{text-align:left;padding-left:14px}
+.mini-tab td{padding:8px 6px;text-align:center;border-top:1px solid var(--line-solid);font-variant-numeric:tabular-nums}
+.mini-tab td:first-child{text-align:left;padding-left:14px}
+.mini-tab .t{display:flex;align-items:center;gap:9px}
+.mini-tab .t img{width:22px;height:22px}
+.mini-tab .pos{width:14px;color:var(--faint);font-size:12px}
+.mini-tab tr.q td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+.top3{display:grid;grid-template-columns:repeat(3,1fr);padding:14px 6px}
+.top3 div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.top3 img{width:40px;height:40px}
+.top3 .nm{font-size:12.5px;font-weight:600;line-height:1.2}
+.top3 .v{font-size:18px;font-weight:800;color:var(--gold)}
+.patro-lista{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line-solid)}
+.patro-lista a{background:var(--surface);display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px;text-decoration:none;color:var(--muted);font-size:12px;font-weight:600}
+.patro-lista img{height:54px;width:100%;object-fit:contain;border-radius:8px}
+.hist{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid var(--line-solid);font-size:13.5px}
+.hist:first-of-type{border-top:none}
+.hist .ed{color:var(--faint);font-size:12px;width:62px}
+.hist img{width:24px;height:24px}
+.regra{display:flex;gap:12px;padding:12px 14px;border-top:1px solid var(--line-solid)}
+.regra:first-of-type{border-top:none}
+.regra .ic{flex:none;width:30px;height:30px;border-radius:9px;background:var(--red-soft);display:grid;place-items:center;font-size:15px}
+.regra b{display:block;font-size:13.5px;margin-bottom:2px}
+.regra span{font-size:12.5px;color:var(--muted);line-height:1.4}
 </style>
 </head>
 <body>
@@ -605,7 +660,7 @@ tr.fav .linha-time .nm{color:var(--gold)}
 
 <div class="shell">
   <header class="topbar">
-    <img class="marca" src="escudos/meller.png" alt="Meller Cup" width="26" height="26">
+    <img class="marca" src="escudos/meller-sem-fundo.png" alt="Meller Cup" width="26" height="26">
     <h1 class="wordmark">MELLER <em>CUP</em></h1>
     <span class="topbar-spacer"></span>
     <button class="btn-turma" id="btn-turma" hidden></button>
@@ -863,6 +918,7 @@ let reais = [];
 let ELENCOS = {};   // nomes já usados por time, para virarem atalho no admin
 let aba = "jogos";
 let faseView = "grupos";
+let copaAba = "temporada";   // aba dentro de A Copa: temporada | regras
 let perfilAba = "geral";   // aba dentro do perfil do time: geral | elenco
 let anoView = EDICAO_ATUAL;
 let telaTime = null;
@@ -1790,32 +1846,100 @@ function faixaPatrocinio(){
 }
 
 function viewCopa(){
-  return `<div class="info-hero">
-      <img src="escudos/meller.png" alt="Meller Cup">
-      <h1>MELLER <em>CUP</em></h1>
-      <p>3ª edição · Futebol suíço (7 na linha + goleiro)</p>
-    </div>
-    <div class="info-cards">
-      <div class="info-card"><div class="k">Data</div><div class="v">Sáb, 5 de dezembro</div><div class="s">Chegada 07:20 · 1º jogo 08:00</div></div>
-      <div class="info-card"><div class="k">Local</div><div class="v">Arena Ferrari</div><div class="s">Estr. João Batista de Campos, 272 — Pq. Ind. Bandeirantes</div></div>
-      <div class="info-card"><div class="k">Formato</div><div class="v">8 times · 2 grupos</div><div class="s">2 primeiros de cada grupo vão à semi</div></div>
-      <div class="info-card"><div class="k">Duração</div><div class="v">2 × 17 min</div><div class="s">Final: 2 × 19 min</div></div>
-    </div>
-    <a class="btn-insta" href="https://instagram.com/${INSTA_COPA}" target="_blank" rel="noopener">${ICONE_INSTA}Siga @${INSTA_COPA}</a>
+  const lista = jogosView();
+  const atual = HALL[0];
+  const campeao = qualquerTime(atual.campeao);
+  /* mais finais disputadas (campeão + vice) entre todas as edições */
+  const finais = {};
+  HALL.forEach(h => [h.campeao, h.vice].forEach(id => finais[id] = (finais[id] || 0) + 1));
+  const titulos = {};
+  HALL.forEach(h => titulos[h.campeao] = (titulos[h.campeao] || 0) + 1);
+  const maisFinais = Object.entries(finais).sort((a,b) => b[1] - a[1])[0];
+  const fund = timeDe("pip");
 
-    <div class="sec">Regras principais</div>
-    <ul class="regras">
-      <li><b>Desempate nos grupos:</b> pontos, confronto direto, saldo, gols pró e disciplina.</li>
-      <li><b>Mata-mata empatado:</b> sem prorrogação — 3 pênaltis por equipe e depois alternados.</li>
-      <li><b>3º lugar:</b> sem jogo. Entre os eliminados nas semis: pontos na fase de grupos, confronto direto e saldo.</li>
-      <li><b>W.O.:</b> 5 minutos de tolerância; depois, 2 a 0 para quem está presente.</li>
-      <li><b>Faltas:</b> a partir da 6ª falta coletiva, tiro livre indireto.</li>
-      <li><b>Cartões:</b> 2 amarelos na fase de grupos ou 1 vermelho = suspensão no jogo seguinte. Amarelos zeram nas semis.</li>
-      <li><b>Substituições:</b> ilimitadas e volantes. Goleiro tem 5 segundos para repor a bola.</li>
-      <li><b>Premiação:</b> troféus e medalhas, artilheiro e melhor goleiro.</li>
-    </ul>
-    ${faixaPatrocinio()}
-    <div class="aviso"><span>Organização: Davi e Daniel Meller.</span></div>`;
+  const topo = `<div class="copa-topo">
+      <div class="acoes"><a href="https://instagram.com/${INSTA_COPA}" target="_blank" rel="noopener" aria-label="Instagram da Meller Cup">${ICONE_INSTA}</a></div>
+      <img src="escudos/meller-sem-fundo.png" alt="Meller Cup">
+      <h1>Meller Cup</h1>
+      <div class="ed">${edNome(EDICAO_ATUAL)} · 2026</div>
+    </div>
+    <div class="abas-copa">
+      <button data-copa="temporada" aria-pressed="${copaAba === "temporada"}">Temporada</button>
+      <button data-copa="regras" aria-pressed="${copaAba === "regras"}">Regras</button>
+    </div>`;
+
+  if (copaAba === "regras") return topo + viewRegras();
+
+  const detalhes = `<div class="ccard"><h3>Detalhes da competição</h3>
+      <div class="det-topo">
+        <div class="det-time" ${timeDe(campeao.id) ? `data-time-perfil="${campeao.id}"` : ""}>
+          <img src="${escudo(campeao.id)}" alt=""><span class="nm">${esc(campeao.nome)}</span><span class="k">Atual campeão</span></div>
+        <span class="sep"></span>
+        <div class="det-time" data-time-perfil="${fund.id}">
+          <img src="${escudo(fund.id)}" alt=""><span class="nm">${esc(fund.nome)}</span><span class="k">Equipe fundadora</span></div>
+      </div>
+      <div class="det-nums">
+        <div><div class="v">Arena Ferrari</div><div class="k">Local</div></div>
+        <div><div class="v">${TIMES.length}</div><div class="k">Times</div></div>
+        <div><div class="v">05/12</div><div class="k">08:00</div></div>
+      </div></div>`;
+
+  const miniGrupo = g => {
+    const ls = classificacao(g, lista);
+    return `<table class="mini-tab"><thead><tr><th>Grupo ${g}</th><th>J</th><th>SG</th><th>P</th></tr></thead><tbody>${
+      ls.map((l, i) => `<tr class="${l.j && i < 2 ? "q" : ""}"><td><span class="t"><span class="pos">${i+1}</span>
+        <img class="esc-link" data-time="${l.time.id}" src="${escudo(l.time.id)}" alt="">${esc(l.time.nome)}</span></td>
+        <td>${l.j}</td><td>${l.gp-l.gc > 0 ? "+" : ""}${l.gp-l.gc}</td><td><b>${l.p}</b></td></tr>`).join("")}</tbody></table>`;
+  };
+  const classif = `<div class="ccard"><h3>Classificação</h3>${miniGrupo("A")}${miniGrupo("B")}
+      <button class="rodape" data-ir-aba="classificacao" data-fase="grupos">Veja a classificação completa</button></div>`;
+
+  const prox = ordenadas(lista).filter(m => !encerrado(m)).slice(0, 2);
+  const ult = ordenadas(lista).filter(encerrado).slice(-2).reverse();
+  const jogosCard = (prox.length || ult.length) ? `<div class="ccard"><h3>${prox.length ? "Próximos jogos" : "Últimos resultados"}</h3>
+      <div class="lista" style="padding:0 10px">${(prox.length ? prox : ult).map(linhaJogo).join("")}</div>
+      <button class="rodape" data-ir-aba="jogos">Todos os jogos</button></div>` : "";
+
+  const gols = artilharia(lista).slice(0, 3);
+  const artil = `<div class="ccard"><h3>Artilharia</h3>${gols.length
+      ? `<div class="top3">${gols.map(g => { const t = timeDe(g.time); return `<div>
+          <img src="${escudo(g.time)}" alt=""><span class="v">${g.gols}</span>
+          <span class="nm">${esc(g.jogador)}</span><span class="k" style="font-size:11px;color:var(--faint)">${esc(t ? t.nome : "")}</span></div>`; }).join("")}</div>`
+      : `<p style="margin:0;padding:16px 14px;color:var(--faint);font-size:13px;text-align:center">Os artilheiros aparecem aqui a partir do primeiro gol.</p>`}
+      <button class="rodape" data-ir-aba="classificacao" data-fase="numeros">Artilharia e cartões</button></div>`;
+
+  const hist = `<div class="ccard"><h3>Campeões</h3>${HALL.map(h => { const t = qualquerTime(h.campeao); return `<div class="hist">
+      <span class="ed">${edNome(h.ano)}</span><img src="${escudo(h.campeao)}" alt=""><span>${esc(t.nome)}</span></div>`; }).join("")}</div>`;
+
+  const patro = `<div class="ccard"><h3>Patrocinadores</h3><div class="patro-lista">${PATROCINADORES.map(p =>
+      `<a href="https://instagram.com/${esc(p.insta)}" target="_blank" rel="noopener"><img src="${esc(p.logo)}" alt="" loading="lazy">${esc(p.nome)}</a>`).join("")}</div></div>`;
+
+  return topo + detalhes + jogosCard + classif + artil + hist + patro
+    + `<p style="text-align:center;color:var(--faint);font-size:12px;margin:18px 0 0">Organização: Davi e Daniel Meller</p>`;
+}
+
+function viewRegras(){
+  const R = (ic, t, d) => `<div class="regra"><span class="ic">${ic}</span><div><b>${t}</b><span>${d}</span></div></div>`;
+  return `<div class="ccard"><h3>Formato</h3>
+      ${R("⚽", "Futebol suíço", "7 na linha + goleiro. 8 times em 2 grupos de 4, todos contra todos no grupo.")}
+      ${R("⏱", "Duração", "2 tempos de 17 min. A final tem 2 tempos de 19 min.")}
+      ${R("🏆", "Classificação", "Os 2 primeiros de cada grupo vão à semifinal: 1º A x 2º B e 1º B x 2º A.")}
+    </div>
+    <div class="ccard"><h3>Desempate</h3>
+      ${R("1", "Na fase de grupos", "Pontos, confronto direto, saldo de gols, gols pró e disciplina (menos vermelhos, depois menos amarelos).")}
+      ${R("🥅", "Mata-mata empatado", "Sem prorrogação: 3 pênaltis por equipe e, persistindo, alternados.")}
+      ${R("🥉", "3º lugar", "Sem jogo. Entre os eliminados nas semis: pontos na fase de grupos, confronto direto e saldo.")}
+    </div>
+    <div class="ccard"><h3>Disciplina e jogo</h3>
+      ${R("🟨", "Cartões", "2 amarelos na fase de grupos ou 1 vermelho = suspensão no jogo seguinte. Amarelos zeram nas semis.")}
+      ${R("🚫", "W.O.", "5 minutos de tolerância; depois, 2 a 0 para quem está presente.")}
+      ${R("✋", "Faltas", "A partir da 6ª falta coletiva, tiro livre indireto.")}
+      ${R("🔄", "Substituições", "Ilimitadas e volantes. Goleiro tem 5 segundos para repor a bola.")}
+    </div>
+    <div class="ccard"><h3>Premiação</h3>
+      ${R("🏅", "Equipes", "Troféus e medalhas para os primeiros colocados.")}
+      ${R("👟", "Individuais", "Artilheiro e melhor goleiro.")}
+    </div>`;
 }
 
 /* ---------- render ---------- */
@@ -1930,6 +2054,9 @@ document.getElementById("main").addEventListener("click", ev => {
   if (ev.target.closest("#btn-voltar")){ voltar(); return; }
 
   /* escudo tem prioridade sobre a linha do jogo */
+  const perfil = ev.target.closest("[data-time-perfil]");
+  if (perfil){ navegar({aba:"meutime", telaTime:perfil.dataset.timePerfil}); return; }
+
   const escudoAlvo = ev.target.closest(".esc-link");
   if (escudoAlvo){
     ev.stopPropagation();
@@ -1939,6 +2066,11 @@ document.getElementById("main").addEventListener("click", ev => {
 
   const seg = ev.target.closest(".seg[data-fase]");
   if (seg){ faseView = seg.dataset.fase; render(); return; }
+
+  const abaCopa = ev.target.closest("[data-copa]");
+  if (abaCopa){ copaAba = abaCopa.dataset.copa; window.scrollTo(0, 0); render(); return; }
+  const irAba = ev.target.closest("[data-ir-aba]");
+  if (irAba){ faseView = irAba.dataset.fase || faseView; abrirAba(irAba.dataset.irAba); return; }
 
   const segPerfil = ev.target.closest(".seg[data-perfil]");
   if (segPerfil){ perfilAba = segPerfil.dataset.perfil; render(); return; }
