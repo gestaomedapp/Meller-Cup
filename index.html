@@ -711,6 +711,68 @@ img[src*="escudos/"]{border-radius:0!important;object-fit:contain;background:non
 .mm-meio .trofeu{width:22px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.4}
 .mm-final .mm-pl{font-size:26px}
 .mm-campeao{text-align:center;color:var(--gold);font-size:13px;font-weight:700;margin-top:10px}
+/* ---------- admin (lançar placares) ---------- */
+.adm-prog{margin:4px 0 6px;font-size:12.5px;color:var(--muted)}
+.adm-prog b{color:var(--text)}
+.adm-prog .barra{height:5px;border-radius:9px;background:var(--line-solid);margin-top:6px;overflow:hidden}
+.adm-prog .barra i{display:block;height:100%;background:var(--gold)}
+.adm-jogo{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;
+  background:var(--surface);border:1px solid var(--line-solid);border-radius:14px;padding:10px 8px;margin-top:8px;text-align:center}
+.adm-jogo.prox{border-color:rgba(197,155,71,.55);box-shadow:0 0 0 3px rgba(197,155,71,.1)}
+.adm-eq{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.adm-eq img,.adm-eq .sem-escudo{width:34px;height:34px}
+.adm-eq b{font-size:12.5px}
+.adm-eq small{font-size:9.5px;color:var(--laranja);text-transform:uppercase}
+.adm-eq.indef b{font-weight:500;color:var(--faint);font-size:11.5px}
+.adm-meio{display:flex;flex-direction:column;align-items:center;min-width:78px}
+.adm-meio .pl{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.adm-meio .hr{font-size:18px;font-weight:700;color:var(--muted)}
+.adm-meio small{font-size:10.5px;color:var(--faint)}
+.adm-meio .st{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);font-weight:700;margin-top:2px}
+.adm-jogo.fim .st{color:var(--gold)}
+.adm-jogo.prox .st{color:#3FCB7A}
+.stepper{gap:16px!important}
+.stepper button{width:44px!important;height:44px!important;font-size:22px!important}
+.stepper .n{font-size:34px!important;min-width:34px}
+.adm-st{text-align:center;font-size:12px;font-weight:700;margin-top:12px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
+.adm-st.ok{color:#3FCB7A}.adm-st.sujo{color:var(--laranja)}
+.adm-pen{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.adm-pen>div{display:flex;flex-direction:column;align-items:center;background:var(--surface);border:1px solid var(--line-solid);border-radius:12px;padding:8px}
+.adm-pen span{font-weight:700;font-size:13px}
+.adm-lancar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.adm-acoes{display:flex;flex-direction:column;gap:8px}
+.adm-acoes button{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:12px;
+  background:var(--surface);border:1px solid var(--line-solid);font-weight:700;font-size:14px}
+.adm-acoes button:active{background:var(--red-soft);border-color:var(--gold)}
+.adm-acoes .bola svg,.adm-ev .bola svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.adm-acoes .bola,.adm-ev .bola{display:inline-grid;place-items:center;background:none;border:none;width:auto;height:auto}
+.adm-evs{display:flex;flex-direction:column;gap:6px}
+.adm-ev{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line-solid);border-radius:10px;padding:7px 8px;width:82%}
+.adm-ev.dir{align-self:flex-end;flex-direction:row-reverse;text-align:right}
+.adm-ev .nm{flex:1;font-size:13.5px;font-weight:600}
+.adm-ev .ic .bola svg{width:16px;height:16px}
+.adm-ev .tirar{width:28px;height:28px;border-radius:50%;color:var(--faint);font-size:18px}
+.adm-vazio{margin:0;padding:14px;text-align:center;color:var(--faint);font-size:13px;border:1px dashed var(--line-solid);border-radius:12px}
+.adm-salvar-fixo{position:sticky;bottom:0;padding:14px 0 calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 30%);margin-top:10px;z-index:5}
+.adm-salvar-fixo .btn{margin:0}
+.adm-painel-fundo{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60}
+.adm-painel{position:fixed;left:0;right:0;bottom:0;z-index:61;max-width:460px;margin:0 auto;max-height:78vh;overflow-y:auto;
+  background:var(--surface);border-radius:20px 20px 0 0;border:1px solid var(--line-solid);padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.adm-painel .cab{display:flex;align-items:center;gap:10px}
+.adm-painel .cab img{width:32px;height:32px}
+.adm-painel .cab b{flex:1;font-size:15px}
+.adm-painel .x{width:34px;height:34px;border-radius:50%;font-size:22px;color:var(--muted)}
+.adm-painel .dica{font-size:12px;color:var(--faint);margin:12px 0 8px}
+.adm-cor{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.adm-cor button{height:42px;border-radius:10px;border:1px solid var(--line-solid);font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+.adm-cor button[aria-pressed="true"]{border-color:var(--gold);background:var(--red-soft)}
+.adm-nomes{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.adm-nomes button{text-align:left;padding:11px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line-solid);font-size:13px;font-weight:600;line-height:1.25}
+.adm-nomes button:active{border-color:var(--gold)}
+.adm-outro{display:flex;gap:8px;margin-top:10px}
+.adm-outro input{flex:1;height:42px;border-radius:10px;border:1px solid var(--line-solid);background:var(--bg);color:var(--text);padding:0 12px;font:inherit}
+.adm-outro button{padding:0 16px;border-radius:10px;background:var(--gold);color:#0A1014;font-weight:800}
+.adm-sem-autor{width:100%;margin-top:10px;height:40px;border-radius:10px;border:1px dashed var(--line-solid);color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
@@ -1003,7 +1065,9 @@ let modoAdmin = false;
 let admJogo = null;      // id do jogo aberto para edição
 let admAviso = null;     // {tipo, texto}
 let admSalvando = false;
-let admConfirmaLimpar = false;   // "Limpar o mata-mata" pede dois toques
+let admConfirmaLimpar = false;
+let admPainel = null;     // {tipo:"gol"|"cartao", lado:"casa"|"fora", cor:"amarelo"|"vermelho"}
+let admSujo = false;      // há mudança no jogo aberto que ainda não foi salva   // "Limpar o mata-mata" pede dois toques
 
 try { favorita = localStorage.getItem(CHAVE) || null; } catch (e) {}
 if (favorita && !timeDe(favorita)) favorita = null;
@@ -2002,6 +2066,7 @@ function render(){
   document.getElementById("tabbar").hidden = modoAdmin;
   if (modoAdmin){
     document.getElementById("onboarding").hidden = true;
+    document.getElementById("btn-turma").hidden = true;
     main.innerHTML = viewAdmin();
     return;
   }
@@ -2327,22 +2392,29 @@ function viewAdminLista(){
   let html = cabecalhoAdmin("Lançar resultados");
   if (admAviso) html += `<div class="aviso-adm ${admAviso.tipo}">${admAviso.texto}</div>`;
 
+  const feitos = lista.filter(encerrado).length;
+  const iProx = lista.findIndex(m => !encerrado(m));
+  html += `<div class="adm-prog"><div><b>${feitos}</b> de ${lista.length} jogos lançados</div>
+    <div class="barra"><i style="width:${Math.round(feitos / lista.length * 100)}%"></i></div></div>`;
+
   let faseAtual = null;
-  lista.forEach(m => {
+  lista.forEach((m, idx) => {
     const rot = m.fase === "grupos" ? "Rodada " + (m.rodada || "?") : faseNome(m.fase);
     if (rot !== faseAtual){ faseAtual = rot; html += `<div class="rodada">${esc(rot)}</div>`; }
     /* o jogo continua sendo o cru; só os NOMES vêm da versão resolvida */
     const r = resolvidos.get(m) || m;
     const c = timeDe(r.casa), f = timeDe(r.fora);
     const [pc, pf] = placar(m);
-    const nome = (t, rotulo, previa) => t
-      ? esc(t.turma) + (previa ? ` <span class="quando">(prévia)</span>` : "")
-      : esc(criterioCurto(rotulo) || "?");
-    html += `<button class="adm-item" data-adm-jogo="${esc(chaveJogo(m))}">
-      <span class="quem">${nome(c, m.casaRotulo, r.previaCasa)} × ${nome(f, m.foraRotulo, r.previaFora)}
-        <span class="quando" style="display:block">${esc(hora(m.dataHora))} · ${esc(m.local || "")}</span></span>
-      <span class="est ${encerrado(m) ? "pronto" : "aberto"}">${
-        encerrado(m) ? `${pc}-${pf}` : "a jogar"}</span>
+    const fim = encerrado(m);
+    const lado = (t, rotulo, previa) => t
+      ? `<span class="adm-eq"><img src="${escudo(t.id)}" alt=""><b>${esc(t.turma)}</b>${previa ? `<small>prévia</small>` : ""}</span>`
+      : `<span class="adm-eq indef"><span class="sem-escudo"></span><b>${esc(criterioCurto(rotulo) || "?")}</b></span>`;
+    const pen = fim && m.penaltisCasa != null && pc === pf ? `<small>(${m.penaltisCasa}-${m.penaltisFora} pên.)</small>` : "";
+    html += `<button class="adm-jogo${fim ? " fim" : ""}${idx === iProx ? " prox" : ""}" data-adm-jogo="${esc(chaveJogo(m))}">
+      ${lado(c, m.casaRotulo, r.previaCasa)}
+      <span class="adm-meio">${fim ? `<span class="pl">${pc} - ${pf}</span>${pen}` : `<span class="hr">${esc(hora(m.dataHora))}</span>`}
+        <span class="st">${fim ? "Encerrado" : idx === iProx ? "Próximo" : esc(m.local || "")}</span></span>
+      ${lado(f, m.foraRotulo, r.previaFora)}
     </button>`;
   });
   /* Atalho de manutenção: devolve todos os jogos do mata-mata ao cálculo.
@@ -2452,73 +2524,62 @@ function viewAdminJogo(){
   }
 
   if (c && f){
-    html += `<p class="campo dica" style="margin-top:12px;text-align:center">
-        ${fim ? "Publicado como encerrado." : "O placar entra no app assim que você mexer no + ou no −, ou lançar um gol abaixo."}
-      </p>
+    const eventos = [
+      ...gols.map((g, i) => ({k:"gol", i, time:g.time, nome:g.jogador || "Sem autor"})),
+      ...cartoes.map((k, i) => ({k:k.tipo === "vermelho" ? "vermelho" : "amarelo", i, time:k.time, nome:k.jogador || "Jogador"})),
+    ];
+    const ic = k => k === "gol" ? ICONE_BOLA : `<i class="cartao-ic ${k}"></i>`;
+    const listaEv = eventos.length ? eventos.map(e => {
+      const doCasa = e.time === m.casa;
+      return `<div class="adm-ev ${doCasa ? "esq" : "dir"}">
+        <span class="ic">${ic(e.k)}</span><span class="nm">${esc(e.nome)}</span>
+        <button class="tirar" ${e.k === "gol" ? `data-adm-tirar="${e.i}"` : `data-adm-tirar-cartao="${e.i}"`} aria-label="Remover">×</button>
+      </div>`;
+    }).join("") : `<p class="adm-vazio">Nenhum gol ou cartão lançado.${(gc + gf) ? " O placar acima já vale mesmo sem autor." : ""}</p>`;
 
-      <div class="rodada" style="margin-top:22px">Gols</div>
-      ${gols.length ? gols.map((g, i) => {
-        const t = timeDe(g.time);
-        return `<div class="gol-linha">
-          ${t ? `<img src="${escudo(t.id)}" alt="" width="22" height="22">` : ""}
-          <span class="txt"><span class="a">${esc(g.jogador || "Sem autor")}</span>
-            ${g.assistencia ? `<span class="b">assistência de ${esc(g.assistencia)}</span>` : ""}</span>
-          <button class="tirar" data-adm-tirar="${i}" aria-label="Remover gol">×</button>
+    const botoes = lado => `<div class="adm-acoes">
+        <button data-adm-painel="gol|${lado}">${ICONE_BOLA}Gol</button>
+        <button data-adm-painel="cartao|${lado}"><i class="cartao-ic amarelo"></i><i class="cartao-ic vermelho" style="margin-left:-4px"></i>Cartão</button>
+      </div>`;
+
+    let painel = "";
+    if (admPainel){
+      const t = admPainel.lado === "casa" ? c : f;
+      const nomes = nomesDoTime(t.id);
+      const gol = admPainel.tipo === "gol";
+      painel = `<div class="adm-painel-fundo" data-adm-fechar-painel></div>
+        <div class="adm-painel">
+          <div class="cab"><img src="${escudo(t.id)}" alt=""><b>${gol ? "Gol do " : "Cartão para "}${esc(t.nome)}</b>
+            <button class="x" data-adm-fechar-painel aria-label="Fechar">×</button></div>
+          ${gol ? "" : `<div class="adm-cor">
+            <button data-adm-cor="amarelo" aria-pressed="${admPainel.cor !== "vermelho"}"><i class="cartao-ic amarelo"></i>Amarelo</button>
+            <button data-adm-cor="vermelho" aria-pressed="${admPainel.cor === "vermelho"}"><i class="cartao-ic vermelho"></i>Vermelho</button></div>`}
+          <p class="dica">${gol ? "Toque em quem marcou:" : "Toque no jogador:"}</p>
+          <div class="adm-nomes">${nomes.map(n => `<button data-adm-escolhe="${esc(n)}">${esc(n)}</button>`).join("")}</div>
+          <div class="adm-outro"><input id="adm-outro" placeholder="Outro nome" autocapitalize="words">
+            <button data-adm-escolhe-outro>OK</button></div>
+          ${gol ? `<button class="adm-sem-autor" data-adm-escolhe="">Gol sem autor definido</button>` : ""}
         </div>`;
-      }).join("") : `<p class="campo dica" style="margin-top:8px">Nenhum gol lançado. Se não quiser registrar quem marcou, basta usar os botões de + e − no placar.</p>`}
+    }
 
-      ${[["casa", c], ["fora", f]].map(([lado, t]) => {
-        const nomes = nomesDoTime(t.id);
-        /* com elenco: lista suspensa, e "Outro" abre o campo de digitar —
-           jogador não cadastrado nunca fica de fora.
-           sem elenco: campo livre, como antes. */
-        const entrada = nomes.length
-          ? `<select id="adm-sel-${lado}" data-adm-sel="${lado}">
-               <option value="">— quem marcou —</option>
-               ${nomes.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("")}
-               <option value="__outro__">Outro — digitar o nome</option>
-             </select>
-             <input id="adm-nome-${lado}" placeholder="Nome do jogador"
-                    style="margin-top:8px" autocapitalize="words" hidden>`
-          : `<input id="adm-nome-${lado}" placeholder="Quem marcou" autocapitalize="words">`;
-        return `<div class="campo">
-          <label>Gol do ${esc(t.nome)}</label>
-          ${entrada}
-          <button class="btn secundario" data-adm-add="${lado}" style="margin-top:10px">Adicionar gol</button>
-        </div>`;
-      }).join("")}
-
-      ${m.fase !== "grupos" && gc === gf && fim ? `<div class="rodada" style="margin-top:22px">Pênaltis</div>
-        <div style="display:flex;gap:14px">${[["casa", c, m.penaltisCasa], ["fora", f, m.penaltisFora]].map(([lado, t, n]) =>
-          `<div class="lado-edit"><div class="nm">${esc(t.nome)}</div><div class="stepper">
+    html += `<div class="adm-st ${admSujo ? "sujo" : fim ? "ok" : ""}">${
+        admSujo ? "Alterações ainda não salvas" : fim ? "Resultado publicado" : "Jogo ainda não lançado"}</div>
+      ${m.fase !== "grupos" && gc === gf && fim ? `<div class="rodada" style="margin-top:18px">Pênaltis</div>
+        <div class="adm-pen">${[["casa", c, m.penaltisCasa], ["fora", f, m.penaltisFora]].map(([lado, t, n]) =>
+          `<div><span>${esc(t.turma)}</span><div class="stepper">
             <button data-adm-pen="-${lado}" aria-label="Tirar">−</button><span class="n">${Number(n) || 0}</span>
             <button data-adm-pen="+${lado}" aria-label="Somar">+</button></div></div>`).join("")}</div>` : ""}
 
-      <div class="rodada" style="margin-top:22px">Cartões</div>
-      ${cartoes.length ? cartoes.map((k, i) => {
-        const t = timeDe(k.time);
-        return `<div class="gol-linha">
-          ${t ? `<img src="${escudo(t.id)}" alt="" width="22" height="22">` : ""}
-          <span class="txt"><span class="a"><i class="cartao-ic ${k.tipo === "vermelho" ? "vermelho" : "amarelo"}"></i> ${esc(k.jogador || "Sem nome")}</span></span>
-          <button class="tirar" data-adm-tirar-cartao="${i}" aria-label="Remover cartão">×</button>
-        </div>`;
-      }).join("") : `<p class="campo dica" style="margin-top:8px">Nenhum cartão lançado.</p>`}
-      ${[["casa", c], ["fora", f]].map(([lado, t]) => `<div class="campo">
-          <label>Cartão para ${esc(t.nome)}</label>
-          <select id="adm-cart-${lado}">
-            <option value="">— jogador —</option>
-            ${nomesDoTime(t.id).map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("")}
-          </select>
-          <div style="display:flex;gap:8px;margin-top:10px">
-            <button class="btn secundario" data-adm-cartao="${lado}|amarelo" style="margin:0"><i class="cartao-ic amarelo"></i> Amarelo</button>
-            <button class="btn secundario" data-adm-cartao="${lado}|vermelho" style="margin:0"><i class="cartao-ic vermelho"></i> Vermelho</button>
-          </div></div>`).join("")}
-
+      <div class="adm-lancar">${botoes("casa")}${botoes("fora")}</div>
+      <div class="rodada" style="margin-top:20px">Lances do jogo</div>
+      <div class="adm-evs">${listaEv}</div>
       ${gols.length > gc + gf ? `<div class="aviso-adm">Há mais gols lançados do que o placar indica. O placar manda: confira os números acima.</div>` : ""}
 
-      <button class="btn" id="adm-salvar" ${admSalvando ? "disabled" : ""}>${admSalvando ? "Salvando…" : "Salvar no app"}</button>
       ${fim || m.golsCasa != null || m.golsFora != null || gols.length
-        ? `<button class="btn secundario" id="adm-reabrir">Voltar para "ainda vai jogar"</button>` : ""}`;
+        ? `<button class="btn secundario" id="adm-reabrir" style="margin-top:22px">Apagar resultado (volta para "a jogar")</button>` : ""}
+      <div class="adm-salvar-fixo"><button class="btn" id="adm-salvar" ${admSalvando ? "disabled" : ""}>${
+        admSalvando ? "Salvando…" : admSujo ? "Salvar e publicar" : "Salvar no app"}</button></div>
+      ${painel}`;
   } else {
     const r = resolvidosPorOrigem().get(m) || {};
     const pendente = (!m.casa && r.previaCasa) || (!m.fora && r.previaFora);
@@ -2587,7 +2648,7 @@ async function admSalvar(){
 
     ELENCOS = doc.elencos;
     admAviso = {tipo:"ok", texto:"<b>Salvo.</b> O GitHub republica em cerca de um minuto e o app de todo mundo se atualiza sozinho."};
-    admJogo = null;
+    admJogo = null; admSujo = false;
   } catch (e){
     admAviso = {tipo:"erro", texto: esc(e.message || "Não consegui salvar.")};
   }
@@ -2603,7 +2664,10 @@ function ligarAdmin(){
     if (!modoAdmin) return;
 
     if (ev.target.closest("#adm-fechar")){ location.hash = ""; return; }
-    if (ev.target.closest("#adm-voltar")){ admJogo = null; admAviso = null; render(); return; }
+    if (ev.target.closest("#adm-voltar")){
+      if (admSujo && !confirm("Sair sem salvar? As alterações deste jogo serão perdidas.")) return;
+      if (admSujo) lerArquivo();
+      admJogo = null; admAviso = null; admPainel = null; admSujo = false; render(); return; }
     if (ev.target.closest("#adm-config")){ admJogo = null; admAviso = null; ghGuardar({...ghConfig(), token:""}); render(); return; }
     if (ev.target.closest("#adm-sair")){ ghEsquecer(); admAviso = {tipo:"ok", texto:"Token apagado deste aparelho."}; render(); return; }
 
@@ -2626,7 +2690,7 @@ function ligarAdmin(){
     }
 
     const abrir = ev.target.closest("[data-adm-jogo]");
-    if (abrir){ admJogo = abrir.dataset.admJogo; admAviso = null;
+    if (abrir){ admJogo = abrir.dataset.admJogo; admAviso = null; admPainel = null; admSujo = false;
       admConfirmaLimpar = false; window.scrollTo(0, 0); render(); return; }
 
     const m = jogos().find(x => chaveJogo(x) === admJogo);
@@ -2651,7 +2715,7 @@ function ligarAdmin(){
         if (i >= 0 && (m.gols.filter(g => g.time === idTime).length > m[campo])) m.gols.splice(i, 1);
       }
       if (m.golsCasa != null && m.golsFora != null && m.status !== "encerrado") m.status = "encerrado";
-      render(); return;
+      admSujo = true; render(); return;
     }
 
     /* desfazer: o jogo volta a ser um jogo por vir — placar e gols saem
@@ -2665,7 +2729,8 @@ function ligarAdmin(){
          não como registro gravado */
       if (m.fase !== "grupos"){ m.casa = null; m.fora = null;
         m.autoCasa = false; m.autoFora = false; }
-      admAviso = {tipo:"ok", texto:"Placar e gols apagados. Toque em <b>Salvar no app</b> para publicar."};
+      admSujo = true;
+      admAviso = {tipo:"ok", texto:"Placar, gols e cartões apagados. Toque em <b>Salvar e publicar</b>."};
       render(); return;
     }
 
@@ -2688,6 +2753,32 @@ function ligarAdmin(){
       render(); return;
     }
 
+    if (ev.target.closest("[data-adm-fechar-painel]")){ admPainel = null; render(); return; }
+    const abrirP = ev.target.closest("[data-adm-painel]");
+    if (abrirP){ const [tipo, lado] = abrirP.dataset.admPainel.split("|");
+      admPainel = {tipo, lado, cor:"amarelo"}; render(); return; }
+    const cor = ev.target.closest("[data-adm-cor]");
+    if (cor && admPainel){ admPainel.cor = cor.dataset.admCor; render(); return; }
+    const escolhe = ev.target.closest("[data-adm-escolhe], [data-adm-escolhe-outro]");
+    if (escolhe && admPainel){
+      let nome = escolhe.hasAttribute("data-adm-escolhe-outro")
+        ? (document.getElementById("adm-outro").value || "").trim() : escolhe.dataset.admEscolhe;
+      if (escolhe.hasAttribute("data-adm-escolhe-outro") && !nome){ document.getElementById("adm-outro").focus(); return; }
+      const time = admPainel.lado === "casa" ? m.casa : m.fora;
+      if (admPainel.tipo === "gol"){
+        numerar();
+        m.gols = Array.isArray(m.gols) ? m.gols : [];
+        m.gols.push(nome ? {time, jogador:nome} : {time, jogador:""});
+        const alvo = admPainel.lado === "casa" ? "golsCasa" : "golsFora";
+        m[alvo] = (Number(m[alvo]) || 0) + 1;
+        if (m.status !== "encerrado") m.status = "encerrado";
+      } else {
+        m.cartoes = Array.isArray(m.cartoes) ? m.cartoes : [];
+        m.cartoes.push({time, jogador:nome, tipo:admPainel.cor || "amarelo"});
+      }
+      admPainel = null; admSujo = true; render(); return;
+    }
+
     const pen = ev.target.closest("[data-adm-pen]");
     if (pen){
       const [sinal, lado] = [pen.dataset.admPen[0], pen.dataset.admPen.slice(1)];
@@ -2695,7 +2786,7 @@ function ligarAdmin(){
       if (m.penaltisCasa == null) m.penaltisCasa = 0;
       if (m.penaltisFora == null) m.penaltisFora = 0;
       m[campo] = Math.max(0, (Number(m[campo]) || 0) + (sinal === "+" ? 1 : -1));
-      render(); return;
+      admSujo = true; render(); return;
     }
 
     const cart = ev.target.closest("[data-adm-cartao]");
@@ -2711,7 +2802,7 @@ function ligarAdmin(){
     const tirarC = ev.target.closest("[data-adm-tirar-cartao]");
     if (tirarC){
       (m.cartoes || []).splice(Number(tirarC.dataset.admTirarCartao), 1);
-      render(); return;
+      admSujo = true; render(); return;
     }
 
     const tirar = ev.target.closest("[data-adm-tirar]");
@@ -2723,7 +2814,7 @@ function ligarAdmin(){
         m[alvo] = Math.max(0, (Number(m[alvo]) || 0) - 1);
         m.gols.splice(i, 1);
       }
-      render(); return;
+      admSujo = true; render(); return;
     }
 
     if (ev.target.closest("#adm-salvar")){ admSalvar(); return; }
