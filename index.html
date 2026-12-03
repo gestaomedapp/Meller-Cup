@@ -1,0 +1,2554 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Meller Cup</title>
+<meta name="description" content="Jogos, classificação, artilharia e elencos da Meller Cup — 3ª edição.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#0A1014">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Meller Cup">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#0A1014;
+  --surface:#0F1A20;
+  --line:#1C2B3280;
+  --line-solid:#1C2B32;
+  --text:#F2F4F6;
+  --muted:#98A0A8;
+  --faint:#636B73;
+  --red:#C59B47;
+  --red-soft:rgba(197,155,71,.12);
+  --gold:#C59B47;
+  --laranja:#EE8B2D;
+  --laranja-fraco:rgba(238,139,45,.12);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+/* .overlay e .menu-anos têm display próprio, e um display de folha de
+   autor VENCE o [hidden] padrão do navegador. Dentro do Claude a página
+   hospedeira já trazia esta regra com !important e isso passou batido;
+   servido como HTML puro (GitHub Pages), sem ela a tela de "qual é a sua
+   turma?" fica presa por cima do app e nada mais recebe toque. */
+[hidden]{display:none!important}
+/* O host reserva as faixas de segurança (relógio em cima, indicador
+   embaixo) como padding da página. Só que aí a altura útil vira
+   "tela − faixas" e ainda sobra o padding: o resultado é um rodapé
+   preto. Zeramos as duas e cada barra cuida da sua faixa. */
+:root{padding-top:0;padding-bottom:0}
+html,body{height:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:15px;line-height:1.45;letter-spacing:-.005em;
+  -webkit-font-smoothing:antialiased;display:flex;flex-direction:column;
+  /* a tela inteira é o app: só o miolo rola, nada de rolagem na página */
+  overflow:hidden;
+  /* altura dinâmica: acompanha a barra do navegador ao aparecer e sumir */
+  height:100dvh;
+}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;letter-spacing:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:5px}
+img{display:block}
+.num{font-variant-numeric:tabular-nums}
+
+.shell{width:100%;max-width:460px;margin:0 auto;flex:1;display:flex;flex-direction:column;min-height:0}
+
+/* ---------- topo ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;background:var(--bg);
+  display:flex;align-items:center;gap:10px;
+  padding:calc(14px + env(safe-area-inset-top,0px)) 18px 12px;
+}
+.topbar .marca{width:26px;height:26px;border-radius:50%;flex:none}
+.wordmark{font-weight:800;font-size:17px;letter-spacing:-.02em;line-height:1;margin:0}
+.wordmark em{font-style:normal;color:var(--red)}
+.topbar-spacer{flex:1}
+.btn-turma{
+  display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--faint);
+}
+.btn-turma img{width:22px;height:22px;border-radius:50%}
+.btn-turma:hover{color:var(--text)}
+
+main{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 18px 22px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){main{scroll-behavior:auto}}
+
+/* ---------- abas ---------- */
+/* A barra faz parte da coluna do app — não é flutuante. Assim ela
+   encosta no fim da tela em qualquer aparelho, sem sobrar rodapé
+   morto embaixo nem precisar de espaço reservado no conteúdo. */
+.tabbar{
+  flex:none;z-index:30;
+  background:rgba(11,12,14,.96);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line-solid);
+  padding-bottom:4px;
+}
+/* instalado na tela de início não há barra do navegador embaixo:
+   aí sim a faixa do indicador precisa ser respeitada */
+@media (display-mode:standalone),(display-mode:fullscreen){
+  .tabbar{padding-bottom:max(4px,env(safe-area-inset-bottom,0px))}
+}
+.tabbar-inner{max-width:460px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tab{
+  padding:8px 4px 7px;display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--faint);
+}
+.tab svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.6}
+.tab .escudo-aba{width:19px;height:19px;border-radius:50%;opacity:.5}
+.tab[aria-selected="true"]{color:var(--text)}
+.tab[aria-selected="true"] .escudo-aba{opacity:1}
+
+/* ---------- segmentado ---------- */
+.segmento{display:flex;gap:22px;margin:4px 0 6px;border-bottom:1px solid var(--line-solid)}
+.seg{
+  padding:9px 0 10px;font-size:14px;font-weight:600;color:var(--faint);
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+}
+.seg[aria-pressed="true"]{color:var(--text);border-bottom-color:var(--red)}
+
+.competicao{display:flex;align-items:center;gap:10px;padding:14px 0 2px}
+.competicao h2{font-weight:700;font-size:16px;margin:0;letter-spacing:-.015em}
+.seletor-ano{
+  display:inline-flex;align-items:center;gap:5px;margin-left:auto;
+  font-size:13.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;
+}
+.seletor-ano .cx{font-size:9px;opacity:.7}
+.seletor-ano:hover{color:var(--text)}
+
+/* ---------- listas de jogos ---------- */
+.dia{
+  display:flex;align-items:center;gap:8px;margin:26px 0 2px;
+  font-size:13px;font-weight:700;color:var(--text);letter-spacing:-.01em;
+}
+.dia.passado{color:var(--faint);font-weight:600}
+.marca-seguir{
+  padding:2px 8px;border-radius:999px;background:var(--red-soft);
+  color:var(--red);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+}
+.rodada{
+  margin:16px 0 2px;font-size:11px;font-weight:600;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--faint);
+}
+.lista{display:flex;flex-direction:column}
+.jogo{
+  display:grid;grid-template-columns:1fr 62px 1fr;align-items:center;gap:8px;
+  padding:13px 0;width:100%;text-align:left;border-bottom:1px solid var(--line);
+  cursor:pointer;
+}
+.lista .jogo:last-child{border-bottom:none}
+.jogo:hover{background:rgba(255,255,255,.015)}
+.lado{display:flex;align-items:center;gap:9px;min-width:0}
+.lado.casa{justify-content:flex-end}
+.lado img{width:27px;height:27px;border-radius:50%;flex:none}
+.lado .nm{
+  font-size:14px;font-weight:500;line-height:1.2;color:var(--muted);min-width:0;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+}
+.lado.casa .nm{text-align:right}
+.jogo.fim .lado.venceu .nm{color:var(--text);font-weight:700}
+.jogo:not(.fim) .lado .nm{color:var(--text);font-weight:500}
+.centro{display:flex;flex-direction:column;align-items:center;gap:1px}
+.centro .rot{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.centro .val{
+  font-size:16.5px;font-weight:700;font-variant-numeric:tabular-nums;
+  line-height:1.2;color:var(--muted);letter-spacing:-.01em;
+}
+.jogo.fim .centro .val{color:var(--text)}
+.esc-link{cursor:pointer;border-radius:50%;display:block;flex:none}
+.sem-escudo{
+  width:27px;height:27px;border-radius:50%;flex:none;
+  border:1px dashed var(--line-solid);
+}
+.sem-escudo.grande{width:58px;height:58px;border-width:2px}
+.lado.indef .nm{color:var(--faint);font-weight:500;font-size:13px}
+.jogo:not(.fim) .lado.indef .nm{color:var(--faint)}
+.placar .eq.indef .nm{color:var(--faint);font-weight:500}
+
+/* ---------- tela da partida ---------- */
+.voltar{
+  display:inline-flex;align-items:center;gap:7px;padding:14px 0 4px;
+  font-size:13px;font-weight:600;color:var(--faint);
+}
+.voltar:hover{color:var(--text)}
+.voltar svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.placar{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:12px;padding:14px 0 20px}
+.placar .eq{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-width:0}
+.placar .eq img{width:58px;height:58px;border-radius:50%}
+.placar .eq .nm{font-size:13.5px;font-weight:600;line-height:1.25;color:var(--text)}
+.placar .eq .tn{font-size:11px;color:var(--faint);font-weight:600;letter-spacing:.05em;margin-top:2px}
+.placar .meio{display:flex;flex-direction:column;align-items:center;gap:7px;padding-top:14px}
+.placar .pl{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1}
+.placar .pl.pend{font-size:23px;color:var(--muted);font-weight:700}
+.placar .et{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+
+.ficha{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0 0 4px}
+.ficha span{
+  border:1px solid var(--line-solid);border-radius:999px;padding:3px 11px;
+  font-size:11.5px;font-weight:600;color:var(--faint);
+}
+.gol{
+  display:grid;grid-template-columns:1fr 22px 1fr;align-items:center;gap:10px;
+  padding:12px 0;border-bottom:1px solid var(--line);
+}
+.gol:last-child{border-bottom:none}
+.gol .quem{min-width:0}
+.gol .quem .a{font-size:14px;font-weight:600;color:var(--text);line-height:1.3}
+.gol .quem .b{font-size:12px;color:var(--faint);line-height:1.35}
+.gol .quem.esq{text-align:right}
+.gol .bola{width:20px;height:20px;justify-self:center;opacity:.85}
+.gol .bola svg{width:20px;height:20px;stroke:var(--muted);fill:none;stroke-width:1.5}
+
+/* ---------- chaveamento ---------- */
+.chave{display:flex;flex-direction:column;align-items:center;padding:20px 0 10px}
+.chave-rot{
+  font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--faint);margin-bottom:9px;
+}
+.chave-rot.repesca{color:var(--laranja)}
+.chave-rot.grande{color:var(--red);font-size:13px;letter-spacing:.16em}
+.conector{width:1px;height:22px;background:var(--line-solid);margin:9px 0}
+.cc{
+  width:100%;max-width:236px;background:var(--surface);
+  border:1px solid var(--line-solid);border-radius:10px;
+  padding:11px 12px;text-align:center;cursor:pointer;
+}
+.cc:hover{border-color:var(--muted)}
+.cc.repesca{border-color:rgba(238,139,45,.3)}
+.cc.grande{max-width:100%;padding:18px 14px;border-color:rgba(224,43,50,.35);background:var(--red-soft)}
+.cc-hora{font-size:11px;font-weight:600;color:var(--faint);letter-spacing:.04em}
+.cc-times{display:flex;align-items:flex-start;justify-content:center;gap:12px;margin:10px 0 9px}
+.cc-eq{display:flex;flex-direction:column;align-items:center;gap:6px;width:78px}
+.cc-eq img{width:34px;height:34px;border-radius:50%}
+.cc-eq .sem-escudo{width:34px;height:34px}
+.cc.grande .cc-eq{width:104px}
+.cc.grande .cc-eq img,.cc.grande .cc-eq .sem-escudo{width:54px;height:54px}
+.cc-tn{font-size:10.5px;font-weight:600;color:var(--text);line-height:1.3}
+.cc-eq.indef .cc-tn{color:var(--faint);font-weight:500}
+.cc-meio{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:9px;min-width:46px}
+.cc.grande .cc-meio{padding-top:14px}
+.cc-vs{font-size:11px;font-weight:600;color:var(--faint);letter-spacing:.06em}
+.cc-placar{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
+.cc.grande .cc-placar{font-size:26px}
+.cc-base{font-size:10.5px;color:var(--faint);font-weight:500;letter-spacing:.03em}
+.trofeu{width:22px;height:25px;stroke:var(--gold);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.cc.grande .trofeu{width:27px;height:31px}
+
+/* Prévia: o time só está ali porque a classificação de agora coloca ele
+   ali. Enquanto faltar jogo na fase de grupos, isso pode mudar — por
+   isso o escudo vem apagado e com a etiqueta embaixo. */
+.cc-eq.previa img{opacity:.5}
+.cc-eq.previa .cc-tn{color:var(--muted)}
+.cc-previa{
+  font-size:8.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--laranja);line-height:1;
+}
+/* chave montada pelo formato, sem jogo lançado: não leva a lugar nenhum */
+.cc.esqueleto{cursor:default}
+.cc.esqueleto:hover{border-color:var(--line-solid)}
+.lado.previa img{opacity:.55}
+.jogo .lado.previa .nm{color:var(--muted);font-weight:500}
+.faixa-previa{
+  display:flex;align-items:flex-start;gap:9px;margin:14px 0 0;padding:10px 12px;
+  background:var(--laranja-fraco);border-radius:6px;font-size:12.5px;color:var(--muted);line-height:1.45;
+}
+.faixa-previa b{
+  color:var(--laranja);font-weight:700;text-transform:uppercase;
+  font-size:10.5px;letter-spacing:.08em;flex:none;padding-top:2px;
+}
+
+/* ---------- classificação ---------- */
+.grupo-cab{
+  margin:24px 0 2px;font-size:11px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--faint);
+}
+table.tabela{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.tabela th{
+  font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--faint);text-align:right;padding:8px 5px;
+}
+table.tabela th:first-child{text-align:left;padding-left:0}
+table.tabela td{
+  padding:10px 5px;border-top:1px solid var(--line);
+  text-align:right;font-size:13.5px;color:var(--muted);font-weight:500;
+}
+table.tabela td:first-child{padding-left:0;text-align:left}
+table.tabela td.pts{color:var(--text);font-weight:700}
+table.tabela th:last-child,table.tabela td:last-child{padding-right:0}
+.linha-time{display:flex;align-items:center;gap:10px;min-width:0}
+.rule{width:2px;height:30px;border-radius:1px;background:transparent;flex:none}
+.rule.direto{background:var(--red)}
+.rule.repesca{background:var(--laranja)}
+.pos{font-size:12px;font-weight:600;color:var(--faint);width:10px;text-align:center;flex:none}
+.linha-time img{width:26px;height:26px;border-radius:50%;flex:none}
+/* nome em cima, turma embaixo: os dois são <span>, então precisam de
+   display:block — sem isso corriam na mesma linha e quebravam no meio */
+.linha-time .txt{min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+.linha-time .nm{
+  display:block;max-width:100%;
+  font-size:14px;font-weight:600;color:var(--text);line-height:1.25;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.linha-time .sub{
+  display:block;max-width:100%;
+  font-size:11px;color:var(--faint);line-height:1.3;font-weight:500;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+tr.fav td{background:rgba(224,176,60,.06)}
+tr.fav .linha-time .nm{color:var(--gold)}
+
+.legenda{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:var(--faint)}
+.legenda i{width:2px;height:11px;border-radius:1px;display:inline-block}
+.legenda i.direto{background:var(--red)}
+.legenda i.repesca{background:var(--laranja)}
+.linha-time .sub b{font-weight:600}
+.linha-time .sub b.direto{color:var(--red)}
+.linha-time .sub b.repesca{color:var(--laranja)}
+
+/* ---------- avisos e vazios ---------- */
+.aviso{
+  display:flex;gap:9px;align-items:flex-start;margin:14px 0 0;padding:11px 0 0;
+  border-top:1px solid var(--line-solid);font-size:12.5px;color:var(--faint);line-height:1.5;
+}
+.aviso b{color:var(--muted);font-weight:600}
+.faixa-sim{
+  display:flex;align-items:center;gap:9px;margin:14px 0 0;padding:10px 12px;
+  background:var(--red-soft);border-radius:6px;font-size:12.5px;color:var(--muted);line-height:1.45;
+}
+.faixa-sim b{color:var(--red);font-weight:700;text-transform:uppercase;font-size:10.5px;letter-spacing:.08em;flex:none}
+.vazio{text-align:center;padding:52px 18px;color:var(--faint)}
+.vazio .glyph{
+  font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--faint);border:1px solid var(--line-solid);display:inline-block;
+  padding:7px 14px;border-radius:999px;margin-bottom:16px;
+}
+.vazio p{margin:0 auto;max-width:30ch;font-size:14px;line-height:1.55}
+.vazio p + p{margin-top:8px;font-size:13px}
+
+/* ---------- meu time ---------- */
+.hero{display:flex;align-items:center;gap:15px;padding:22px 0 20px}
+.hero img{width:70px;height:70px;border-radius:50%;flex:none}
+.hero h1{font-weight:800;font-size:22px;line-height:1.1;margin:0 0 5px;letter-spacing:-.025em;text-wrap:balance}
+.hero .insta{
+  display:inline-flex;align-items:center;gap:5px;margin:0 0 8px;
+  font-size:12.5px;font-weight:500;color:var(--faint);text-decoration:none;
+}
+.hero .insta svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.7;flex:none}
+.hero .insta:hover{color:var(--red)}
+.bio{
+  margin:0 0 4px;font-size:13.5px;line-height:1.5;color:var(--muted);
+  max-width:46ch;text-wrap:pretty;
+}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px;font-size:11px;font-weight:600;letter-spacing:.04em}
+.hero-meta span{border:1px solid var(--line-solid);border-radius:999px;padding:3px 9px;color:var(--faint)}
+.hero-meta span.destaque{border-color:transparent;color:#0A1014}
+.resumo{display:flex;border-top:1px solid var(--line-solid);border-bottom:1px solid var(--line-solid)}
+.resumo div{flex:1;padding:13px 2px;text-align:center}
+.resumo .v{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.resumo .k{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:5px;font-weight:600}
+.sec{margin:26px 0 2px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);display:flex}
+
+/* ---------- elenco e rankings ---------- */
+.elenco-linha{
+  display:flex;align-items:center;gap:11px;padding:11px 0;
+  border-bottom:1px solid var(--line);
+}
+.elenco-linha:last-child{border-bottom:none}
+.elenco-linha .num-camisa{
+  font-size:12px;font-weight:700;color:var(--faint);width:22px;flex:none;
+  text-align:center;font-variant-numeric:tabular-nums;
+}
+.elenco-linha img{width:26px;height:26px;border-radius:50%;flex:none}
+.elenco-linha .quem{flex:1;min-width:0}
+.elenco-linha .quem .a{
+  display:block;max-width:100%;
+  font-size:14.5px;font-weight:600;color:var(--text);line-height:1.25;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.elenco-linha .quem .b{
+  display:block;max-width:100%;
+  font-size:11.5px;color:var(--faint);line-height:1.35;font-weight:500;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.elenco-linha .marca-gols{
+  font-size:13px;font-weight:700;color:var(--text);flex:none;
+  font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:5px;
+}
+.elenco-linha .marca-gols.zero{color:var(--faint);font-weight:500}
+.elenco-linha .marca-gols svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.5;opacity:.7}
+.elenco-linha.lider .quem .a{color:var(--gold)}
+
+.destaque-cartao{
+  display:flex;align-items:center;gap:13px;margin-top:16px;padding:14px;
+  background:var(--surface);border:1px solid var(--line-solid);border-radius:10px;
+}
+.destaque-cartao img{width:44px;height:44px;border-radius:50%;flex:none}
+.destaque-cartao .rot{
+  font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:3px;
+}
+.destaque-cartao .nm{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.destaque-cartao .sub{font-size:12px;color:var(--faint);font-weight:500;margin-top:2px}
+.destaque-cartao .big{
+  margin-left:auto;text-align:center;flex:none;
+}
+.destaque-cartao .big .v{font-size:26px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.destaque-cartao .big .k{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:4px;font-weight:600}
+.sec .hint{margin-left:auto;letter-spacing:0;text-transform:none;font-weight:500;color:var(--faint);font-size:12px}
+.trocar{
+  display:block;width:100%;margin-top:30px;padding:13px;border:1px solid var(--line-solid);
+  border-radius:8px;font-size:13px;font-weight:600;color:var(--faint);
+}
+.trocar:hover{color:var(--text);border-color:var(--muted)}
+
+/* ---------- administração ---------- */
+.adm-topo{
+  display:flex;align-items:center;gap:10px;padding:16px 0 12px;
+  border-bottom:1px solid var(--line-solid);margin-bottom:4px;
+}
+.adm-topo h1{font-size:16px;font-weight:800;margin:0;letter-spacing:-.02em}
+.adm-topo .tag{
+  font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--laranja);border:1px solid rgba(238,139,45,.4);border-radius:999px;padding:2px 8px;
+}
+.adm-acao{
+  margin-left:auto;font-size:13px;font-weight:600;color:var(--faint);
+}
+.adm-acao:hover{color:var(--text)}
+
+.campo{display:block;margin:16px 0 0}
+.campo label{
+  display:block;font-size:11px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--faint);margin-bottom:6px;
+}
+.campo input,.campo select{
+  width:100%;padding:11px 12px;font:inherit;font-size:15px;color:var(--text);
+  background:var(--surface);border:1px solid var(--line-solid);border-radius:8px;
+}
+.campo input:focus,.campo select:focus{outline:2px solid var(--red);outline-offset:1px}
+.campo .dica{font-size:12px;color:var(--faint);margin-top:6px;line-height:1.45}
+.campo .dica a{color:var(--muted)}
+
+.btn{
+  display:block;width:100%;margin-top:18px;padding:13px;border-radius:8px;
+  font-size:14px;font-weight:700;letter-spacing:.02em;
+  background:var(--red);color:#fff;border:1px solid var(--red);
+}
+.btn:disabled{opacity:.45}
+.btn.secundario{background:none;color:var(--muted);border-color:var(--line-solid);font-weight:600}
+.btn.secundario:hover{color:var(--text);border-color:var(--muted)}
+
+.adm-item{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  padding:12px 2px;border-bottom:1px solid var(--line);
+}
+.adm-item .quem{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.3}
+.adm-item .quando{font-size:11.5px;color:var(--faint);font-weight:500}
+.adm-item .est{
+  font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:3px 8px;border-radius:999px;flex:none;
+}
+.adm-item .est.aberto{color:var(--faint);border:1px solid var(--line-solid)}
+.adm-item .est.pronto{color:var(--red);background:var(--red-soft)}
+
+.stepper{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
+.stepper button{
+  width:40px;height:40px;border-radius:50%;border:1px solid var(--line-solid);
+  font-size:20px;font-weight:700;line-height:1;color:var(--muted);
+}
+.stepper button:hover{color:var(--text);border-color:var(--muted)}
+.stepper .n{
+  font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;
+  min-width:40px;text-align:center;letter-spacing:-.03em;
+}
+.lado-edit{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;min-width:0;text-align:center}
+.lado-edit img{width:46px;height:46px;border-radius:50%}
+.lado-edit .nm{font-size:13px;font-weight:600;line-height:1.25}
+
+.alternar{display:flex;gap:8px;margin-top:8px}
+.alternar button{
+  flex:1;padding:11px;border-radius:8px;border:1px solid var(--line-solid);
+  font-size:13.5px;font-weight:600;color:var(--faint);
+}
+.alternar button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+
+.gol-linha{
+  display:flex;align-items:center;gap:10px;padding:11px 2px;
+  border-bottom:1px solid var(--line);
+}
+.gol-linha img{width:22px;height:22px;border-radius:50%;flex:none}
+.gol-linha .txt{flex:1;min-width:0}
+.gol-linha .a{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.gol-linha .b{display:block;font-size:12px;color:var(--faint);line-height:1.35}
+.gol-linha .tirar{color:var(--faint);font-size:20px;line-height:1;padding:0 6px}
+.gol-linha .tirar:hover{color:var(--red)}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{
+  border:1px solid var(--line-solid);border-radius:999px;padding:5px 11px;
+  font-size:12.5px;font-weight:600;color:var(--muted);
+}
+.chip:hover{border-color:var(--muted);color:var(--text)}
+
+.aviso-adm{
+  margin-top:14px;padding:11px 13px;border-radius:8px;font-size:12.5px;line-height:1.5;
+  background:var(--laranja-fraco);color:var(--muted);border-left:2px solid var(--laranja);
+}
+.aviso-adm.erro{background:var(--red-soft);border-left-color:var(--red)}
+.aviso-adm.ok{background:rgba(53,199,127,.1);border-left-color:#35C77F}
+.aviso-adm b{color:var(--text);font-weight:600}
+
+/* ---------- pódio ---------- */
+.podio{display:flex;align-items:center;gap:13px;padding:15px 0;border-bottom:1px solid var(--line)}
+.podio .rot{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;width:62px;flex:none;color:var(--faint)}
+.podio .rot.ouro{color:var(--gold)}
+.podio img{width:32px;height:32px;border-radius:50%;flex:none}
+.podio .nm{font-size:15px;font-weight:600}
+.podio .na{font-size:13.5px;color:var(--faint);font-style:italic}
+
+/* ---------- escolha de turma ---------- */
+.overlay{
+  position:fixed;inset:0;z-index:60;background:var(--bg);
+  display:flex;flex-direction:column;overflow-y:auto;
+  padding:calc(env(safe-area-inset-top,0px) + 30px) 22px calc(env(safe-area-inset-bottom,0px) + 30px);
+}
+.overlay-inner{width:100%;max-width:420px;margin:auto}
+.overlay h1{font-weight:800;font-size:25px;line-height:1.15;margin:0 0 7px;letter-spacing:-.03em;text-wrap:balance}
+.overlay h1 em{font-style:normal;color:var(--red)}
+.overlay .lede{color:var(--faint);font-size:14px;margin:0 0 28px;max-width:32ch;line-height:1.5}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:360px){.grade{grid-template-columns:repeat(3,1fr)}}
+.escolha{display:flex;flex-direction:column;align-items:center;gap:7px;padding:6px 2px;border-radius:8px}
+.escolha img{width:100%;max-width:58px;aspect-ratio:1;border-radius:50%}
+.escolha .tn{font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--faint)}
+.escolha:hover .tn{color:var(--text)}
+.pular{display:block;margin:30px auto 0;color:var(--faint);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.pular:hover{color:var(--muted)}
+
+/* ---------- menu de anos ---------- */
+.menu-anos{
+  position:absolute;right:18px;z-index:40;background:var(--surface);
+  border:1px solid var(--line-solid);border-radius:8px;overflow:hidden;min-width:112px;
+  box-shadow:0 12px 34px rgba(0,0,0,.6);
+}
+.menu-anos button{
+  display:block;width:100%;text-align:left;padding:10px 14px;font-size:13.5px;font-weight:600;
+  color:var(--muted);font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line);
+}
+.menu-anos button:last-child{border-bottom:none}
+.menu-anos button:hover{background:rgba(255,255,255,.04);color:var(--text)}
+.menu-anos button[aria-current="true"]{color:var(--red)}
+/* ---------- Meller Cup: patrocínio, info, cartões ---------- */
+.patro-faixa{margin:26px 0 6px;padding-top:16px;border-top:1px solid var(--line-solid)}
+.patro-faixa .rotulo{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:700;text-align:center;margin-bottom:10px}
+.patro-grade{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.patro{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--line-solid);border-radius:12px;padding:10px}
+.patro img{width:100%;height:74px;object-fit:contain;border-radius:8px;background:#fff}
+.patro span{font-size:12px;font-weight:600;color:var(--muted)}
+.info-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 0 6px}
+.info-hero img{width:112px;height:112px;border-radius:18px}
+.info-hero h1{margin:12px 0 2px;font-size:24px;letter-spacing:-.02em}
+.info-hero h1 em{font-style:normal;color:var(--gold)}
+.info-hero p{margin:0;color:var(--muted);font-size:13px}
+.info-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.info-card{background:var(--surface);border:1px solid var(--line-solid);border-radius:12px;padding:12px}
+.info-card .k{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.info-card .v{font-size:14px;font-weight:700;margin-top:3px;line-height:1.3}
+.info-card .s{font-size:12px;color:var(--muted);margin-top:2px}
+.regras{margin:8px 0 0;padding:0;list-style:none}
+.regras li{padding:10px 0;border-bottom:1px solid var(--line-solid);font-size:13.5px;color:var(--muted)}
+.regras li b{color:var(--text)}
+.btn-insta{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;padding:12px;border-radius:12px;background:var(--gold);color:#0A1014;font-weight:800;text-decoration:none}
+.btn-insta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.cartao-ic{display:inline-block;width:10px;height:14px;border-radius:2px;vertical-align:-2px}
+.cartao-ic.amarelo{background:#F2C230}.cartao-ic.vermelho{background:#E0353B}
+.papel{font-size:10px;font-weight:800;color:#0A1014;background:var(--gold);border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
+.podio .sub4{font-size:11px;color:var(--faint);margin-left:auto}
+.sem-link{cursor:default}
+</style>
+</head>
+<body>
+
+<div class="overlay" id="onboarding" hidden>
+  <div class="overlay-inner">
+    <h1>Qual é o seu <em>time</em>?</h1>
+    <p class="lede">Ele fica em destaque na tabela e ganha uma aba só dele.</p>
+    <div class="grade" id="grade-escolha"></div>
+    <button class="pular" id="btn-pular">Ver tudo sem escolher</button>
+  </div>
+</div>
+
+<div class="shell">
+  <header class="topbar">
+    <img class="marca" src="escudos/meller.png" alt="Meller Cup" width="26" height="26">
+    <h1 class="wordmark">MELLER <em>CUP</em></h1>
+    <span class="topbar-spacer"></span>
+    <button class="btn-turma" id="btn-turma" hidden></button>
+  </header>
+  <main id="main"></main>
+</div>
+
+<nav class="tabbar" id="tabbar">
+  <div class="tabbar-inner">
+    <button class="tab" data-aba="jogos" aria-selected="true">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8v4M12 16.2v4M3.8 12h4M16.2 12h4"/></svg>
+      Jogos
+    </button>
+    <button class="tab" data-aba="classificacao" aria-selected="false">
+      <svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M4 18V10M10 18V5M16 18v-5M21.5 18h-19"/></svg>
+      Classificação
+    </button>
+    <button class="tab" data-aba="meutime" aria-selected="false" id="tab-meutime">
+      <svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M12 4.2 18.5 7v5.2c0 3.6-2.6 6.3-6.5 7.6-3.9-1.3-6.5-4-6.5-7.6V7z"/></svg>
+      Meu time
+    </button>
+    <button class="tab" data-aba="copa" aria-selected="false">
+      <svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M7 3.5h10v6a5 5 0 0 1-10 0zM7 5.5H4.2v1.6A3.6 3.6 0 0 0 7 10.6M17 5.5h2.8v1.6A3.6 3.6 0 0 1 17 10.6M12 14.5v3.5M8.5 20.5h7"/></svg>
+      A Copa
+    </button>
+  </div>
+</nav>
+
+<script>
+"use strict";
+
+/* ============================================================
+   MELLER CUP — 3ª edição
+   ------------------------------------------------------------
+   TIMES e HALL são fixos. As PARTIDAS vivem no banco
+   compartilhado do artifact, coleção "partidas":
+
+     {
+       edicao: 2026,
+       fase: "grupos" | "quartas" | "semi" | "final" | "terceiro",
+       rodada: 1,                   // só na fase de grupos
+       casa: "t15", fora: "t19",
+       golsCasa: 2, golsFora: 1,    // só valem quando o jogo está encerrado
+       status: "agendado" | "encerrado" | "wo",
+       dataHora: "2026-09-27T09:00:00-03:00",
+       local: "Quadra 1",
+       gols: [                      // quem marcou — na ordem em que saíram
+         {time:"t15", jogador:"Léo Martins", assistencia:"Caio Ferraz"},
+         {time:"t15", jogador:"Vini Prado", contra:true}
+       ]
+     }
+
+   Sobre "gols": "time" é o id do time que MARCOU o gol (em gol
+   contra, o time que ficou com o ponto). "assistencia" e
+   "contra" são opcionais. Se golsCasa/golsFora vierem vazios mas
+   houver gols na lista, o placar é contado a partir dela.
+
+   NÃO existe estado "ao vivo": acompanhar jogo em andamento
+   exigiria alguém atualizando à beira da quadra. Um jogo ou está
+   encerrado, com placar, ou está por vir, sem placar nenhum —
+   mesmo que o placar já tenha sido preenchido por engano.
+
+   Enquanto a coleção estiver vazia, o app roda uma SIMULAÇÃO da
+   fase de grupos (turno único, todos contra todos dentro do
+   grupo) só para mostrar como as telas ficam. A simulação some
+   sozinha no instante em que o primeiro jogo real for gravado.
+   ============================================================ */
+
+const EDICAO_ATUAL = 3;   // edições da Meller Cup são numeradas (1ª, 2ª, 3ª…)
+const edNome = n => n + "ª edição";
+/* Formato da 3ª edição (regulamento oficial, Art. 6º): 2 grupos de 4,
+   os 2 primeiros de cada grupo vão à semifinal (1ºA x 2ºB, 1ºB x 2ºA). */
+function destino(i){
+  if (i <= 1) return {txt:"Semifinal", cls:"direto"};
+  return null;
+}
+
+/* Dados enviados pela organização (dez/2026). "turma" é a sigla curta
+   usada nos cartões e na barra — o nome do campo ficou do app original. */
+const TIMES = [
+  {id:"pip", turma:"PIP", nome:"Pipizudos FC",       grupo:"A", cor:"#3D9BE0",
+   insta:"pipizudos_fc",       bio:"Equipe fundadora da Meller Cup. 3ª participação."},
+  {id:"bro", turma:"BRO", nome:"Brocha Juniors",     grupo:"A", cor:"#C69738",
+   insta:"",                   bio:"Estreia na Meller Cup."},
+  {id:"mbj", turma:"MBJ", nome:"Meia Boca Juniors",  grupo:"A", cor:"#D99B26",
+   insta:"",                   bio:"Estreia na Meller Cup."},
+  {id:"cui", turma:"CUI", nome:"Cuiudos",            grupo:"A", cor:"#4A86C8",
+   insta:"cuiudos.futebol",    bio:"2ª participação na Meller Cup."},
+  {id:"lhc", turma:"HAL", nome:"Los Halcones",       grupo:"B", cor:"#F2B729",
+   insta:"loshalconesoficial", bio:"Atual campeão. 3ª participação na Meller Cup."},
+  {id:"vdb", turma:"VDB", nome:"Vasco da Brahma",    grupo:"B", cor:"#E04048",
+   insta:"",                   bio:"Estreia na Meller Cup."},
+  {id:"nam", turma:"NAM", nome:"NaMoral",            grupo:"B", cor:"#F3F3F3",
+   insta:"",                   bio:"Vice-campeão da 2ª edição. 2ª participação."},
+  {id:"cdb", turma:"CDB", nome:"Coringas do Brioli", grupo:"B", cor:"#00E619",
+   insta:"",                   bio:"Estreia na Meller Cup."},
+];
+
+/* Times que já jogaram a copa mas não estão nesta edição: só aparecem
+   no histórico, sem perfil. */
+const ANTIGOS = [
+  {id:"galo", turma:"GAL", nome:"Galo Maringá"},
+  {id:"sop",  turma:"SNP", nome:"Só no Pelo FC"},
+  {id:"maf",  turma:"MAF", nome:"Máfia FC"},
+];
+
+/* Elencos oficiais. C = capitão, G = goleiro (só onde a equipe informou). */
+const ELENCO_FIXO = {
+  pip: ["Daniel Meller","Davi de Mello Lima Meller Silva","Fabrízio Meller","Gabriel Felipe Salú da Cunha",
+        "Gabriel Souza Carvalho","Henrique Santana Ferreira","Lucas Arruda de Siqueira","Nicolas Gabriel Grande",
+        "Nicolas Miyazi Maran","Rafael Gasparelo","Tiago Ronik Nogueira","Wellington André Sponqueado",
+        "Willian Cezar Sponqueado","Mateus Gustavo Teko","José Trote"],
+  bro: ["Giovanni Dias Goffi","Gustavo Carniel Diniz de Souza","Gustavo Henrique Cavalheiro Betim",
+        "João Vitor Preti da Silva","Leonardo Henrique Carreira Gomes","Luís Guilherme Barbieri Bogo",
+        "Marcos Paulo Maestri","Murilo Adriano Gonçalves","Pedro Henrique Salazar Faleiros","Vitor Vilhena",
+        "Wanderley Gabriel Zaneli Marones"],
+  mbj: ["Arthur Ribeiro Fonceca","Daniel Gomes","Joao Vinícius de Oliveira","Kadu Martins","Kauã Gabriel Pereira",
+        "Kenzo Tanaka Tomita","Matheus Henrique de Lima Santos","Matheus Ribeiro Santos","Mishael Dass",
+        "Pedro Piloto","Pietro Borim Berbert"],
+  cui: ["Davi Gomes","Eduardo Souza Salvadego","Felipe Duarte Milleo Consulim","Giovani Vieira Manoel",
+        "Giovanni de Oliveira","Guilherme Franco de Oliveira","Lucas Canselo","Rafael Costa Grava",
+        "Ramon Veiga Romanichen","Renan Elias do Prado de Souza","Raphael Ken Iihoshi","Thiago Henrique Fernandes",
+        "Victor André Carnelossi"],
+  lhc: ["Diego Henrique Povidaiko","Diogo Movio Schmeiske Ruivo","Douglas Meller Guirado","Felipe Falaschi Cadedo",
+        "Felipe Martins Peixoto","Guilherme Henrique Beitum Barbosa","Guilherme Sacoman Navarrete",
+        "João Gabriel Andreazzi Máximo","João Víctor Morrone Lobo","Joshua Guirado","Lucas Augusto R Guiradk",
+        "Rafael Gonçalves da Silva","Renan Bicudo","Ricardo Augusto Guirado","Willian Andrade"],
+  vdb: ["Alisson Rodrigo Graboscki","Eduardo dos Santos","Guilherme Cardoso de Campos",
+        "Gustavo Yuji Miyamoto Nedopetalski","Hugo Henrique Souza Duarte","Leandro Cordiolli da Silva",
+        "Rafael Senhorini Bigliazzi","Richard Eduardo Quintino da Silva","Rodrigo Garcia Duarte","Sergio Passos",
+        "Victor Hugo Morais Pinho"],
+  nam: ["Eduardo de França Almeida","Felipe Sela Longhini","Guilherme Dias Gaspar","Guilherme Serpa Andriani Pires",
+        "Henrique Urdiales Men","João Victor Sela Longhini","João Vitor Contim Mantovani","Julio Santos",
+        "Moises Amaral Alarcon","Muryllo Vieira Mota","Nicolas Aquoti Gouveia Moreira","Paulo Eduardo Prates Dainez",
+        "Vitor Keiji Alves Watanabe","Vitor Porto Oliveira"],
+  cdb: ["Bernardo Estece","Felipe Polido Feijolli","Gabriel Mezuram Previatti","Gustavo Cariani Sylvestre",
+        "João Pedro Brioli Vieira","Leonardo Barbosa Quevedo","Luiz Felipe Lugo de Andrade","Murilo Volpato",
+        "Nicholas Tadei Esteves","Papa Sadio Ndiaye","Gabriel da Silva Defaveri"],
+};
+const PAPEIS = {
+  "pip|Davi de Mello Lima Meller Silva":"C", "pip|Gabriel Souza Carvalho":"G",
+  "nam|Henrique Urdiales Men":"C", "nam|Guilherme Serpa Andriani Pires":"G",
+};
+
+/* Histórico confirmado pela organização. */
+const HALL = [
+  {ano:2, local:"Arena Ferrari", campeao:"lhc", vice:"nam", terceiro:"pip", quarto:"maf"},
+  {ano:1, local:"APMP — Associação Paranaense do Ministério Público", campeao:"galo", vice:"lhc", terceiro:"pip", quarto:"sop"},
+];
+
+/* Patrocinadores da 3ª edição */
+const PATROCINADORES = [
+  {nome:"100% Mobiliado",            logo:"patrocinadores/100mobiliado.jpg", insta:"100mobiliado"},
+  {nome:"Perin Supermercados",       logo:"patrocinadores/perin.jpg",        insta:"perin_supermercado"},
+  {nome:"Makro Formaturas",          logo:"patrocinadores/makro.jpg",        insta:"makroformaturasoficial"},
+  {nome:"Cassio Banuth Fotografia",  logo:"patrocinadores/cassiobanuth.jpg", insta:"cassiobanuth.fotografia"},
+];
+const INSTA_COPA = "mellercup";
+
+const timeDe = id => TIMES.find(t => t.id === id) || null;
+const qualquerTime = id => timeDe(id) || ANTIGOS.find(t => t.id === id) || null;
+const escudo = id => "escudos/" + id + ".png";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const hash = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; };
+const chaveJogo = m => m.id || [m.edicao || EDICAO_ATUAL, m.fase, m.rodada || 0, m.casa, m.fora].join("-");
+
+/* Só existem dois estados: encerrado ou por vir. Qualquer status que
+   não seja encerrado/wo conta como jogo que ainda não aconteceu. */
+const encerrado = m => m.status === "encerrado" || m.status === "wo";
+
+/* Placar oficial: usa golsCasa/golsFora e, na falta deles, conta a
+   lista de gols. Jogo não encerrado nunca mostra placar, mesmo que
+   os gols já tenham sido preenchidos. */
+function placar(m){
+  if (!encerrado(m)) return [null, null];
+  if (m.golsCasa != null && m.golsFora != null) return [Number(m.golsCasa), Number(m.golsFora)];
+  if (Array.isArray(m.gols) && m.gols.length){
+    return [m.gols.filter(g => g.time === m.casa).length, m.gols.filter(g => g.time === m.fora).length];
+  }
+  return [null, null];
+}
+
+/* ---------- simulação da fase de grupos ---------- */
+/* A copa inteira acontece em um dia. Turno único: em cada grupo de 4,
+   todos se enfrentam uma vez = 3 rodadas. Duas quadras em paralelo,
+   jogos de 40 em 40 minutos. */
+const NOMES_EXEMPLO = [
+  "Léo Martins","Caio Ferraz","Pedro Bastos","Rafa Quirino","Dudu Carvalho","Vini Prado",
+  "Gui Menezes","Bruno Tavares","Matheus Lins","Téo Andrade","João Peçanha","Arthur Nogueira",
+  "Felipe Rangel","Otávio Brandão","Murilo Sampaio","Gabriel Ítalo",
+];
+
+function golsExemplo(casa, fora, gc, gf){
+  const lista = [];
+  const semente = hash(casa + fora);
+  const add = (time, i, n) => {
+    const h = hash(time + i + n);
+    const jogador = NOMES_EXEMPLO[(semente + h) % NOMES_EXEMPLO.length];
+    let assistencia = NOMES_EXEMPLO[(semente + h * 7 + 5) % NOMES_EXEMPLO.length];
+    if (assistencia === jogador || h % 3 === 0) assistencia = null;
+    lista.push({time, jogador, assistencia});
+  };
+  for (let i = 0; i < gc; i++) add(casa, i, "c");
+  for (let i = 0; i < gf; i++) add(fora, i, "f");
+  return lista;
+}
+
+function simulacao(){
+  const conf = {
+    A: [[["pip","bro"],["mbj","cui"]], [["pip","cui"],["bro","mbj"]], [["pip","mbj"],["bro","cui"]]],
+    B: [[["lhc","cdb"],["vdb","nam"]], [["lhc","nam"],["vdb","cdb"]], [["lhc","vdb"],["nam","cdb"]]],
+  };
+  const agora = new Date();
+  /* Tudo no mesmo dia: o primeiro jogo fica ~2h atrás, preso entre
+     08:00 e 16:00, para a grade nunca atravessar a meia-noite. */
+  const base = new Date(agora);
+  base.setHours(Math.min(16, Math.max(8, agora.getHours() - 2)), 0, 0, 0);
+
+  /* placar estável: derivado dos ids, não sorteado a cada render */
+  const gols = (a, b) => { const h = hash(a + b); return [h % 5, (h >>> 7) % 4]; };
+
+  const jogos = [];
+  let slot = 0;
+  for (let r = 0; r < 3; r++){
+    for (let par = 0; par < 2; par++){
+      const quando = new Date(base.getTime() + slot * 40 * 60000);
+      ["A","B"].forEach((g, qi) => {
+        const [casa, fora] = conf[g][r][par];
+        const fim = new Date(quando.getTime() + 35 * 60000);
+        const acabou = fim <= agora;
+        const [gc, gf] = gols(casa, fora);
+        jogos.push({
+          exemplo:true, edicao:EDICAO_ATUAL, fase:"grupos", rodada:r+1,
+          casa, fora,
+          golsCasa: acabou ? gc : null,
+          golsFora: acabou ? gf : null,
+          gols: acabou ? golsExemplo(casa, fora, gc, gf) : [],
+          status: acabou ? "encerrado" : "agendado",
+          dataHora: quando.toISOString(),
+          local: "Quadra " + (qi + 1),
+        });
+      });
+      slot++;
+    }
+  }
+  return jogos;
+}
+
+/* ---------- estado ---------- */
+const CHAVE = "meller-cup-time";
+let favorita = null;
+let reais = [];
+let ELENCOS = {};   // nomes já usados por time, para virarem atalho no admin
+let aba = "jogos";
+let faseView = "grupos";
+let perfilAba = "geral";   // aba dentro do perfil do time: geral | elenco
+let anoView = EDICAO_ATUAL;
+let telaTime = null;
+let telaJogo = null;
+let pilha = [];
+let menuAberto = false;
+let jaRolou = false;
+
+/* administração (tela #admin, mais abaixo) — declarado aqui porque a
+   escolha de turma, que vem antes, já consulta modoAdmin */
+let modoAdmin = false;
+let admJogo = null;      // id do jogo aberto para edição
+let admAviso = null;     // {tipo, texto}
+let admSalvando = false;
+let admConfirmaLimpar = false;   // "Limpar o mata-mata" pede dois toques
+
+try { favorita = localStorage.getItem(CHAVE) || null; } catch (e) {}
+if (favorita && !timeDe(favorita)) favorita = null;
+
+const ehSimulacao = () => reais.length === 0;
+const jogos = () => (ehSimulacao() ? simulacao() : reais);
+
+function salvarFavorita(id){
+  favorita = id;
+  try { id ? localStorage.setItem(CHAVE, id) : localStorage.removeItem(CHAVE); } catch (e) {}
+}
+
+/* ---------- navegação ---------- */
+function navegar(novo){
+  pilha.push({aba, telaTime, telaJogo, faseView, anoView, perfilAba});
+  aba = novo.aba != null ? novo.aba : aba;
+  telaTime = novo.telaTime != null ? novo.telaTime : null;
+  telaJogo = novo.telaJogo != null ? novo.telaJogo : null;
+  perfilAba = "geral";
+  document.getElementById("main").scrollTop = 0;
+  jaRolou = true;
+  render();
+}
+function voltar(){
+  const p = pilha.pop();
+  if (!p) return;
+  aba = p.aba; telaTime = p.telaTime; telaJogo = p.telaJogo;
+  faseView = p.faseView; anoView = p.anoView; perfilAba = p.perfilAba || "geral";
+  document.getElementById("main").scrollTop = 0;
+  jaRolou = true;
+  render();
+}
+const btnVoltar = rotulo => pilha.length
+  ? `<button class="voltar" id="btn-voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>${esc(rotulo || "Voltar")}</button>`
+  : "";
+
+/* ---------- derivações ---------- */
+/* Cartões de um time na fase de grupos (critério de disciplina). */
+function cartoesDoTime(id, lista){
+  let am = 0, vm = 0;
+  lista.filter(m => m.fase === "grupos" && encerrado(m)).forEach(m =>
+    (Array.isArray(m.cartoes) ? m.cartoes : []).forEach(c => {
+      if (c.time !== id) return;
+      if (c.tipo === "vermelho") vm++; else am++;
+    }));
+  return {am, vm};
+}
+
+function classificacao(grupo, lista){
+  const linhas = TIMES.filter(t => t.grupo === grupo)
+    .map(t => ({time:t, p:0, j:0, v:0, e:0, d:0, gp:0, gc:0}));
+  const porId = Object.fromEntries(linhas.map(l => [l.time.id, l]));
+  const doGrupo = lista.filter(m => m.fase === "grupos" && encerrado(m));
+
+  doGrupo.forEach(m => {
+      const c = porId[m.casa], f = porId[m.fora];
+      if (!c || !f) return;
+      const [pc, pf] = placar(m);
+      const gc = Number(pc)||0, gf = Number(pf)||0;
+      c.j++; f.j++; c.gp+=gc; c.gc+=gf; f.gp+=gf; f.gc+=gc;
+      if (gc > gf){ c.v++; c.p+=3; f.d++; }
+      else if (gc < gf){ f.v++; f.p+=3; c.d++; }
+      else { c.e++; f.e++; c.p++; f.p++; }
+    });
+  linhas.forEach(l => Object.assign(l, cartoesDoTime(l.time.id, lista)));
+
+  /* Desempate do regulamento (Art. 7º), nesta ordem: pontos, confronto
+     direto, saldo, gols pró, disciplina (menos vermelhos, depois menos
+     amarelos). O confronto direto vale entre os empatados em pontos:
+     com dois, é o jogo entre eles; com três ou mais, uma minitabela só
+     com os jogos entre os empatados. */
+  const h2h = ids => {
+    const pts = Object.fromEntries(ids.map(i => [i, 0]));
+    doGrupo.forEach(m => {
+      if (!(m.casa in pts) || !(m.fora in pts)) return;
+      const [pc, pf] = placar(m);
+      if (pc > pf) pts[m.casa] += 3; else if (pf > pc) pts[m.fora] += 3;
+      else { pts[m.casa]++; pts[m.fora]++; }
+    });
+    return pts;
+  };
+  const porPontos = {};
+  linhas.forEach(l => (porPontos[l.p] = porPontos[l.p] || []).push(l.time.id));
+  linhas.forEach(l => {
+    const empatados = porPontos[l.p];
+    l.cdp = empatados.length > 1 ? h2h(empatados)[l.time.id] : 0;
+  });
+
+  linhas.sort((a,b) => b.p - a.p || b.cdp - a.cdp || (b.gp-b.gc)-(a.gp-a.gc) || b.gp - a.gp
+    || a.vm - b.vm || a.am - b.am || a.time.nome.localeCompare(b.time.nome));
+  for (let i = 1; i < linhas.length; i++){
+    const a = linhas[i-1], b = linhas[i];
+    if (a.p === b.p && a.cdp > b.cdp) a.cd = true;   // ficou na frente pelo confronto direto
+  }
+  return linhas;
+}
+
+/* Confronto direto entre dois times do mesmo grupo: pontos no(s) jogo(s)
+   entre eles e, se ainda empatar, o saldo desse confronto. Devolve > 0
+   quando "b" fica na frente de "a"; 0 quando não se jogaram ou empataram
+   em tudo. */
+function confrontoDireto(a, b, lista){
+  let pa = 0, pb = 0, ga = 0, gb = 0, houve = false;
+  lista.filter(m => m.fase === "grupos" && encerrado(m)).forEach(m => {
+    const eA = m.casa === a.time.id, eB = m.casa === b.time.id;
+    const par = (eA && m.fora === b.time.id) || (eB && m.fora === a.time.id);
+    if (!par) return;
+    const [pc, pf] = placar(m);
+    const gA = eA ? (Number(pc)||0) : (Number(pf)||0);
+    const gB = eA ? (Number(pf)||0) : (Number(pc)||0);
+    houve = true; ga += gA; gb += gB;
+    if (gA > gB) pa += 3; else if (gB > gA) pb += 3; else { pa++; pb++; }
+  });
+  if (!houve) return 0;
+  return (pb - pa) || (gb - ga);
+}
+
+/* ============================================================
+   QUEM CAI EM CADA VAGA DO MATA-MATA
+   ------------------------------------------------------------
+   Os jogos do mata-mata vêm cadastrados sem time: no lugar deles
+   há um rótulo dizendo de onde sai cada lado — "2º do Grupo B",
+   "Vencedor da Repescagem 1". Era só texto; ninguém traduzia
+   isso em time, então a chave ficava vazia mesmo com a fase de
+   grupos inteira lançada.
+
+   Aqui o rótulo vira time de verdade, lendo a classificação e os
+   vencedores já conhecidos. Enquanto ainda faltar jogo na fase
+   de grupos, o que sai da classificação entra como PRÉVIA: é
+   como a chave ficaria se a copa parasse agora.
+   ============================================================ */
+
+/* Quando o mata-mata ainda não foi cadastrado (ou no modo simulação),
+   a chave é montada pelo formato da copa, só para mostrar a prévia. */
+const CHAVE_PADRAO = [
+  {fase:"semi",  casaRotulo:"1º do Grupo A", foraRotulo:"2º do Grupo B"},
+  {fase:"semi",  casaRotulo:"1º do Grupo B", foraRotulo:"2º do Grupo A"},
+  {fase:"final", casaRotulo:"Vencedor da Semifinal 1", foraRotulo:"Vencedor da Semifinal 2"},
+];
+
+/* Mata-mata empatado vai direto para os pênaltis (Art. 8º): o placar
+   das cobranças fica em penaltisCasa / penaltisFora. */
+const vencedorDe = m => {
+  if (!m || !encerrado(m)) return null;
+  const [pc, pf] = placar(m);
+  if (pc == null || pf == null) return null;
+  if (pc === pf){
+    const a = Number(m.penaltisCasa), b = Number(m.penaltisFora);
+    if (m.penaltisCasa == null || m.penaltisFora == null || a === b) return null;
+    return a > b ? m.casa : m.fora;
+  }
+  return pc > pf ? m.casa : m.fora;
+};
+const penaltisTxt = m => (m && m.penaltisCasa != null && m.penaltisFora != null)
+  ? `(${m.penaltisCasa} - ${m.penaltisFora} pên.)` : "";
+
+const rotuloDeGrupo = r => /(\d)\s*º[^A-Za-z]*(?:do\s*)?(?:Grupo|Gr\.?)\s*([AB])/i.exec(String(r || ""));
+
+function vagaDoRotulo(rotulo, ctx){
+  if (!rotulo) return null;
+  const txt = String(rotulo);
+  const g = rotuloDeGrupo(txt);
+  if (g){
+    const l = (ctx.grupos[g[2].toUpperCase()] || [])[Number(g[1]) - 1];
+    return l ? l.time.id : null;
+  }
+  const r = /Rep(?:escagem|\.)?\s*(\d)/i.exec(txt);
+  if (r) return ctx.vencedorRep[Number(r[1]) - 1] || null;
+  const s = /Semi(?:final|\.)?\s*(\d)/i.exec(txt);
+  if (s) return ctx.vencedorSemi[Number(s[1]) - 1] || null;
+  return null;
+}
+
+function chaveResolvida(lista){
+  const grupos = {A: classificacao("A", lista), B: classificacao("B", lista)};
+  const doGrupo = lista.filter(m => m.fase === "grupos");
+  const faltam = doGrupo.filter(m => !encerrado(m)).length;
+  const jogados = doGrupo.length - faltam;
+
+  const daFase = f => ordenadas(lista).filter(m => m.fase === f);
+  let reps = daFase("repescagem"), semis = daFase("semi"), finais = daFase("final");
+  let esqueleto = false;
+  if (!reps.length && !semis.length && !finais.length){
+    esqueleto = true;
+    const molde = f => CHAVE_PADRAO.filter(x => x.fase === f)
+      .map(x => Object.assign({edicao:EDICAO_ATUAL, status:"agendado", esqueleto:true}, x));
+    reps = molde("repescagem"); semis = molde("semi"); finais = molde("final");
+  }
+
+  const ctx = {grupos, vencedorRep:[], vencedorSemi:[]};
+
+  /* O time já gravado no jogo manda sempre — o rótulo só preenche o que
+     está em branco. Assim, lançar o confronto no admin trava a vaga. */
+  const lado = (id, rotulo) => {
+    if (id) return {id, previa:false};
+    /* com a tabela zerada não há o que deduzir: a classificação sairia na
+       ordem alfabética das turmas e a chave mostraria um confronto
+       inventado. Vaga de vencedor continua valendo — ela não depende da
+       tabela. */
+    if (!jogados && rotuloDeGrupo(rotulo)) return {id:null, previa:false};
+    const achado = vagaDoRotulo(rotulo, ctx);
+    if (!achado) return {id:null, previa:false};
+    /* vaga vinda da classificação só é definitiva com a fase de grupos
+       encerrada; vaga vinda de vencedor já é fato consumado */
+    return {id:achado, previa: rotuloDeGrupo(rotulo) ? faltam > 0 : false};
+  };
+
+  const resolver = m => {
+    const c = lado(m.casa, m.casaRotulo), f = lado(m.fora, m.foraRotulo);
+    /* a chave do jogo é congelada ANTES de preencher os times: sem isso,
+       o cartão preenchido geraria um id diferente do jogo de verdade e o
+       toque abriria "esta partida não está mais na tabela" */
+    const copia = Object.assign({}, m, {id: m.esqueleto ? null : chaveJogo(m),
+      casa:c.id, fora:f.id, previaCasa:c.previa, previaFora:f.previa});
+    /* guarda o objeto cru: o mapa de jogosView casa por identidade, não
+       por chave — dois jogos de mata-mata sem id gerariam a MESMA chave
+       ("2026-repescagem-0-null-null") e um sobrescreveria o outro */
+    Object.defineProperty(copia, "origem", {value:m, enumerable:false});
+    return copia;
+  };
+
+  const R = reps.map(resolver);
+  ctx.vencedorRep = R.map(vencedorDe);
+  const S = semis.map(resolver);
+  ctx.vencedorSemi = S.map(vencedorDe);
+  const F = finais.map(resolver);
+
+  const previas = [...R, ...S, ...F]
+    .reduce((n, m) => n + (m.previaCasa ? 1 : 0) + (m.previaFora ? 1 : 0), 0);
+
+  return {reps:R, semis:S, finais:F, faltam, jogados, esqueleto, previas};
+}
+
+/* Lista que as telas usam: a mesma de jogos(), com as vagas do mata-mata
+   já preenchidas. O admin continua usando jogos() cru, porque ele edita o
+   objeto no lugar e uma cópia perderia o que foi digitado. */
+function jogosView(){
+  const lista = jogos();
+  const ch = chaveResolvida(lista);
+  if (ch.esqueleto) return lista;
+  const porOrigem = new Map();
+  [...ch.reps, ...ch.semis, ...ch.finais].forEach(m => porOrigem.set(m.origem, m));
+  return lista.map(m => porOrigem.get(m) || m);
+}
+
+/* Artilharia: conta os gols lançados por jogador. Gol contra não entra
+   para ninguém — o ponto foi do outro time, o gol não é do artilheiro.
+   A chave é time+nome: dois xarás em turmas diferentes são duas pessoas. */
+function artilharia(lista, doTime){
+  const mapa = new Map();
+  lista.filter(encerrado).forEach(m => {
+    (Array.isArray(m.gols) ? m.gols : []).forEach(g => {
+      if (!g.jogador || g.contra) return;
+      if (doTime && g.time !== doTime) return;
+      const k = g.time + "|" + g.jogador;
+      const r = mapa.get(k) || {jogador:g.jogador, time:g.time, gols:0};
+      r.gols++;
+      mapa.set(k, r);
+    });
+  });
+  return [...mapa.values()].sort((a,b) => b.gols - a.gols || a.jogador.localeCompare(b.jogador));
+}
+
+/* Cartões por jogador. Suspensão: 2 amarelos acumulados na fase de grupos
+   (zeram no mata-mata) ou vermelho no último jogo do time. */
+function disciplina(lista){
+  const mapa = new Map();
+  ordenadas(lista.filter(encerrado)).forEach(m => {
+    (Array.isArray(m.cartoes) ? m.cartoes : []).forEach(c => {
+      if (!c.jogador) return;
+      const k = c.time + "|" + c.jogador;
+      const r = mapa.get(k) || {jogador:c.jogador, time:c.time, am:0, vm:0, amGrupo:0, ultimo:null};
+      if (c.tipo === "vermelho") r.vm++; else { r.am++; if (m.fase === "grupos") r.amGrupo++; }
+      mapa.set(k, r);
+    });
+  });
+  const ultimoJogo = id => ordenadas(lista.filter(m => encerrado(m) && (m.casa === id || m.fora === id))).pop();
+  return [...mapa.values()].map(r => {
+    const u = ultimoJogo(r.time);
+    const doUlt = u && Array.isArray(u.cartoes) ? u.cartoes.filter(c => c.time === r.time && c.jogador === r.jogador) : [];
+    const vermelhoUlt = doUlt.some(c => c.tipo === "vermelho");
+    const fechouDois = u && u.fase === "grupos" && r.amGrupo >= 2 && doUlt.some(c => c.tipo !== "vermelho")
+      && (r.amGrupo % 2 === 0);
+    r.suspenso = !!(vermelhoUlt || fechouDois);
+    return r;
+  }).sort((a,b) => b.vm - a.vm || b.am - a.am || a.jogador.localeCompare(b.jogador));
+}
+
+/* Defesa menos vazada: média de gols sofridos por jogo, porque quem
+   avança no mata-mata joga mais e seria punido pelo número absoluto. */
+function defesas(lista){
+  const linhas = TIMES.map(t => ({time:t, j:0, sofridos:0}));
+  const porId = Object.fromEntries(linhas.map(l => [l.time.id, l]));
+  lista.filter(encerrado).forEach(m => {
+    const c = porId[m.casa], f = porId[m.fora];
+    if (!c || !f) return;
+    const [pc, pf] = placar(m);
+    c.j++; f.j++;
+    c.sofridos += Number(pf) || 0;
+    f.sofridos += Number(pc) || 0;
+  });
+  return linhas.filter(l => l.j > 0).sort((a,b) =>
+    (a.sofridos / a.j) - (b.sofridos / b.j) || a.sofridos - b.sofridos || b.j - a.j
+    || a.time.turma.localeCompare(b.time.turma));
+}
+
+/* O elenco de cada turma é a mesma lista que o admin usa para oferecer
+   os autores dos gols: ELENCO_FIXO manda, e quem apareceu marcando sem
+   estar cadastrado entra depois dele. */
+function elencoDe(id, lista){
+  const fixo = ELENCO_FIXO[id] || [];
+  const gols = artilharia(lista || jogos(), id);
+  const porNome = Object.fromEntries(gols.map(g => [g.jogador, g.gols]));
+  const extras = gols.map(g => g.jogador).filter(n => !fixo.includes(n));
+  return fixo.concat(extras).map(nome => ({nome, gols: porNome[nome] || 0,
+    avulso: !fixo.includes(nome)}));
+}
+
+const ordenadas = lista => lista.slice().sort((a,b) =>
+  String(a.dataHora || "9999").localeCompare(String(b.dataHora || "9999")));
+
+const FASES_MATA = ["repescagem","semi","final"];
+const faseNome = f => ({grupos:"Fase de grupos", repescagem:"Repescagem",
+  semi:"Semifinal", final:"Final"}[f] || "");
+
+function chaveDia(iso){
+  if (!iso) return "sem-data";
+  const d = new Date(iso);
+  if (isNaN(d)) return "sem-data";
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+
+function rotuloDia(chave){
+  if (chave === "sem-data") return "Data a definir";
+  /* os dois ao meio-dia: a diferença sai inteira e o horário de verão
+     não desloca o resultado (meia-noite contra meio-dia arredondava
+     0,5 para cima e o dia de hoje virava "Amanhã") */
+  const hoje = new Date(); hoje.setHours(12,0,0,0);
+  const d = new Date(chave + "T12:00:00");
+  const dif = Math.round((d - hoje) / 86400000);
+  if (dif === 0) return "Hoje";
+  if (dif === 1) return "Amanhã";
+  if (dif === -1) return "Ontem";
+  const dias = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+  const meses = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  return `${dias[d.getDay()]}, ${d.getDate()} ${meses[d.getMonth()]}`;
+}
+
+function hora(iso){
+  if (!iso) return "--:--";
+  const d = new Date(iso);
+  if (isNaN(d)) return "--:--";
+  return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+}
+
+const faixaSimulacao = () => ehSimulacao()
+  ? `<div class="faixa-sim"><b>Simulação</b><span>A tabela oficial ainda não saiu. Estes jogos e placares são exemplo, para mostrar como a tela fica.</span></div>`
+  : "";
+
+/* ---------- componentes ---------- */
+function linhaJogo(m){
+  const c = timeDe(m.casa), f = timeDe(m.fora);
+  const fim = encerrado(m);
+  const [pc, pf] = placar(m);
+  const temPlacar = pc != null && pf != null;
+
+  const rot = fim ? `<span class="rot">Fim</span>`
+    : `<span class="rot">${esc(m.local || "")}</span>`;
+  const val = temPlacar ? `${pc} - ${pf}` : hora(m.dataHora);
+
+  /* o escudo aqui NÃO é clicável: a linha inteira leva à partida,
+     e um alvo menor dentro dela só gera toque sem intenção */
+  const lado = (t, rotulo, pos, venceu, previa) => {
+    const img = t ? `<img src="${escudo(t.id)}" alt="" width="27" height="27">`
+                  : `<span class="sem-escudo"></span>`;
+    const nm = `<span class="nm">${esc(t ? t.nome : (rotulo || "A definir"))}${
+      previa ? " · prévia" : ""}</span>`;
+    return `<span class="lado ${pos}${venceu ? " venceu" : ""}${t ? "" : " indef"}${previa ? " previa" : ""}">
+      ${pos === "casa" ? `${nm}${img}` : `${img}${nm}`}
+    </span>`;
+  };
+
+  return `<div class="jogo ${fim ? "fim" : ""}" role="button" tabindex="0" data-jogo="${esc(chaveJogo(m))}">
+    ${lado(c, m.casaRotulo, "casa", temPlacar && vencedorDe(m) === m.casa, m.previaCasa)}
+    <span class="centro">${rot}<span class="val">${val}</span>${temPlacar && penaltisTxt(m) ? `<span class="rot">${penaltisTxt(m)}</span>` : ""}</span>
+    ${lado(f, m.foraRotulo, "fora", temPlacar && vencedorDe(m) === m.fora, m.previaFora)}
+  </div>`;
+}
+
+/* ---------- tela: partida ---------- */
+const ICONE_BOLA = `<span class="bola"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.2l3.4 2.5-1.3 4h-4.2l-1.3-4z"/><path d="M12 3.1v4.1M19.6 9.3l-4 .4M17.3 18.1l-2.9-2.4M6.7 18.1l2.9-2.4M4.4 9.3l4 .4"/></svg></span>`;
+
+function viewPartida(){
+  const m = jogosView().find(x => chaveJogo(x) === telaJogo);
+  if (!m) return `<div class="vazio"><p>Esta partida não está mais na tabela.</p></div>`;
+  const c = timeDe(m.casa), f = timeDe(m.fora);
+  const fim = encerrado(m);
+  const [pc, pf] = placar(m);
+  const temPlacar = pc != null && pf != null;
+
+  const eq = (t, rotulo) => t
+    ? `<div class="eq">
+        <img class="esc-link" data-time="${t.id}" src="${escudo(t.id)}" alt="Escudo do ${esc(t.nome)}" width="58" height="58">
+        <div><div class="nm">${esc(t.nome)}</div><div class="tn">${esc(t.turma)}</div></div>
+      </div>`
+    : `<div class="eq indef">
+        <span class="sem-escudo grande"></span>
+        <div><div class="nm">${esc(rotulo || "A definir")}</div></div>
+      </div>`;
+
+  const etiqueta = fim ? `<span class="et">Encerrado</span>`
+    : `<span class="et">${esc(rotuloDia(chaveDia(m.dataHora)))}</span>`;
+
+  const ficha = [
+    m.fase === "grupos" ? "Rodada " + (m.rodada || "?") : faseNome(m.fase),
+    m.local || null,
+    m.dataHora ? hora(m.dataHora) : null,
+  ].filter(Boolean);
+
+  const gols = Array.isArray(m.gols) ? m.gols : [];
+  let listaGols;
+  if (gols.length){
+    listaGols = gols.map(g => {
+      const doCasa = g.time === m.casa;
+      const nome = esc(g.jogador || "Gol") + (g.contra ? " (contra)" : "");
+      const quem = `<div class="quem ${doCasa ? "esq" : "dir"}">
+          <div class="a">${nome}</div>
+          ${g.assistencia ? `<div class="b">${esc(g.assistencia)}</div>` : ""}
+        </div>`;
+      return `<div class="gol">${doCasa ? quem : "<div></div>"}${ICONE_BOLA}${doCasa ? "<div></div>" : quem}</div>`;
+    }).join("");
+  } else if (temPlacar && (pc + pf) === 0){
+    listaGols = `<div class="vazio" style="padding:26px 10px"><p>Jogo sem gols.</p></div>`;
+  } else if (temPlacar){
+    listaGols = `<div class="vazio" style="padding:26px 10px"><p>Os autores dos gols ainda não foram lançados.</p></div>`;
+  } else if (!c || !f){
+    listaGols = `<div class="vazio" style="padding:26px 10px"><p>O confronto depende da classificação.</p><p>Assim que os times forem definidos, eles aparecem aqui.</p></div>`;
+  } else {
+    listaGols = `<div class="vazio" style="padding:26px 10px"><p>A partida ainda não começou.</p><p>Os gols aparecem aqui assim que forem marcados.</p></div>`;
+  }
+
+  return `${btnVoltar("Voltar")}
+    <div class="placar">
+      ${eq(c, m.casaRotulo)}
+      <div class="meio">
+        <div class="pl ${temPlacar ? "" : "pend"}">${temPlacar ? `${pc} - ${pf}` : esc(hora(m.dataHora))}</div>
+        ${etiqueta}
+        ${penaltisTxt(m) ? `<span class="et">${penaltisTxt(m)}</span>` : ""}
+      </div>
+      ${eq(f, m.foraRotulo)}
+    </div>
+    <div class="ficha">${ficha.map(x => `<span>${esc(x)}</span>`).join("")}</div>
+    ${faixaSimulacao()}
+    <div class="sec">Gols</div>
+    ${listaGols}
+    ${(Array.isArray(m.cartoes) && m.cartoes.length) ? `<div class="sec">Cartões</div>` + m.cartoes.map(k => {
+      const doCasa = k.time === m.casa;
+      const quem = `<div class="quem ${doCasa ? "esq" : "dir"}"><div class="a">${esc(k.jogador || "Jogador")}</div></div>`;
+      const ic = `<span class="bola" style="display:grid;place-items:center"><i class="cartao-ic ${k.tipo === "vermelho" ? "vermelho" : "amarelo"}"></i></span>`;
+      return `<div class="gol">${doCasa ? quem : "<div></div>"}${ic}${doCasa ? "<div></div>" : quem}</div>`;
+    }).join("") : ""}`;
+}
+
+/* ---------- aba: jogos ---------- */
+function viewJogos(){
+  const lista = ordenadas(jogosView()).filter(m => (m.edicao || EDICAO_ATUAL) === EDICAO_ATUAL);
+  if (!lista.length){
+    return `<div class="vazio">
+      <span class="glyph">Tabela em definição</span>
+      <p>A tabela de jogos da Meller Cup ainda não foi divulgada.</p>
+      <p>Assim que sair, os jogos aparecem aqui por dia — e o próximo abre no topo da tela.</p>
+    </div>`;
+  }
+
+  const iProximo = lista.findIndex(m => !encerrado(m));
+  const dias = [];
+  lista.forEach((m, i) => {
+    const k = chaveDia(m.dataHora);
+    let bloco = dias.find(d => d.k === k);
+    if (!bloco){ bloco = {k, jogos:[], proximo:false}; dias.push(bloco); }
+    bloco.jogos.push(m);
+    if (i === iProximo) bloco.proximo = true;
+  });
+
+  const hoje0 = new Date(); hoje0.setHours(0,0,0,0);
+  let html = faixaSimulacao();
+
+  dias.forEach(d => {
+    const passado = d.k !== "sem-data" && new Date(d.k + "T12:00:00") < hoje0;
+    html += `<div class="dia${passado ? " passado" : ""}"${d.proximo ? ' id="ancora"' : ""}>
+      ${esc(rotuloDia(d.k))}${d.proximo && iProximo > 0 ? `<span class="marca-seguir">a seguir</span>` : ""}</div>`;
+
+    const porRodada = [];
+    d.jogos.forEach(m => {
+      const rot = m.fase === "grupos" ? "Rodada " + (m.rodada || "?") : faseNome(m.fase);
+      let b = porRodada.find(x => x.rot === rot);
+      if (!b){ b = {rot, jogos:[]}; porRodada.push(b); }
+      b.jogos.push(m);
+    });
+    porRodada.forEach(b => {
+      html += `<div class="rodada">${esc(b.rot)}</div><div class="lista">${b.jogos.map(linhaJogo).join("")}</div>`;
+    });
+  });
+
+  if (iProximo === -1){
+    html += `<div class="aviso"><span><b>Copa encerrada.</b> Todos os jogos já foram disputados.</span></div>`;
+  }
+  return html + faixaPatrocinio();
+}
+
+/* ---------- aba: classificação ---------- */
+function viewClassificacao(){
+  let html = `<div class="competicao">
+      <h2>Meller Cup</h2>
+      <button class="seletor-ano" id="btn-ano">${edNome(anoView)} <span class="cx">▼</span></button>
+    </div>`;
+
+  if (anoView !== EDICAO_ATUAL) return html + viewEdicaoAntiga(anoView);
+
+  html += `<div class="segmento">
+      <button class="seg" data-fase="grupos" aria-pressed="${faseView === "grupos"}">Fase de grupos</button>
+      <button class="seg" data-fase="mata" aria-pressed="${faseView === "mata"}">Mata-mata</button>
+      <button class="seg" data-fase="numeros" aria-pressed="${faseView === "numeros"}">Números</button>
+    </div>`;
+
+  const lista = jogosView();
+  if (faseView === "mata") return html + viewMataMata();
+  if (faseView === "numeros") return html + viewNumeros(lista);
+
+  html += faixaSimulacao();
+
+  ["A","B"].forEach(g => {
+    const linhas = classificacao(g, lista);
+    html += `<div class="grupo-cab">Grupo ${g}</div>
+      <table class="tabela"><thead><tr>
+        <th>Time</th><th>J</th><th>Gols</th><th>+/−</th><th>P</th>
+      </tr></thead><tbody>`;
+    linhas.forEach((l, i) => {
+      const fav = l.time.id === favorita;
+      const d = l.j ? destino(i) : null;
+      html += `<tr class="${fav ? "fav" : ""}">
+        <td>
+          <button class="ir-time" data-id="${l.time.id}" style="all:unset;cursor:pointer;display:block">
+            <span class="linha-time">
+              <span class="rule ${d ? d.cls : ""}"></span>
+              <span class="pos">${i+1}</span>
+              <img src="${escudo(l.time.id)}" alt="" width="26" height="26">
+              <span class="txt">
+                <span class="nm">${esc(l.time.nome)}</span>
+                <span class="sub">${l.j ? `${l.v}V ${l.e}E ${l.d}D` : "—"}${l.am ? ` · <i class="cartao-ic amarelo"></i> ${l.am}` : ""}${l.vm ? ` · <i class="cartao-ic vermelho"></i> ${l.vm}` : ""}${d ? ` · <b class="${d.cls}">${d.txt}</b>` : ""}${l.cd ? " · CD" : ""}</span>
+              </span>
+            </span>
+          </button>
+        </td>
+        <td>${l.j}</td><td>${l.gp}:${l.gc}</td>
+        <td>${l.gp-l.gc > 0 ? "+" : ""}${l.gp-l.gc}</td>
+        <td class="pts">${l.p}</td>
+      </tr>`;
+    });
+    html += `</tbody></table>`;
+  });
+
+  const ch = chaveResolvida(jogos());
+  html += `<div class="legenda"><i class="direto"></i> Classificado para a semifinal</div>
+    <button class="trocar" id="btn-previa" style="margin-top:20px">${
+      ch.faltam > 0 ? "Ver a prévia do mata-mata →" : "Ver a chave do mata-mata →"}</button>
+    <div class="aviso"><span>Desempate (Art. 7º): pontos → <b>confronto direto</b> → saldo de gols → gols pró → disciplina (menos vermelhos, depois menos amarelos). CD = ficou à frente pelo confronto direto.</span></div>`;
+  return html;
+}
+
+/* ---------- artilharia e defesa menos vazada ---------- */
+const ICONE_GOL = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.2l3.4 2.5-1.3 4h-4.2l-1.3-4z"/></svg>`;
+const ICONE_ESCUDO = `<svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round"><path d="M12 3.6 19 6.4v5.3c0 3.8-2.8 6.7-7 8-4.2-1.3-7-4.2-7-8V6.4z"/></svg>`;
+
+function viewNumeros(lista){
+  const goleadores = artilharia(lista);
+  const defs = defesas(lista);
+
+  let html = faixaSimulacao();
+
+  if (!goleadores.length){
+    html += `<div class="vazio">
+      <span class="glyph">Sem gols lançados</span>
+      <p>A artilharia aparece aqui assim que os autores dos gols forem lançados.</p>
+      <p>Cada gol lançado com o nome de quem marcou já conta para a lista.</p>
+    </div>`;
+  } else {
+    const l = goleadores[0], t = timeDe(l.time);
+    const empatados = goleadores.filter(g => g.gols === l.gols).length;
+    html += `<div class="destaque-cartao">
+        ${t ? `<img src="${escudo(t.id)}" alt="" width="44" height="44">` : ""}
+        <div style="min-width:0">
+          <div class="rot">${empatados > 1 ? "Artilheiros" : "Artilheiro da copa"}</div>
+          <div class="nm">${esc(empatados > 1 ? empatados + " empatados" : l.jogador)}</div>
+          <div class="sub">${esc(empatados > 1 ? "no topo da lista" : (t ? t.nome : ""))}</div>
+        </div>
+        <div class="big"><div class="v">${l.gols}</div><div class="k">${l.gols === 1 ? "gol" : "gols"}</div></div>
+      </div>`;
+
+    html += `<div class="sec">Artilharia</div>`;
+    html += goleadores.map((g, i) => {
+      const tt = timeDe(g.time);
+      return `<div class="elenco-linha${g.gols === l.gols ? " lider" : ""}">
+        <span class="num-camisa">${i + 1}</span>
+        ${tt ? `<img class="esc-link" data-time="${tt.id}" src="${escudo(tt.id)}" alt="" width="26" height="26">` : ""}
+        <span class="quem">
+          <span class="a">${esc(g.jogador)}</span>
+          <span class="b">${esc(tt ? tt.turma + " · " + tt.nome : "")}</span>
+        </span>
+        <span class="marca-gols">${g.gols}${ICONE_GOL}</span>
+      </div>`;
+    }).join("");
+  }
+
+  if (defs.length){
+    html += `<div class="sec">Defesa menos vazada</div>`;
+    const melhor = defs[0].sofridos / defs[0].j;
+    html += defs.map((d, i) => {
+      const media = d.sofridos / d.j;
+      return `<div class="elenco-linha${media === melhor ? " lider" : ""}">
+        <span class="num-camisa">${i + 1}</span>
+        <img class="esc-link" data-time="${d.time.id}" src="${escudo(d.time.id)}" alt="" width="26" height="26">
+        <span class="quem">
+          <span class="a">${esc(d.time.nome)}</span>
+          <span class="b">${esc(d.time.turma)} · ${d.j} ${d.j === 1 ? "jogo" : "jogos"} · ${media.toFixed(1).replace(".", ",")} por jogo</span>
+        </span>
+        <span class="marca-gols${d.sofridos === 0 ? "" : ""}">${d.sofridos}${ICONE_ESCUDO}</span>
+      </div>`;
+    }).join("");
+    html += `<div class="aviso"><span>A ordem é pela <b>média de gols sofridos por jogo</b> — quem avança no mata-mata joga mais e não pode ser punido por isso. O número à direita é o total sofrido.</span></div>`;
+  }
+
+  const disc = disciplina(lista);
+  if (disc.length){
+    html += `<div class="sec">Cartões</div>` + disc.map(d => {
+      const tt = timeDe(d.time);
+      return `<div class="elenco-linha">
+        ${tt ? `<img class="esc-link" data-time="${tt.id}" src="${escudo(tt.id)}" alt="" width="26" height="26">` : ""}
+        <span class="quem"><span class="a">${esc(d.jogador)}</span>
+          <span class="b">${esc(tt ? tt.nome : "")}${d.suspenso ? " · <b style='color:#E0353B'>suspenso no próximo jogo</b>" : ""}</span></span>
+        <span class="marca-gols">${d.am ? `${d.am} <i class="cartao-ic amarelo"></i>` : ""}${d.vm ? ` ${d.vm} <i class="cartao-ic vermelho"></i>` : ""}</span>
+      </div>`;
+    }).join("") + `<div class="aviso"><span>2 amarelos na fase de grupos ou 1 vermelho = suspensão automática no jogo seguinte. Os amarelos zeram nas semifinais (Art. 18º).</span></div>`;
+  }
+  html += `<div class="aviso"><span><b>Premiações individuais:</b> artilheiro e melhor goleiro (escolhido pela organização).</span></div>`;
+  return html;
+}
+
+/* Chave em árvore: os confrontos mais distantes nas pontas e a final no
+   meio, que é como se lê um mata-mata de olho. A ordem vertical segue o
+   caminho real — Repescagem 1 alimenta a Semifinal 1, e assim por diante. */
+
+const TROFEU = `<svg class="trofeu" viewBox="0 0 24 28" aria-hidden="true">
+  <path d="M7 2h10v7a5 5 0 0 1-10 0z"/>
+  <path d="M7 4H4v2a4 4 0 0 0 3 3.8M17 4h3v2a4 4 0 0 1-3 3.8"/>
+  <path d="M12 14v5M8.5 22h7l1 4h-9z"/>
+</svg>`;
+
+/* "2º do Grupo B" não cabe num cartão de 78px: encurta para "2º Gr. B" */
+const criterioCurto = t => !t ? "A definir" : t
+  .replace("do Grupo", "Gr.")
+  .replace("Vencedor da", "Venc.")
+  .replace("Vencedor", "Venc.")
+  .replace("Semifinal", "Semi");
+
+function cartaoChave(m, grande){
+  const c = timeDe(m.casa), f = timeDe(m.fora);
+  const fim = encerrado(m);
+  const [pc, pf] = placar(m);
+  const tem = pc != null && pf != null;
+
+  const eq = (t, rotulo, previa) => t
+    ? `<span class="cc-eq${previa ? " previa" : ""}"><img src="${escudo(t.id)}" alt="" width="34" height="34">
+        <span class="cc-tn">${esc(t.turma)}</span>
+        ${previa ? `<span class="cc-previa">prévia</span>` : ""}</span>`
+    : `<span class="cc-eq indef"><span class="sem-escudo"></span>
+        <span class="cc-tn">${esc(criterioCurto(rotulo))}</span></span>`;
+
+  const meio = tem
+    ? `<span class="cc-placar">${pc} - ${pf}</span>${penaltisTxt(m) ? `<span class="cc-vs" style="font-size:10px">${penaltisTxt(m)}</span>` : ""}`
+    : (grande ? TROFEU : `<span class="cc-vs">×</span>`);
+
+  /* cartão do esqueleto (chave montada pelo formato, sem jogo cadastrado)
+     não abre partida nenhuma: sem role, sem tabindex, sem data-jogo */
+  const clicavel = !m.esqueleto;
+
+  return `<div class="cc${grande ? " grande" : ""}${m.fase === "repescagem" ? " repesca" : ""}${
+       clicavel ? "" : " esqueleto"}"
+       ${clicavel ? `role="button" tabindex="0" data-jogo="${esc(chaveJogo(m))}"` : ""}>
+    <div class="cc-hora">${fim ? "Encerrado" : (m.dataHora ? esc(hora(m.dataHora)) : "a definir")}</div>
+    <div class="cc-times">
+      ${eq(c, m.casaRotulo, m.previaCasa)}
+      <span class="cc-meio">${meio}</span>
+      ${eq(f, m.foraRotulo, m.previaFora)}
+    </div>
+    <div class="cc-base">${esc(m.local || "")}</div>
+  </div>`;
+}
+
+/* Faixa de prévia: enquanto faltar jogo na fase de grupos, a chave que
+   aparece é a de agora, não a definitiva. */
+const faixaPrevia = faltam => faltam > 0
+  ? `<div class="faixa-previa"><b>Prévia</b><span>É como a chave ficaria se a fase de grupos parasse agora. ${
+      faltam === 1 ? "Falta 1 jogo" : "Faltam " + faltam + " jogos"} — quem está marcado como <b style="font-size:inherit;letter-spacing:0;text-transform:none;padding:0">prévia</b> ainda pode mudar.</span></div>`
+  : "";
+
+function viewMataMata(){
+  /* sempre a partir da lista CRUA: numa lista já resolvida os times
+     chegariam preenchidos e a marca de "prévia" se perderia */
+  const ch = chaveResolvida(jogos());
+  const {semis, finais} = ch;
+
+  /* sem nenhum jogo de grupo lançado não há o que prever: a classificação
+     estaria zerada e a chave sairia na ordem alfabética das turmas */
+  /* só vale para a chave montada pelo formato: quando os confrontos estão
+     cadastrados de verdade, a árvore aparece com os rótulos e os horários
+     mesmo antes de a fase de grupos começar */
+  if (ch.esqueleto && !ch.jogados){
+    return `<div class="vazio">
+      <span class="glyph">Ainda não definido</span>
+      <p>O mata-mata começa quando a fase de grupos terminar.</p>
+      <p>Os 2 primeiros de cada grupo vão à semifinal: 1º A x 2º B e 1º B x 2º A.</p>
+    </div>`;
+  }
+
+  const degraus = [
+    semis[0]  && {rot:"Semifinal 1",  m:semis[0]},
+    finais[0] && {rot:"Final",        m:finais[0], cls:"grande", grande:true},
+    semis[1]  && {rot:"Semifinal 2",  m:semis[1]},
+  ].filter(Boolean);
+
+  const arvore = `<div class="chave">` + degraus.map((d, i) =>
+    `${i ? `<div class="conector"></div>` : ""}
+     <div class="chave-rot ${d.cls || ""}">${esc(d.rot)}</div>
+     ${cartaoChave(d.m, d.grande)}`
+  ).join("") + `</div>`;
+
+  return faixaSimulacao() + (ch.previas ? faixaPrevia(ch.faltam) : "") + arvore
+    + (ch.esqueleto ? `<div class="aviso"><span>Os jogos do mata-mata ainda não foram cadastrados. Esta chave é montada pelo <b>formato da copa</b> — horário e quadra entram quando a organização lançar os confrontos.</span></div>` : "")
+    + terceiroLugar(semis)
+    + `<div class="aviso"><span>Empate no mata-mata vai direto para os <b>pênaltis</b>: 3 cobranças por equipe e, persistindo, alternadas. Não há jogo de 3º lugar.</span></div>`
+    + (ch.faltam === 0 ? `<div class="aviso"><span><b>Fase de grupos encerrada.</b> Os classificados às semifinais estão definidos.</span></div>` : "");
+}
+
+/* 3º lugar sem jogo (Art. 9º): entre os eliminados nas semis, pontos na
+   fase de grupos, confronto direto (se do mesmo grupo) e saldo. */
+function terceiroLugar(semis){
+  if (semis.length < 2) return "";
+  const perd = semis.map(m => { const v = vencedorDe(m); return v ? (v === m.casa ? m.fora : m.casa) : null; });
+  if (!perd[0] || !perd[1]) return "";
+  const lista = jogos();
+  const linha = id => { const t = timeDe(id); return classificacao(t.grupo, lista).find(l => l.time.id === id); };
+  const [a, b] = perd.map(linha);
+  let dif = b.p - a.p;
+  if (!dif && a.time.grupo === b.time.grupo) dif = confrontoDireto(a, b, lista);
+  if (!dif) dif = (b.gp - b.gc) - (a.gp - a.gc);
+  if (!dif) return "";
+  const t = dif > 0 ? b.time : a.time;
+  return `<div class="sec">3º lugar</div><div class="podio">
+      <span class="rot">3º</span>
+      <img class="esc-link" data-time="${t.id}" src="${escudo(t.id)}" alt="" width="32" height="32"><span class="nm">${esc(t.nome)}</span>
+    </div>`;
+}
+
+function viewEdicaoAntiga(ano){
+  const h = HALL.find(x => x.ano === ano);
+  if (!h) return `<div class="vazio"><p>Sem registro desta edição.</p></div>`;
+  const linha = (id, rot, cls) => {
+    const t = qualquerTime(id), ativo = !!timeDe(id);
+    return `<div class="podio">
+      <span class="rot ${cls}">${rot}</span>
+      ${t ? `<img class="${ativo ? "esc-link" : "sem-link"}" ${ativo ? `data-time="${t.id}"` : ""} src="${escudo(id)}" alt="Escudo do ${esc(t.nome)}" width="32" height="32"><span class="nm">${esc(t.nome)}</span>`
+          : `<span class="na">a confirmar</span>`}
+    </div>`;
+  };
+  return `<div style="height:14px"></div>
+    ${linha(h.campeao, "Campeão", "ouro")}
+    ${linha(h.vice, "Vice", "")}
+    ${linha(h.terceiro, "3º lugar", "")}
+    ${linha(h.quarto, "4º lugar", "")}
+    <div class="aviso"><span><b>Local:</b> ${esc(h.local)}</span></div>`;
+}
+
+/* ---------- perfil do time: aba elenco ---------- */
+/* A lista aqui é a MESMA que o admin oferece na hora de lançar quem
+   marcou. Cadastrou no elenco, aparece lá; marcou sem estar cadastrado,
+   entra aqui depois, marcado como fora da lista. */
+function viewElenco(id, lista){
+  const t = timeDe(id);
+  const elenco = elencoDe(id, lista);
+
+  if (!elenco.length){
+    return `<div class="vazio">
+      <span class="glyph">Elenco não enviado</span>
+      <p>O ${esc(t.nome)} ainda não mandou a lista de jogadores.</p>
+      <p>Com o elenco aqui, lançar gol vira escolher um nome — e a artilharia se monta sozinha.</p>
+    </div>`;
+  }
+
+  const total = elenco.reduce((n, j) => n + j.gols, 0);
+  const artilheiro = Math.max(...elenco.map(j => j.gols));
+
+  return `<div class="sec">Elenco<span class="hint">${elenco.length} ${
+      elenco.length === 1 ? "jogador" : "jogadores"} · ${total} ${
+      total === 1 ? "gol" : "gols"} na copa</span></div>
+    ${elenco.map((j, i) => `<div class="elenco-linha${
+        j.gols && j.gols === artilheiro ? " lider" : ""}">
+      <span class="num-camisa">${i + 1}</span>
+      <span class="quem">
+        <span class="a">${esc(j.nome)}${PAPEIS[id + "|" + j.nome] ? `<span class="papel">${PAPEIS[id + "|" + j.nome] === "C" ? "Capitão" : "Goleiro"}</span>` : ""}</span>
+        ${j.avulso ? `<span class="b">fora da lista inscrita</span>` : ""}
+      </span>
+      <span class="marca-gols${j.gols ? "" : " zero"}">${j.gols}${ICONE_GOL}</span>
+    </div>`).join("")}
+    ${total === 0 ? `<div class="aviso"><span>Ninguém marcou ainda nesta edição.</span></div>` : ""}`;
+}
+
+/* ---------- aba: meu time ---------- */
+function viewMeuTime(){
+  const id = telaTime || favorita;
+  if (!id){
+    return `<div class="vazio" style="padding:40px 18px 30px">
+        <span class="glyph">Nenhum time escolhido</span>
+        <p>Escolha o seu time para ver aqui os jogos dele e a posição no grupo.</p>
+      </div>
+      <div class="grade" id="grade-inline">${TIMES.map(t =>
+        `<button class="escolha" data-id="${t.id}">
+          <img src="${escudo(t.id)}" alt="Escudo do ${esc(t.nome)}">
+          <span class="tn">${esc(t.turma)}</span>
+        </button>`).join("")}</div>`;
+  }
+
+  const lista = jogosView();
+  const t = timeDe(id);
+  const linhas = classificacao(t.grupo, lista);
+  const pos = linhas.findIndex(l => l.time.id === id);
+  const l = linhas[pos];
+  const meus = ordenadas(lista).filter(m => m.casa === id || m.fora === id);
+  const proximos = meus.filter(m => !encerrado(m));
+  const passados = meus.filter(encerrado).reverse();
+  const ehFav = favorita === id;
+
+  const conquistas = [];
+  HALL.forEach(h => {
+    if (h.campeao === id) conquistas.push("Campeão · " + edNome(h.ano));
+    if (h.vice === id) conquistas.push("Vice · " + edNome(h.ano));
+    if (h.terceiro === id) conquistas.push("3º · " + edNome(h.ano));
+    if (h.quarto === id) conquistas.push("4º · " + edNome(h.ano));
+  });
+
+  const segmento = `<div class="segmento" style="margin-top:16px">
+      <button class="seg" data-perfil="geral" aria-pressed="${perfilAba === "geral"}">Visão geral</button>
+      <button class="seg" data-perfil="elenco" aria-pressed="${perfilAba === "elenco"}">Elenco</button>
+    </div>`;
+
+  const geral = `<div class="sec">Fase de grupos<span class="hint">${l.j ? (pos+1) + "º no grupo " + t.grupo : "ainda sem jogos"}</span></div>
+    <div class="resumo">
+      <div><div class="v">${l.p}</div><div class="k">Pts</div></div>
+      <div><div class="v">${l.j}</div><div class="k">J</div></div>
+      <div><div class="v">${l.v}</div><div class="k">V</div></div>
+      <div><div class="v">${l.e}</div><div class="k">E</div></div>
+      <div><div class="v">${l.d}</div><div class="k">D</div></div>
+      <div><div class="v">${l.gp-l.gc > 0 ? "+" : ""}${l.gp-l.gc}</div><div class="k">SG</div></div>
+    </div>
+
+    <div class="sec">Próximos jogos</div>
+    ${proximos.length ? `<div class="lista">${proximos.map(linhaJogo).join("")}</div>`
+      : `<div class="vazio" style="padding:26px 10px"><p>Nenhum jogo agendado.</p></div>`}
+
+    <div class="sec">Resultados</div>
+    ${passados.length ? `<div class="lista">${passados.map(linhaJogo).join("")}</div>`
+      : `<div class="vazio" style="padding:26px 10px"><p>O time ainda não entrou em campo nesta edição.</p></div>`}
+
+    ${conquistas.length ? `<div class="sec">Na história da copa</div>
+      <div class="hero-meta" style="gap:7px;margin-top:10px">${conquistas.map(c =>
+        `<span style="border:1px solid var(--line-solid);border-radius:999px;padding:4px 10px;color:var(--gold);font-size:11.5px;font-weight:600">${c}</span>`).join("")}</div>` : ""}`;
+
+  return `${btnVoltar("Voltar")}
+    <div class="hero">
+      <img src="${escudo(id)}" alt="Escudo do ${esc(t.nome)}" width="70" height="70">
+      <div style="min-width:0">
+        <h1>${esc(t.nome)}</h1>
+        ${t.insta ? `<a class="insta" href="https://instagram.com/${esc(t.insta)}" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+          @${esc(t.insta)}</a>` : ""}
+        <div class="hero-meta">
+          <span>${esc(t.turma)}</span><span>Grupo ${t.grupo}</span>
+          ${ehFav ? `<span class="destaque" style="background:${t.cor}">Meu time</span>` : ""}
+        </div>
+      </div>
+    </div>
+
+    ${t.bio ? `<p class="bio">${esc(t.bio)}</p>` : ""}
+
+    ${faixaSimulacao()}
+    ${segmento}
+    ${perfilAba === "elenco" ? viewElenco(id, lista) : geral}
+
+    <button class="trocar" id="btn-trocar">Trocar de time</button>`;
+}
+
+/* ---------- aba: a copa ---------- */
+const ICONE_INSTA = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>`;
+
+function faixaPatrocinio(){
+  return `<div class="patro-faixa"><div class="rotulo">Patrocinadores</div>
+    <div class="patro-grade">${PATROCINADORES.map(p =>
+      `<a class="patro" href="https://instagram.com/${esc(p.insta)}" target="_blank" rel="noopener">
+        <img src="${esc(p.logo)}" alt="${esc(p.nome)}" loading="lazy"><span>${esc(p.nome)}</span></a>`).join("")}</div></div>`;
+}
+
+function viewCopa(){
+  return `<div class="info-hero">
+      <img src="escudos/meller.png" alt="Meller Cup">
+      <h1>MELLER <em>CUP</em></h1>
+      <p>3ª edição · Futebol suíço (7 na linha + goleiro)</p>
+    </div>
+    <div class="info-cards">
+      <div class="info-card"><div class="k">Data</div><div class="v">Sáb, 5 de dezembro</div><div class="s">Chegada 07:20 · 1º jogo 08:00</div></div>
+      <div class="info-card"><div class="k">Local</div><div class="v">Arena Ferrari</div><div class="s">Estr. João Batista de Campos, 272 — Pq. Ind. Bandeirantes</div></div>
+      <div class="info-card"><div class="k">Formato</div><div class="v">8 times · 2 grupos</div><div class="s">2 primeiros de cada grupo vão à semi</div></div>
+      <div class="info-card"><div class="k">Duração</div><div class="v">2 × 17 min</div><div class="s">Final: 2 × 19 min</div></div>
+    </div>
+    <a class="btn-insta" href="https://instagram.com/${INSTA_COPA}" target="_blank" rel="noopener">${ICONE_INSTA}Siga @${INSTA_COPA}</a>
+
+    <div class="sec">Regras principais</div>
+    <ul class="regras">
+      <li><b>Desempate nos grupos:</b> pontos, confronto direto, saldo, gols pró e disciplina.</li>
+      <li><b>Mata-mata empatado:</b> sem prorrogação — 3 pênaltis por equipe e depois alternados.</li>
+      <li><b>3º lugar:</b> sem jogo. Entre os eliminados nas semis: pontos na fase de grupos, confronto direto e saldo.</li>
+      <li><b>W.O.:</b> 5 minutos de tolerância; depois, 2 a 0 para quem está presente.</li>
+      <li><b>Faltas:</b> a partir da 6ª falta coletiva, tiro livre indireto.</li>
+      <li><b>Cartões:</b> 2 amarelos na fase de grupos ou 1 vermelho = suspensão no jogo seguinte. Amarelos zeram nas semis.</li>
+      <li><b>Substituições:</b> ilimitadas e volantes. Goleiro tem 5 segundos para repor a bola.</li>
+      <li><b>Premiação:</b> troféus e medalhas, artilheiro e melhor goleiro.</li>
+    </ul>
+    ${faixaPatrocinio()}
+    <div class="aviso"><span>Organização: Davi e Daniel Meller.</span></div>`;
+}
+
+/* ---------- render ---------- */
+function render(){
+  const main = document.getElementById("main");
+  document.getElementById("tabbar").hidden = modoAdmin;
+  if (modoAdmin){
+    document.getElementById("onboarding").hidden = true;
+    main.innerHTML = viewAdmin();
+    return;
+  }
+  if (telaJogo) main.innerHTML = viewPartida();
+  else if (aba === "jogos") main.innerHTML = viewJogos();
+  else if (aba === "classificacao") main.innerHTML = viewClassificacao();
+  else if (aba === "copa") main.innerHTML = viewCopa();
+  else main.innerHTML = viewMeuTime();
+
+  document.querySelectorAll("#tabbar .tab").forEach(b =>
+    b.setAttribute("aria-selected", String(!telaJogo && b.dataset.aba === aba)));
+
+  const t = favorita ? timeDe(favorita) : null;
+  const abaTime = document.getElementById("tab-meutime");
+  abaTime.innerHTML = t
+    ? `<img class="escudo-aba" src="${escudo(t.id)}" alt="" width="19" height="19">${esc(t.turma)}`
+    : `<svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M12 4.2 18.5 7v5.2c0 3.6-2.6 6.3-6.5 7.6-3.9-1.3-6.5-4-6.5-7.6V7z"/></svg>Meu time`;
+
+  const btn = document.getElementById("btn-turma");
+  btn.hidden = !!t;
+  if (!t) btn.textContent = "Escolher time";
+
+  if (aba === "jogos" && !telaJogo && !jaRolou){
+    const alvo = document.getElementById("ancora");
+    if (alvo){ jaRolou = true; main.scrollTop = Math.max(0, alvo.offsetTop - 10); }
+  }
+}
+
+/* ---------- eventos ---------- */
+document.getElementById("tabbar").addEventListener("click", ev => {
+  const b = ev.target.closest(".tab");
+  if (!b) return;
+  aba = b.dataset.aba; telaTime = null; telaJogo = null; pilha = []; perfilAba = "geral"; fecharMenu();
+  document.getElementById("main").scrollTop = 0;
+  jaRolou = aba !== "jogos";
+  render();
+});
+
+document.getElementById("main").addEventListener("click", ev => {
+  if (ev.target.closest("#btn-voltar")){ voltar(); return; }
+
+  /* escudo tem prioridade sobre a linha do jogo */
+  const escudoAlvo = ev.target.closest(".esc-link");
+  if (escudoAlvo){
+    ev.stopPropagation();
+    navegar({aba:"meutime", telaTime:escudoAlvo.dataset.time});
+    return;
+  }
+
+  const seg = ev.target.closest(".seg[data-fase]");
+  if (seg){ faseView = seg.dataset.fase; render(); return; }
+
+  const segPerfil = ev.target.closest(".seg[data-perfil]");
+  if (segPerfil){ perfilAba = segPerfil.dataset.perfil; render(); return; }
+
+  const linha = ev.target.closest(".jogo, .cc");
+  if (linha){ navegar({telaJogo: linha.dataset.jogo}); return; }
+
+  const irTime = ev.target.closest(".ir-time");
+  if (irTime){ navegar({aba:"meutime", telaTime:irTime.dataset.id}); return; }
+
+  const escolha = ev.target.closest("#grade-inline .escolha");
+  if (escolha){ salvarFavorita(escolha.dataset.id); telaTime = null; render(); return; }
+
+  if (ev.target.closest("#btn-previa")){ faseView = "mata"; document.getElementById("main").scrollTop = 0; render(); return; }
+  if (ev.target.closest("#btn-trocar")){ document.getElementById("onboarding").hidden = false; return; }
+  if (ev.target.closest("#btn-ano")){ toggleMenu(ev.target.closest("#btn-ano")); return; }
+});
+
+/* teclado: a linha do jogo é um botão */
+document.getElementById("main").addEventListener("keydown", ev => {
+  if (ev.key !== "Enter" && ev.key !== " ") return;
+  const linha = ev.target.closest(".jogo, .cc");
+  if (!linha) return;
+  ev.preventDefault();
+  navegar({telaJogo: linha.dataset.jogo});
+});
+
+document.getElementById("btn-turma").addEventListener("click", () => {
+  document.getElementById("onboarding").hidden = false;
+});
+
+/* ---------- menu de anos ---------- */
+function fecharMenu(){
+  const m = document.getElementById("menu-anos");
+  if (m) m.remove();
+  menuAberto = false;
+}
+function toggleMenu(btn){
+  if (menuAberto){ fecharMenu(); return; }
+  const anos = [EDICAO_ATUAL, ...HALL.map(h => h.ano)];
+  const el = document.createElement("div");
+  el.className = "menu-anos"; el.id = "menu-anos";
+  el.style.top = (btn.offsetTop + btn.offsetHeight + 6) + "px";
+  el.innerHTML = anos.map(a => `<button data-ano="${a}" aria-current="${a === anoView}">${edNome(a)}</button>`).join("");
+  el.addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    anoView = Number(b.dataset.ano);
+    fecharMenu(); render();
+  });
+  document.getElementById("main").appendChild(el);
+  menuAberto = true;
+}
+
+/* ---------- escolha de turma ---------- */
+const overlay = document.getElementById("onboarding");
+document.getElementById("grade-escolha").innerHTML = TIMES.map(t =>
+  `<button class="escolha" data-id="${t.id}">
+    <img src="${escudo(t.id)}" alt="Escudo do ${esc(t.nome)}">
+    <span class="tn">${esc(t.turma)}</span>
+  </button>`).join("");
+document.getElementById("grade-escolha").addEventListener("click", ev => {
+  const b = ev.target.closest(".escolha");
+  if (!b) return;
+  salvarFavorita(b.dataset.id);
+  telaTime = null; overlay.hidden = true; render();
+});
+document.getElementById("btn-pular").addEventListener("click", () => { overlay.hidden = true; render(); });
+if (!favorita && !modoAdmin) overlay.hidden = false;
+
+/* ============================================================
+   ADMINISTRAÇÃO — abre em #admin, não aparece em nenhum menu
+   ------------------------------------------------------------
+   Grava direto no dados.json do repositório, pela API do GitHub.
+   O token fica só no navegador de quem administra (localStorage),
+   nunca no código publicado. Qualquer pessoa consegue abrir esta
+   tela; sem token, ninguém consegue salvar nada — a trava é o
+   token, não o endereço.
+
+   Para trocar por Firebase depois, o que muda é só gravarRemoto().
+   ============================================================ */
+
+const CHAVE_GH = "meller-cup-gh";
+
+function ghConfig(){
+  try { return JSON.parse(localStorage.getItem(CHAVE_GH) || "null") || {}; }
+  catch (e) { return {}; }
+}
+function ghGuardar(cfg){
+  try { localStorage.setItem(CHAVE_GH, JSON.stringify(cfg)); } catch (e) {}
+}
+function ghEsquecer(){
+  try { localStorage.removeItem(CHAVE_GH); } catch (e) {}
+}
+
+/* o próprio endereço já diz o repositório quando está no GitHub Pages */
+function repoDoEndereco(){
+  const h = location.hostname, partes = location.pathname.split("/").filter(Boolean);
+  if (h.endsWith(".github.io")) return {owner: h.split(".")[0], repo: partes[0] || ""};
+  return {owner: "", repo: ""};
+}
+
+const paraB64 = txt => {
+  const bytes = new TextEncoder().encode(txt);
+  let bin = "";
+  bytes.forEach(b => { bin += String.fromCharCode(b); });
+  return btoa(bin);
+};
+const deB64 = b64 => new TextDecoder().decode(
+  Uint8Array.from(atob(b64.replace(/\s/g, "")), c => c.charCodeAt(0)));
+
+async function ghArquivo(){
+  const {owner, repo, token} = ghConfig();
+  const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/dados.json`, {
+    headers: {Authorization: "Bearer " + token, Accept: "application/vnd.github+json"},
+    cache: "no-store",
+  });
+  if (!r.ok) throw new Error(r.status === 401 || r.status === 403
+    ? "Token recusado pelo GitHub. Confira se ele tem permissão de escrita neste repositório."
+    : r.status === 404 ? "Repositório ou arquivo dados.json não encontrado."
+    : "GitHub respondeu " + r.status);
+  const j = await r.json();
+  return {doc: JSON.parse(deB64(j.content)), sha: j.sha};
+}
+
+async function gravarRemoto(doc, sha, mensagem){
+  const {owner, repo, token} = ghConfig();
+  const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/dados.json`, {
+    method: "PUT",
+    headers: {Authorization: "Bearer " + token, Accept: "application/vnd.github+json",
+              "Content-Type": "application/json"},
+    body: JSON.stringify({
+      message: mensagem,
+      content: paraB64(JSON.stringify(doc, null, 2) + "\n"),
+      sha,
+    }),
+  });
+  if (!r.ok){
+    const t = await r.text().catch(() => "");
+    throw new Error(r.status === 409
+      ? "O arquivo mudou no GitHub enquanto você editava. Abra a tela de novo e refaça este lançamento."
+      : "Não consegui salvar (GitHub " + r.status + "). " + t.slice(0, 120));
+  }
+}
+
+/* ---------- entrada: configurar o acesso ---------- */
+function viewAdminAcesso(){
+  const cfg = ghConfig(), sug = repoDoEndereco();
+  return `${cabecalhoAdmin("Acesso")}
+    <p class="campo dica" style="margin-top:14px">Esta tela grava direto no repositório do app. Ela pede um token do GitHub com permissão de escrita — ele fica guardado só neste celular.</p>
+    <label class="campo"><span>Usuário ou organização</span>
+      <input id="adm-owner" value="${esc(cfg.owner || sug.owner)}" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+    <label class="campo"><span>Repositório</span>
+      <input id="adm-repo" value="${esc(cfg.repo || sug.repo)}" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+    <label class="campo"><span>Token</span>
+      <input id="adm-token" type="password" value="" placeholder="github_pat_..." autocapitalize="off" autocorrect="off" spellcheck="false">
+      <span class="dica">No GitHub: Settings → Developer settings → Personal access tokens → Fine-grained. Dê acesso só a este repositório, com <b>Contents: Read and write</b>. Guarde o token em algum lugar — o GitHub só mostra uma vez.</span></label>
+    <button class="btn" id="adm-entrar">Salvar acesso</button>
+    ${cfg.token ? `<button class="btn secundario" id="adm-sair">Esquecer o token deste aparelho</button>` : ""}
+    ${admAviso ? `<div class="aviso-adm ${admAviso.tipo}">${admAviso.texto}</div>` : ""}`;
+}
+
+const cabecalhoAdmin = (titulo) => `<div class="adm-topo">
+    <h1>${esc(titulo)}</h1><span class="tag">Admin</span>
+    <button class="adm-acao" id="adm-fechar">Sair</button>
+  </div>`;
+
+/* Casa cada jogo CRU com a sua versão resolvida (times já deduzidos do
+   rótulo). O admin edita o objeto cru no lugar, então aqui só se olha
+   para a versão resolvida — nada é trocado por baixo. */
+function resolvidosPorOrigem(){
+  const ch = chaveResolvida(jogos());
+  const mapa = new Map();
+  if (!ch.esqueleto) [...ch.reps, ...ch.semis, ...ch.finais]
+    .forEach(x => { if (x.origem) mapa.set(x.origem, x); });
+  return mapa;
+}
+
+/* Preenche os times de um jogo de mata-mata que ainda está em branco,
+   mas SÓ quando a vaga já é definitiva: prévia não pode virar confronto
+   gravado, senão um resultado de última rodada deixaria o dados.json com
+   o confronto errado. Fica marcado com "auto" para a tela avisar que
+   ainda falta salvar. */
+function admPreencher(m){
+  if (!m || m.fase === "grupos" || (m.casa && m.fora)) return;
+  const r = resolvidosPorOrigem().get(m);
+  if (!r) return;
+  if (!m.casa && r.casa && !r.previaCasa){ m.casa = r.casa; m.autoCasa = true; }
+  if (!m.fora && r.fora && !r.previaFora){ m.fora = r.fora; m.autoFora = true; }
+}
+
+/* ---------- lista de jogos ---------- */
+function viewAdminLista(){
+  const lista = ordenadas(jogos());
+  const resolvidos = resolvidosPorOrigem();
+  let html = cabecalhoAdmin("Lançar resultados");
+  if (admAviso) html += `<div class="aviso-adm ${admAviso.tipo}">${admAviso.texto}</div>`;
+
+  let faseAtual = null;
+  lista.forEach(m => {
+    const rot = m.fase === "grupos" ? "Rodada " + (m.rodada || "?") : faseNome(m.fase);
+    if (rot !== faseAtual){ faseAtual = rot; html += `<div class="rodada">${esc(rot)}</div>`; }
+    /* o jogo continua sendo o cru; só os NOMES vêm da versão resolvida */
+    const r = resolvidos.get(m) || m;
+    const c = timeDe(r.casa), f = timeDe(r.fora);
+    const [pc, pf] = placar(m);
+    const nome = (t, rotulo, previa) => t
+      ? esc(t.turma) + (previa ? ` <span class="quando">(prévia)</span>` : "")
+      : esc(criterioCurto(rotulo) || "?");
+    html += `<button class="adm-item" data-adm-jogo="${esc(chaveJogo(m))}">
+      <span class="quem">${nome(c, m.casaRotulo, r.previaCasa)} × ${nome(f, m.foraRotulo, r.previaFora)}
+        <span class="quando" style="display:block">${esc(hora(m.dataHora))} · ${esc(m.local || "")}</span></span>
+      <span class="est ${encerrado(m) ? "pronto" : "aberto"}">${
+        encerrado(m) ? `${pc}-${pf}` : "a jogar"}</span>
+    </button>`;
+  });
+  /* Atalho de manutenção: devolve todos os jogos do mata-mata ao cálculo.
+     Serve para desfazer confrontos que ficaram gravados no arquivo e para
+     zerar a chave depois de um teste. */
+  const temMata = lista.some(m => m.fase !== "grupos" &&
+    (m.casa || m.fora || encerrado(m)));
+  if (temMata){
+    html += `<button class="btn secundario" id="adm-limpar" ${admSalvando ? "disabled" : ""}
+      style="${admConfirmaLimpar ? "color:var(--red);border-color:var(--red)" : ""}">${
+      admSalvando ? "Limpando…"
+      : admConfirmaLimpar ? "Confirmar: apagar toda a chave?"
+      : "Limpar o mata-mata"}</button>`;
+    if (admConfirmaLimpar) html += `<p class="campo dica" style="text-align:center">Apaga times, placares e gols das semifinais e da final. A fase de grupos não é tocada. Depois disso a chave volta a ser calculada pela classificação.</p>`;
+  }
+  html += `<button class="btn secundario" id="adm-config">Trocar o acesso do GitHub</button>`;
+  return html;
+}
+
+/* ---------- limpar o mata-mata ---------- */
+async function admLimparMata(){
+  if (admSalvando) return;
+  admSalvando = true; admAviso = null; render();
+  try {
+    const {doc, sha} = await ghArquivo();
+    const sujo = p => p.fase !== "grupos" && (p.casa || p.fora ||
+      p.golsCasa != null || p.golsFora != null || (p.gols || []).length ||
+      p.status === "encerrado" || p.status === "wo");
+    const alvos = (doc.partidas || []).filter(sujo);
+    if (!alvos.length){
+      admAviso = {tipo:"ok", texto:"O mata-mata já estava limpo."};
+    } else {
+      alvos.forEach(p => {
+        p.casa = null; p.fora = null;
+        p.golsCasa = null; p.golsFora = null;
+        p.gols = []; p.status = "agendado";
+      });
+      doc.atualizadoEm = new Date().toISOString();
+      await gravarRemoto(doc, sha, "Limpa o mata-mata: a chave volta a ser calculada");
+      /* a releitura do arquivo fica parada enquanto o admin está aberto,
+         então a tela precisa ser zerada aqui também */
+      jogos().forEach(m => { if (sujo(m)){
+        m.casa = null; m.fora = null; m.golsCasa = null; m.golsFora = null;
+        m.gols = []; m.status = "agendado";
+        m.autoCasa = false; m.autoFora = false;
+      }});
+      admAviso = {tipo:"ok", texto:`<b>Mata-mata limpo.</b> ${alvos.length} ${
+        alvos.length === 1 ? "jogo voltou" : "jogos voltaram"} a ser calculado pela classificação.`};
+    }
+  } catch (e){
+    admAviso = {tipo:"erro", texto: esc(e.message || "Não consegui limpar.")};
+  }
+  admSalvando = false; admConfirmaLimpar = false; admJogo = null;
+  render();
+}
+
+/* ---------- edição de um jogo ---------- */
+function viewAdminJogo(){
+  const m = jogos().find(x => chaveJogo(x) === admJogo);
+  if (!m) return viewAdminLista();
+  admPreencher(m);   // mata-mata: puxa os times que a classificação já define
+  const c = timeDe(m.casa), f = timeDe(m.fora);
+  const gols = Array.isArray(m.gols) ? m.gols : [];
+  const cartoes = Array.isArray(m.cartoes) ? m.cartoes : [];
+  const gc = Number(m.golsCasa) || 0, gf = Number(m.golsFora) || 0;
+  const fim = encerrado(m);
+
+  const seletor = (lado, atual, rotulo) => `
+    <label class="campo" style="margin-top:0"><span>${esc(rotulo || "Time")}</span>
+      <select data-adm-time="${lado}">
+        <option value="">— escolher —</option>
+        ${TIMES.map(t => `<option value="${t.id}" ${t.id === atual ? "selected" : ""}>${esc(t.turma)} · ${esc(t.nome)}</option>`).join("")}
+      </select></label>`;
+
+  /* o placar só aparece com os DOIS lados definidos: meio confronto não
+     tem placar para lançar, e o stepper sozinho só confunde */
+  const completo = !!(c && f);
+  const ladoEdit = (t, lado, rotulo, n) => t
+    ? `<div class="lado-edit">
+        <img src="${escudo(t.id)}" alt="" width="46" height="46">
+        <div class="nm">${esc(t.nome)}</div>
+        ${completo ? `<div class="stepper">
+          <button data-adm-gol="-${lado}" aria-label="Tirar um gol">−</button>
+          <span class="n">${n}</span>
+          <button data-adm-gol="+${lado}" aria-label="Somar um gol">+</button>
+        </div>` : ""}
+      </div>`
+    : `<div class="lado-edit" style="align-self:stretch">${seletor(lado, null, rotulo)}</div>`;
+
+  /* lista do time: primeiro o elenco informado pela turma, depois
+     os nomes que já apareceram em gols lançados (sem repetir) */
+  const nomesDoTime = id => {
+    const fixo = ELENCO_FIXO[id] || [];
+    const usados = (ELENCOS[id] || []).filter(n => !fixo.includes(n));
+    return fixo.concat(usados);
+  };
+
+  let html = cabecalhoAdmin(m.fase === "grupos" ? "Rodada " + m.rodada : faseNome(m.fase));
+  html += `<button class="voltar" id="adm-voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Todos os jogos</button>
+    <div style="display:flex;align-items:flex-start;gap:14px;padding:16px 0 4px">
+      ${ladoEdit(c, "casa", criterioCurto(m.casaRotulo), gc)}
+      ${ladoEdit(f, "fora", criterioCurto(m.foraRotulo), gf)}
+    </div>`;
+
+  if ((m.autoCasa || m.autoFora) && completo){
+    html += `<div class="aviso-adm">Confronto <b>calculado pela classificação</b>, não gravado. Ele só vira fixo no arquivo quando o jogo tiver placar — até lá continua acompanhando a fase de grupos.</div>`;
+  }
+
+  if (c && f){
+    html += `<p class="campo dica" style="margin-top:12px;text-align:center">
+        ${fim ? "Publicado como encerrado." : "O placar entra no app assim que você mexer no + ou no −, ou lançar um gol abaixo."}
+      </p>
+
+      <div class="rodada" style="margin-top:22px">Gols</div>
+      ${gols.length ? gols.map((g, i) => {
+        const t = timeDe(g.time);
+        return `<div class="gol-linha">
+          ${t ? `<img src="${escudo(t.id)}" alt="" width="22" height="22">` : ""}
+          <span class="txt"><span class="a">${esc(g.jogador || "Sem autor")}</span>
+            ${g.assistencia ? `<span class="b">assistência de ${esc(g.assistencia)}</span>` : ""}</span>
+          <button class="tirar" data-adm-tirar="${i}" aria-label="Remover gol">×</button>
+        </div>`;
+      }).join("") : `<p class="campo dica" style="margin-top:8px">Nenhum gol lançado. Se não quiser registrar quem marcou, basta usar os botões de + e − no placar.</p>`}
+
+      ${[["casa", c], ["fora", f]].map(([lado, t]) => {
+        const nomes = nomesDoTime(t.id);
+        /* com elenco: lista suspensa, e "Outro" abre o campo de digitar —
+           jogador não cadastrado nunca fica de fora.
+           sem elenco: campo livre, como antes. */
+        const entrada = nomes.length
+          ? `<select id="adm-sel-${lado}" data-adm-sel="${lado}">
+               <option value="">— quem marcou —</option>
+               ${nomes.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("")}
+               <option value="__outro__">Outro — digitar o nome</option>
+             </select>
+             <input id="adm-nome-${lado}" placeholder="Nome do jogador"
+                    style="margin-top:8px" autocapitalize="words" hidden>`
+          : `<input id="adm-nome-${lado}" placeholder="Quem marcou" autocapitalize="words">`;
+        return `<div class="campo">
+          <label>Gol do ${esc(t.nome)}</label>
+          ${entrada}
+          <button class="btn secundario" data-adm-add="${lado}" style="margin-top:10px">Adicionar gol</button>
+        </div>`;
+      }).join("")}
+
+      ${m.fase !== "grupos" && gc === gf && fim ? `<div class="rodada" style="margin-top:22px">Pênaltis</div>
+        <div style="display:flex;gap:14px">${[["casa", c, m.penaltisCasa], ["fora", f, m.penaltisFora]].map(([lado, t, n]) =>
+          `<div class="lado-edit"><div class="nm">${esc(t.nome)}</div><div class="stepper">
+            <button data-adm-pen="-${lado}" aria-label="Tirar">−</button><span class="n">${Number(n) || 0}</span>
+            <button data-adm-pen="+${lado}" aria-label="Somar">+</button></div></div>`).join("")}</div>` : ""}
+
+      <div class="rodada" style="margin-top:22px">Cartões</div>
+      ${cartoes.length ? cartoes.map((k, i) => {
+        const t = timeDe(k.time);
+        return `<div class="gol-linha">
+          ${t ? `<img src="${escudo(t.id)}" alt="" width="22" height="22">` : ""}
+          <span class="txt"><span class="a"><i class="cartao-ic ${k.tipo === "vermelho" ? "vermelho" : "amarelo"}"></i> ${esc(k.jogador || "Sem nome")}</span></span>
+          <button class="tirar" data-adm-tirar-cartao="${i}" aria-label="Remover cartão">×</button>
+        </div>`;
+      }).join("") : `<p class="campo dica" style="margin-top:8px">Nenhum cartão lançado.</p>`}
+      ${[["casa", c], ["fora", f]].map(([lado, t]) => `<div class="campo">
+          <label>Cartão para ${esc(t.nome)}</label>
+          <select id="adm-cart-${lado}">
+            <option value="">— jogador —</option>
+            ${nomesDoTime(t.id).map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("")}
+          </select>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="btn secundario" data-adm-cartao="${lado}|amarelo" style="margin:0"><i class="cartao-ic amarelo"></i> Amarelo</button>
+            <button class="btn secundario" data-adm-cartao="${lado}|vermelho" style="margin:0"><i class="cartao-ic vermelho"></i> Vermelho</button>
+          </div></div>`).join("")}
+
+      ${gols.length > gc + gf ? `<div class="aviso-adm">Há mais gols lançados do que o placar indica. O placar manda: confira os números acima.</div>` : ""}
+
+      <button class="btn" id="adm-salvar" ${admSalvando ? "disabled" : ""}>${admSalvando ? "Salvando…" : "Salvar no app"}</button>
+      ${fim || m.golsCasa != null || m.golsFora != null || gols.length
+        ? `<button class="btn secundario" id="adm-reabrir">Voltar para "ainda vai jogar"</button>` : ""}`;
+  } else {
+    const r = resolvidosPorOrigem().get(m) || {};
+    const pendente = (!m.casa && r.previaCasa) || (!m.fora && r.previaFora);
+    html += `<div class="aviso-adm">${pendente
+      ? "A fase de grupos ainda não acabou, então este confronto é só prévia — por isso não foi preenchido sozinho. Dá para escolher na mão agora, ou esperar a última rodada."
+      : "Este lado depende de um jogo que ainda não foi disputado. Assim que o vencedor sair, o confronto se preenche sozinho."}</div>
+      <button class="btn" id="adm-salvar" ${admSalvando ? "disabled" : ""}>${admSalvando ? "Salvando…" : "Salvar times"}</button>`;
+  }
+
+  if (admAviso) html += `<div class="aviso-adm ${admAviso.tipo}">${admAviso.texto}</div>`;
+  return html;
+}
+
+function viewAdmin(){
+  const cfg = ghConfig();
+  if (!cfg.token || !cfg.owner || !cfg.repo) return viewAdminAcesso();
+  return admJogo ? viewAdminJogo() : viewAdminLista();
+}
+
+/* ---------- salvar ---------- */
+async function admSalvar(){
+  const m = jogos().find(x => chaveJogo(x) === admJogo);
+  if (!m || admSalvando) return;
+  admSalvando = true; admAviso = null; render();
+  try {
+    const {doc, sha} = await ghArquivo();
+    const alvo = (doc.partidas || []).find(p => (p.id || chaveJogo(p)) === admJogo);
+    if (!alvo) throw new Error("Esta partida não está no dados.json do repositório.");
+
+    /* Um jogo de mata-mata SEM placar não guarda time: a vaga continua
+       sendo calculada pela classificação. Se gravasse, apagar um resultado
+       da fase de grupos deixaria o confronto velho preso no arquivo — foi
+       exatamente o que aconteceu na primeira versão do preenchimento
+       automático. Time escolhido na mão é uma decisão explícita e fica;
+       jogo já disputado fica também, porque aquele confronto aconteteu. */
+    const congelar = encerrado(m) || m.fase === "grupos";
+    alvo.casa = (!congelar && m.autoCasa) ? null : m.casa;
+    alvo.fora = (!congelar && m.autoFora) ? null : m.fora;
+    alvo.status = m.status;
+    alvo.gols = Array.isArray(m.gols) ? m.gols : [];
+    alvo.cartoes = Array.isArray(m.cartoes) ? m.cartoes : [];
+    /* jogo devolvido para a agenda vai sem placar nenhum */
+    if (m.status === "agendado"){
+      alvo.golsCasa = null; alvo.golsFora = null; alvo.gols = []; alvo.cartoes = [];
+      alvo.penaltisCasa = null; alvo.penaltisFora = null;
+    } else {
+      alvo.golsCasa = m.golsCasa; alvo.golsFora = m.golsFora;
+      const empate = Number(m.golsCasa) === Number(m.golsFora);
+      alvo.penaltisCasa = (m.fase !== "grupos" && empate) ? (m.penaltisCasa ?? null) : null;
+      alvo.penaltisFora = (m.fase !== "grupos" && empate) ? (m.penaltisFora ?? null) : null;
+    }
+
+    /* guarda os nomes já usados para virarem atalho da próxima vez */
+    doc.elencos = doc.elencos || {};
+    alvo.gols.forEach(g => {
+      if (!g.time || !g.jogador) return;
+      const lista = doc.elencos[g.time] = doc.elencos[g.time] || [];
+      if (!lista.includes(g.jogador)) lista.push(g.jogador);
+    });
+    doc.atualizadoEm = new Date().toISOString();
+
+    const c = timeDe(alvo.casa), f = timeDe(alvo.fora);
+    await gravarRemoto(doc, sha, alvo.status === "agendado"
+      ? `Reabre: ${c ? c.turma : "?"} x ${f ? f.turma : "?"} volta para a agenda`
+      : `Resultado: ${c ? c.turma : "?"} ${alvo.golsCasa ?? "-"} x ${alvo.golsFora ?? "-"} ${f ? f.turma : "?"}`);
+
+    ELENCOS = doc.elencos;
+    admAviso = {tipo:"ok", texto:"<b>Salvo.</b> O GitHub republica em cerca de um minuto e o app de todo mundo se atualiza sozinho."};
+    admJogo = null;
+  } catch (e){
+    admAviso = {tipo:"erro", texto: esc(e.message || "Não consegui salvar.")};
+  }
+  admSalvando = false;
+  render();
+}
+
+/* ---------- eventos da administração ---------- */
+function ligarAdmin(){
+  const main = document.getElementById("main");
+
+  main.addEventListener("click", ev => {
+    if (!modoAdmin) return;
+
+    if (ev.target.closest("#adm-fechar")){ location.hash = ""; return; }
+    if (ev.target.closest("#adm-voltar")){ admJogo = null; admAviso = null; render(); return; }
+    if (ev.target.closest("#adm-config")){ admJogo = null; admAviso = null; ghGuardar({...ghConfig(), token:""}); render(); return; }
+    if (ev.target.closest("#adm-sair")){ ghEsquecer(); admAviso = {tipo:"ok", texto:"Token apagado deste aparelho."}; render(); return; }
+
+    /* fica aqui em cima de propósito: mais abaixo o handler exige um jogo
+       aberto (admJogo) e sai fora — na tela de lista nunca chegaria */
+    if (ev.target.closest("#adm-limpar")){
+      if (!admConfirmaLimpar){ admConfirmaLimpar = true; admAviso = null; render(); }
+      else admLimparMata();
+      return;
+    }
+
+    if (ev.target.closest("#adm-entrar")){
+      const owner = document.getElementById("adm-owner").value.trim();
+      const repo  = document.getElementById("adm-repo").value.trim();
+      const token = document.getElementById("adm-token").value.trim();
+      if (!owner || !repo || !token){ admAviso = {tipo:"erro", texto:"Preencha os três campos."}; render(); return; }
+      ghGuardar({owner, repo, token});
+      admAviso = null; render();
+      return;
+    }
+
+    const abrir = ev.target.closest("[data-adm-jogo]");
+    if (abrir){ admJogo = abrir.dataset.admJogo; admAviso = null;
+      admConfirmaLimpar = false; main.scrollTop = 0; render(); return; }
+
+    const m = jogos().find(x => chaveJogo(x) === admJogo);
+    if (!m) return;
+    /* a partir da primeira edição os dois lados são números: um lado nulo
+       faria o app cair na contagem dos gols e mostrar placar diferente */
+    const numerar = () => {
+      if (m.golsCasa == null) m.golsCasa = 0;
+      if (m.golsFora == null) m.golsFora = 0;
+    };
+
+    const passo = ev.target.closest("[data-adm-gol]");
+    if (passo){
+      numerar();
+      const [sinal, lado] = [passo.dataset.admGol[0], passo.dataset.admGol.slice(1)];
+      const campo = lado === "casa" ? "golsCasa" : "golsFora";
+      const atual = Number(m[campo]) || 0;
+      m[campo] = Math.max(0, atual + (sinal === "+" ? 1 : -1));
+      if (sinal === "-"){
+        const idTime = lado === "casa" ? m.casa : m.fora;
+        const i = (m.gols || []).map(g => g.time).lastIndexOf(idTime);
+        if (i >= 0 && (m.gols.filter(g => g.time === idTime).length > m[campo])) m.gols.splice(i, 1);
+      }
+      if (m.golsCasa != null && m.golsFora != null && m.status !== "encerrado") m.status = "encerrado";
+      render(); return;
+    }
+
+    /* desfazer: o jogo volta a ser um jogo por vir — placar e gols saem
+       juntos, senão sobrariam gols órfãos contando na artilharia */
+    if (ev.target.closest("#adm-reabrir")){
+      m.status = "agendado";
+      m.golsCasa = null; m.golsFora = null; m.gols = []; m.cartoes = [];
+      m.penaltisCasa = null; m.penaltisFora = null;
+      /* no mata-mata a vaga volta a ser calculada; se a classificação ainda
+         apontar os mesmos times, eles reaparecem — só que agora como conta,
+         não como registro gravado */
+      if (m.fase !== "grupos"){ m.casa = null; m.fora = null;
+        m.autoCasa = false; m.autoFora = false; }
+      admAviso = {tipo:"ok", texto:"Placar e gols apagados. Toque em <b>Salvar no app</b> para publicar."};
+      render(); return;
+    }
+
+    const add = ev.target.closest("[data-adm-add]");
+    if (add){
+      const lado = add.dataset.admAdd;
+      const sel = document.getElementById("adm-sel-" + lado);
+      const campo = document.getElementById("adm-nome-" + lado);
+      /* nome escolhido na lista; em "Outro", o que foi digitado */
+      const daLista = sel && sel.value && sel.value !== "__outro__" ? sel.value : "";
+      const nome = daLista || (campo && campo.value || "").trim();
+      if (!nome){ (sel && !sel.value ? sel : campo).focus(); return; }
+      numerar();
+      m.gols = Array.isArray(m.gols) ? m.gols : [];
+      m.gols.push({time: lado === "casa" ? m.casa : m.fora, jogador: nome});
+      if (campo) campo.value = "";
+      const alvo = lado === "casa" ? "golsCasa" : "golsFora";
+      m[alvo] = (Number(m[alvo]) || 0) + 1;
+      if (m.status !== "encerrado") m.status = "encerrado";
+      render(); return;
+    }
+
+    const pen = ev.target.closest("[data-adm-pen]");
+    if (pen){
+      const [sinal, lado] = [pen.dataset.admPen[0], pen.dataset.admPen.slice(1)];
+      const campo = lado === "casa" ? "penaltisCasa" : "penaltisFora";
+      if (m.penaltisCasa == null) m.penaltisCasa = 0;
+      if (m.penaltisFora == null) m.penaltisFora = 0;
+      m[campo] = Math.max(0, (Number(m[campo]) || 0) + (sinal === "+" ? 1 : -1));
+      render(); return;
+    }
+
+    const cart = ev.target.closest("[data-adm-cartao]");
+    if (cart){
+      const [lado, tipo] = cart.dataset.admCartao.split("|");
+      const sel = document.getElementById("adm-cart-" + lado);
+      if (!sel || !sel.value){ if (sel) sel.focus(); return; }
+      m.cartoes = Array.isArray(m.cartoes) ? m.cartoes : [];
+      m.cartoes.push({time: lado === "casa" ? m.casa : m.fora, jogador: sel.value, tipo});
+      render(); return;
+    }
+
+    const tirarC = ev.target.closest("[data-adm-tirar-cartao]");
+    if (tirarC){
+      (m.cartoes || []).splice(Number(tirarC.dataset.admTirarCartao), 1);
+      render(); return;
+    }
+
+    const tirar = ev.target.closest("[data-adm-tirar]");
+    if (tirar){
+      const i = Number(tirar.dataset.admTirar);
+      const g = (m.gols || [])[i];
+      if (g){
+        const alvo = g.time === m.casa ? "golsCasa" : "golsFora";
+        m[alvo] = Math.max(0, (Number(m[alvo]) || 0) - 1);
+        m.gols.splice(i, 1);
+      }
+      render(); return;
+    }
+
+    if (ev.target.closest("#adm-salvar")){ admSalvar(); return; }
+  });
+
+  main.addEventListener("change", ev => {
+    if (!modoAdmin) return;
+
+    /* "Outro" revela o campo livre sem redesenhar a tela — um render
+       aqui apagaria a escolha que a pessoa acabou de fazer */
+    const quem = ev.target.closest("[data-adm-sel]");
+    if (quem){
+      const campo = document.getElementById("adm-nome-" + quem.dataset.admSel);
+      if (campo){
+        const outro = quem.value === "__outro__";
+        campo.hidden = !outro;
+        if (outro) campo.focus(); else campo.value = "";
+      }
+      return;
+    }
+
+    const sel = ev.target.closest("[data-adm-time]");
+    if (!sel) return;
+    const m = jogos().find(x => chaveJogo(x) === admJogo);
+    if (!m) return;
+    m[sel.dataset.admTime === "casa" ? "casa" : "fora"] = sel.value || null;
+    render();
+  });
+}
+
+/* ============================================================
+   FONTE DOS DADOS
+   ------------------------------------------------------------
+   O app lê as partidas de uma de duas fontes, nesta ordem:
+
+   1. Dentro do Claude (pré-visualização): o banco compartilhado
+      do artifact, coleção "partidas".
+   2. Fora do Claude (app instalado): o arquivo dados.json que
+      vai junto com o app, relido a cada 30 segundos.
+
+   Para ligar uma fonte ao vivo depois (Firebase, planilha
+   publicada, API própria), basta preencher FONTE_REMOTA com a
+   URL de um JSON no mesmo formato de dados.json.
+   ============================================================ */
+
+const FONTE_REMOTA = "";
+
+function lerHash(){
+  const novo = location.hash === "#admin";
+  if (novo !== modoAdmin){ modoAdmin = novo; admJogo = null; admAviso = null; }
+}
+window.addEventListener("hashchange", () => {
+  lerHash();
+  document.getElementById("main").scrollTop = 0;
+  render();
+});
+lerHash();
+ligarAdmin();
+
+function aplicar(lista){
+  reais = Array.isArray(lista) ? lista : [];
+  jaRolou = false;
+  render();
+}
+
+async function lerArquivo(){
+  const url = (FONTE_REMOTA || "dados.json") + "?v=" + Date.now();
+  try {
+    const r = await fetch(url, {cache:"no-store"});
+    if (!r.ok) return;
+    const d = await r.json();
+    ELENCOS = d.elencos || {};
+    aplicar(d.partidas);
+  } catch (e) { /* offline: segue com o que já está na tela */ }
+}
+
+render();
+
+(async () => {
+  const db = window.claude?.use ? await window.claude.use("db") : null;
+  if (db){
+    try {
+      db.collection("partidas").onSnapshot(
+        snap => aplicar(snap.docs.map(d => Object.assign({id:d.id}, d.data()))),
+        () => {}
+      );
+      return;
+    } catch (e) {}
+  }
+  lerArquivo();
+  /* enquanto a tela de administração está aberta a releitura fica parada:
+     senão, a cada 30 segundos o arquivo sobrescreveria o lançamento que
+     ainda está sendo digitado */
+  const podeReler = () => !document.hidden && !modoAdmin;
+  setInterval(() => { if (podeReler()) lerArquivo(); }, 30000);
+  document.addEventListener("visibilitychange", () => { if (podeReler()) lerArquivo(); });
+})();
+</script>
+
+</body>
+</html>
