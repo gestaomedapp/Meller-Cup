@@ -773,6 +773,17 @@ img[src*="escudos/"]{border-radius:0!important;object-fit:contain;background:non
 .adm-outro input{flex:1;height:42px;border-radius:10px;border:1px solid var(--line-solid);background:var(--bg);color:var(--text);padding:0 12px;font:inherit}
 .adm-outro button{padding:0 16px;border-radius:10px;background:var(--gold);color:#0A1014;font-weight:800}
 .adm-sem-autor{width:100%;margin-top:10px;height:40px;border-radius:10px;border:1px dashed var(--line-solid);color:var(--muted);font-size:13px}
+/* tela de acesso do admin */
+.acesso{display:flex;flex-direction:column;align-items:center;text-align:center;padding:9vh 8px 30px;max-width:340px;margin:0 auto}
+.acesso img{width:120px;height:120px;filter:drop-shadow(0 10px 30px rgba(197,155,71,.18))}
+.acesso h1{font-size:20px;font-weight:800;margin:18px 0 4px;letter-spacing:-.01em}
+.acesso p{margin:0 0 22px;color:var(--muted);font-size:13.5px}
+.acesso input{width:100%;height:50px;border-radius:14px;border:1px solid var(--line-solid);background:var(--surface);color:var(--text);
+  font:inherit;font-size:16px;text-align:center;letter-spacing:.06em;padding:0 14px}
+.acesso input:focus{outline:none;border-color:var(--gold)}
+.acesso .btn{width:100%;margin-top:12px;height:50px;border-radius:14px}
+.acesso-link{margin-top:14px;font-size:12.5px;color:var(--faint)}
+.acesso .aviso-adm{width:100%;margin-top:14px}
 </style>
 </head>
 <body>
@@ -2343,15 +2354,17 @@ async function gravarRemoto(doc, sha, mensagem){
 const GH_OWNER = "gestaomedapp", GH_REPO = "Meller-Cup";
 
 function viewAdminAcesso(){
-  const cfg = ghConfig(), sug = repoDoEndereco();
-  return `${cabecalhoAdmin("Acesso")}
-    <p class="campo dica" style="margin-top:14px">Esta tela grava direto no repositório do app. Ela pede um token do GitHub com permissão de escrita — ele fica guardado só neste celular.</p>
-    <label class="campo"><span>Token</span>
-      <input id="adm-token" type="password" value="" placeholder="github_pat_..." autocapitalize="off" autocorrect="off" spellcheck="false">
-      <span class="dica">No GitHub: Settings → Developer settings → Personal access tokens → Fine-grained. Dê acesso só a este repositório, com <b>Contents: Read and write</b>. Guarde o token em algum lugar — o GitHub só mostra uma vez.</span></label>
-    <button class="btn" id="adm-entrar">Salvar acesso</button>
-    ${cfg.token ? `<button class="btn secundario" id="adm-sair">Esquecer o token deste aparelho</button>` : ""}
-    ${admAviso ? `<div class="aviso-adm ${admAviso.tipo}">${admAviso.texto}</div>` : ""}`;
+  const cfg = ghConfig();
+  return `<div class="acesso">
+      <img src="escudos/meller-sem-fundo.png" alt="Meller Cup">
+      <h1>Área da organização</h1>
+      <p>Digite o código de acesso para lançar os placares.</p>
+      <input id="adm-token" type="password" placeholder="Código de acesso" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <button class="btn" id="adm-entrar">Entrar</button>
+      ${cfg.token ? `<button class="acesso-link" id="adm-sair">Esquecer o código deste aparelho</button>` : ""}
+      ${admAviso ? `<div class="aviso-adm ${admAviso.tipo}">${admAviso.texto}</div>` : ""}
+      <button class="acesso-link" id="adm-fechar">Voltar ao app</button>
+    </div>`;
 }
 
 const cabecalhoAdmin = (titulo) => `<div class="adm-topo">
@@ -2681,7 +2694,7 @@ function ligarAdmin(){
       /* repositório fixo: só o token é pedido */
       const owner = GH_OWNER, repo = GH_REPO;
       const token = document.getElementById("adm-token").value.trim();
-      if (!token){ admAviso = {tipo:"erro", texto:"Cole o token."}; render(); return; }
+      if (!token){ admAviso = {tipo:"erro", texto:"Digite o código de acesso."}; render(); return; }
       ghGuardar({owner, repo, token});
       admAviso = null; render();
       return;
