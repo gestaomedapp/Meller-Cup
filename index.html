@@ -77,33 +77,47 @@ img{display:block}
 .btn-turma img{width:22px;height:22px;border-radius:50%}
 .btn-turma:hover{color:var(--text)}
 
-main{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 18px 22px;scroll-behavior:smooth}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 18px calc(104px + env(safe-area-inset-bottom,0px));scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){main{scroll-behavior:auto}}
 
-/* ---------- abas ---------- */
-/* A barra faz parte da coluna do app — não é flutuante. Assim ela
-   encosta no fim da tela em qualquer aparelho, sem sobrar rodapé
-   morto embaixo nem precisar de espaço reservado no conteúdo. */
+/* ---------- abas: barra flutuante (estilo Instagram) ----------
+   Pílula de vidro presa no rodapé, por cima do conteúdo. Uma bolha
+   marca a aba atual; dá para tocar ou arrastar o dedo pela barra —
+   a bolha acompanha o dedo e a aba onde ele solta é aberta. */
 .tabbar{
-  flex:none;z-index:30;
-  background:rgba(11,12,14,.96);backdrop-filter:blur(14px);
-  border-top:1px solid var(--line-solid);
-  padding-bottom:4px;
+  position:fixed;z-index:30;left:0;right:0;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 12px);
+  padding:0 16px;pointer-events:none;
 }
-/* instalado na tela de início não há barra do navegador embaixo:
-   aí sim a faixa do indicador precisa ser respeitada */
-@media (display-mode:standalone),(display-mode:fullscreen){
-  .tabbar{padding-bottom:max(4px,env(safe-area-inset-bottom,0px))}
+.tabbar-inner{
+  pointer-events:auto;position:relative;max-width:420px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  height:64px;padding:6px;border-radius:999px;
+  background:rgba(22,30,36,.62);
+  -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+  border:1px solid rgba(255,255,255,.09);
+  box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);
+  touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
 }
-.tabbar-inner{max-width:460px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tab-bolha{
+  position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px) / 4);
+  border-radius:999px;background:rgba(255,255,255,.13);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  transition:transform .32s cubic-bezier(.3,1.25,.5,1),scale .2s ease;
+  pointer-events:none;
+}
+.tabbar-inner.arrastando .tab-bolha{transition:scale .2s ease;scale:1.08 1.12;background:rgba(255,255,255,.18)}
 .tab{
-  padding:8px 4px 7px;display:flex;flex-direction:column;align-items:center;gap:3px;
-  font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--faint);
+  position:relative;z-index:1;display:grid;place-items:center;border-radius:999px;
+  color:rgba(237,240,242,.55);-webkit-tap-highlight-color:transparent;
 }
-.tab svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.6}
-.tab .escudo-aba{width:19px;height:19px;border-radius:50%;opacity:.5}
-.tab[aria-selected="true"]{color:var(--text)}
-.tab[aria-selected="true"] .escudo-aba{opacity:1}
+.tab svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;transition:transform .2s}
+.tab .escudo-aba{width:28px;height:28px;border-radius:50%;opacity:.6;transition:opacity .2s}
+.tab .rot-aba{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tab[aria-selected="true"]{color:#fff}
+.tab[aria-selected="true"] svg{stroke-width:2.2}
+.tab[aria-selected="true"] .escudo-aba{opacity:1;box-shadow:0 0 0 2px #fff}
+.tab.sob-dedo{color:#fff}
 
 /* ---------- segmentado ---------- */
 .segmento{display:flex;gap:22px;margin:4px 0 6px;border-bottom:1px solid var(--line-solid)}
@@ -596,22 +610,23 @@ tr.fav .linha-time .nm{color:var(--gold)}
 </div>
 
 <nav class="tabbar" id="tabbar">
-  <div class="tabbar-inner">
+  <div class="tabbar-inner" id="tabbar-inner">
+    <span class="tab-bolha" id="tab-bolha"></span>
     <button class="tab" data-aba="jogos" aria-selected="true">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8v4M12 16.2v4M3.8 12h4M16.2 12h4"/></svg>
-      Jogos
+      <span class="rot-aba">Jogos</span>
     </button>
     <button class="tab" data-aba="classificacao" aria-selected="false">
       <svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M4 18V10M10 18V5M16 18v-5M21.5 18h-19"/></svg>
-      Classificação
+      <span class="rot-aba">Classificação</span>
     </button>
     <button class="tab" data-aba="meutime" aria-selected="false" id="tab-meutime">
       <svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M12 4.2 18.5 7v5.2c0 3.6-2.6 6.3-6.5 7.6-3.9-1.3-6.5-4-6.5-7.6V7z"/></svg>
-      Meu time
+      <span class="rot-aba">Meu time</span>
     </button>
     <button class="tab" data-aba="copa" aria-selected="false">
       <svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M7 3.5h10v6a5 5 0 0 1-10 0zM7 5.5H4.2v1.6A3.6 3.6 0 0 0 7 10.6M17 5.5h2.8v1.6A3.6 3.6 0 0 1 17 10.6M12 14.5v3.5M8.5 20.5h7"/></svg>
-      A Copa
+      <span class="rot-aba">A Copa</span>
     </button>
   </div>
 </nav>
@@ -1820,8 +1835,9 @@ function render(){
   const t = favorita ? timeDe(favorita) : null;
   const abaTime = document.getElementById("tab-meutime");
   abaTime.innerHTML = t
-    ? `<img class="escudo-aba" src="${escudo(t.id)}" alt="" width="19" height="19">${esc(t.turma)}`
-    : `<svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M12 4.2 18.5 7v5.2c0 3.6-2.6 6.3-6.5 7.6-3.9-1.3-6.5-4-6.5-7.6V7z"/></svg>Meu time`;
+    ? `<img class="escudo-aba" src="${escudo(t.id)}" alt="" width="28" height="28"><span class="rot-aba">${esc(t.nome)}</span>`
+    : `<svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M12 4.2 18.5 7v5.2c0 3.6-2.6 6.3-6.5 7.6-3.9-1.3-6.5-4-6.5-7.6V7z"/></svg><span class="rot-aba">Meu time</span>`;
+  moverBolha();
 
   const btn = document.getElementById("btn-turma");
   btn.hidden = !!t;
@@ -1834,14 +1850,76 @@ function render(){
 }
 
 /* ---------- eventos ---------- */
-document.getElementById("tabbar").addEventListener("click", ev => {
-  const b = ev.target.closest(".tab");
-  if (!b) return;
-  aba = b.dataset.aba; telaTime = null; telaJogo = null; pilha = []; perfilAba = "geral"; fecharMenu();
-  document.getElementById("main").scrollTop = 0;
+function abrirAba(nome){
+  const repetida = nome === aba && !telaJogo && !telaTime;
+  aba = nome; telaTime = null; telaJogo = null; pilha = []; perfilAba = "geral"; fecharMenu();
+  const main = document.getElementById("main");
+  /* tocar de novo na aba atual sobe para o topo, como no Instagram */
+  if (repetida){ main.scrollTo({top:0, behavior:"smooth"}); return; }
+  main.scrollTop = 0;
   jaRolou = aba !== "jogos";
   render();
-});
+}
+
+/* Bolha da aba atual. Durante o arrasto ela segue o dedo (x em px);
+   fora dele, encaixa na aba selecionada. */
+function moverBolha(x){
+  const barra = document.getElementById("tabbar-inner");
+  const bolha = document.getElementById("tab-bolha");
+  if (!barra || !bolha) return;
+  const tabs = [...barra.querySelectorAll(".tab")];
+  const larg = (barra.clientWidth - 12) / tabs.length;
+  if (x == null){
+    const i = Math.max(0, tabs.findIndex(b => b.getAttribute("aria-selected") === "true"));
+    bolha.style.transform = `translateX(${i * larg}px)`;
+  } else {
+    const pos = Math.min(Math.max(x - 6 - larg / 2, 0), larg * (tabs.length - 1));
+    bolha.style.transform = `translateX(${pos}px)`;
+  }
+}
+window.addEventListener("resize", () => moverBolha());
+
+(() => {
+  const barra = document.getElementById("tabbar-inner");
+  let ativo = false, inicioX = 0, moveu = false;
+  const tabEm = x => {
+    const tabs = [...barra.querySelectorAll(".tab")];
+    const larg = (barra.clientWidth - 12) / tabs.length;
+    return tabs[Math.min(tabs.length - 1, Math.max(0, Math.floor((x - 6) / larg)))];
+  };
+  const xLocal = ev => ev.clientX - barra.getBoundingClientRect().left;
+  const marcar = alvo => barra.querySelectorAll(".tab").forEach(b => b.classList.toggle("sob-dedo", b === alvo));
+
+  barra.addEventListener("pointerdown", ev => {
+    ativo = true; moveu = false; inicioX = ev.clientX;
+    barra.setPointerCapture(ev.pointerId);
+    barra.classList.add("arrastando");
+    moverBolha(xLocal(ev)); marcar(tabEm(xLocal(ev)));
+  });
+  barra.addEventListener("pointermove", ev => {
+    if (!ativo) return;
+    if (Math.abs(ev.clientX - inicioX) > 4) moveu = true;
+    const alvo = tabEm(xLocal(ev));
+    if (moveu && navigator.vibrate && !alvo.classList.contains("sob-dedo")) navigator.vibrate(8);
+    moverBolha(xLocal(ev)); marcar(alvo);
+  });
+  const soltar = ev => {
+    if (!ativo) return;
+    ativo = false;
+    barra.classList.remove("arrastando"); marcar(null);
+    const alvo = ev.type === "pointerup" ? tabEm(xLocal(ev)) : null;
+    if (alvo) abrirAba(alvo.dataset.aba);
+    moverBolha();
+  };
+  barra.addEventListener("pointerup", soltar);
+  barra.addEventListener("pointercancel", soltar);
+  /* teclado: Enter/Espaço numa aba continuam funcionando */
+  barra.addEventListener("click", ev => {
+    if (ev.detail !== 0) return;   // clique de mouse/dedo já tratado no pointerup
+    const b = ev.target.closest(".tab");
+    if (b) abrirAba(b.dataset.aba);
+  });
+})();
 
 document.getElementById("main").addEventListener("click", ev => {
   if (ev.target.closest("#btn-voltar")){ voltar(); return; }
