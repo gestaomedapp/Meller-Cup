@@ -28,7 +28,7 @@ CNAME                   domínio próprio (criar quando o domínio estiver defin
 - Mata-mata empatado: pênaltis (campos `penaltisCasa` / `penaltisFora`).
 - 3º lugar sem jogo: pontos na fase de grupos → confronto direto → saldo.
 - Cartões (`cartoes: [{time, jogador, tipo:"amarelo"|"vermelho"}]`): contam no desempate e mostram suspensões.
-- Assistências não são registradas.
+- Gols guardam o autor e, opcionalmente, a assistência (`assistencia`). Premiações individuais: artilheiro, líder em assistências e melhor goleiro.
 
 ## Lançar resultados no dia
 
@@ -36,3 +36,14 @@ Abra o endereço do app com `#admin` no fim. Na primeira vez, informe usuário/o
 nome do repositório e um token fine-grained com **Contents: Read and write** só neste repositório.
 Toque no jogo → placar com + e −, gols por jogador, cartões e (no mata-mata empatado) pênaltis → **Salvar no app**.
 O GitHub republica em ~1 minuto e todos os celulares se atualizam sozinhos.
+
+## Testes
+
+`testes/teste_completo.py` roda o app localmente, simula o GitHub em memória (não grava nada no repositório)
+e confere arquivos, regras de desempate, pênaltis, suspensões, o admin pela tela e um dia completo de torneio
+(12 jogos + semis + final), além de todas as telas no celular e no PC.
+
+```bash
+pip install playwright && playwright install chromium
+python3 testes/teste_completo.py . /tmp/telas
+```

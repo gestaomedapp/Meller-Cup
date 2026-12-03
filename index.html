@@ -678,6 +678,9 @@ img[src*="escudos/"]{border-radius:0!important;object-fit:contain;background:non
 .lider-card .num b{display:block;font-size:30px;line-height:1;font-weight:800}
 .lider-card .num span{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--faint)}
 .premios{display:grid;grid-template-columns:1fr 1fr}
+.premios.tres{grid-template-columns:repeat(3,1fr)}
+.adm-as{display:block;font-size:11.5px;color:var(--gold);font-weight:600;margin-top:2px;text-align:inherit}
+.adm-sem-autor.destaque{border-style:solid;color:var(--text);height:46px}
 .premios div{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 8px;gap:2px}
 .premios div+div{border-left:1px solid var(--line-solid)}
 .premios span{font-size:24px}.premios b{font-size:13.5px}.premios small{font-size:11.5px;color:var(--faint)}
@@ -1367,6 +1370,18 @@ function disciplina(lista){
   }).sort((a,b) => b.vm - a.vm || b.am - a.am || a.jogador.localeCompare(b.jogador));
 }
 
+/* Assistências por jogador (gol contra não conta). */
+function assistencias(lista){
+  const mapa = new Map();
+  lista.filter(encerrado).forEach(m => (Array.isArray(m.gols) ? m.gols : []).forEach(g => {
+    if (!g.assistencia || g.contra) return;
+    const k = g.time + "|" + g.assistencia;
+    const r = mapa.get(k) || {jogador:g.assistencia, time:g.time, n:0};
+    r.n++; mapa.set(k, r);
+  }));
+  return [...mapa.values()].sort((a,b) => b.n - a.n || a.jogador.localeCompare(b.jogador));
+}
+
 /* Defesa menos vazada: média de gols sofridos por jogo, porque quem
    avança no mata-mata joga mais e seria punido pelo número absoluto. */
 function defesas(lista){
@@ -1506,7 +1521,7 @@ function viewPartida(){
       const nome = esc(g.jogador || "Gol") + (g.contra ? " (contra)" : "");
       const quem = `<div class="quem ${doCasa ? "esq" : "dir"}">
           <div class="a">${nome}</div>
-          ${g.assistencia ? `<div class="b">${esc(g.assistencia)}</div>` : ""}
+          ${g.assistencia ? `<div class="b">assist. ${esc(g.assistencia)}</div>` : ""}
         </div>`;
       return `<div class="gol">${doCasa ? quem : "<div></div>"}${ICONE_BOLA}${doCasa ? "<div></div>" : quem}</div>`;
     }).join("");
@@ -1669,6 +1684,27 @@ function viewNumeros(lista){
       }).join("")}</tbody></table></div>`;
   }
 
+  /* assistências */
+  const ass = assistencias(lista);
+  if (!ass.length){
+    html += `<div class="ccard"><h3>Assistências</h3><p class="vazio-card">Aparece aqui quando o primeiro gol for lançado com assistência.</p></div>`;
+  } else {
+    const a0 = ass[0], ta = timeDe(a0.time), emp = ass.filter(x => x.n === a0.n).length;
+    html += `<div class="ccard"><h3>Assistências</h3>
+      <div class="lider-card">
+        <img class="esc-link" data-time="${a0.time}" src="${escudo(a0.time)}" alt="">
+        <div class="quem"><div class="rot">${emp > 1 ? emp + " empatados na liderança" : "Líder em assistências"}</div>
+          <div class="nm">${esc(a0.jogador)}</div><div class="tm">${esc(ta ? ta.nome : "")}</div></div>
+        <div class="num"><b>${a0.n}</b><span>${a0.n === 1 ? "assist." : "assist."}</span></div>
+      </div>
+      <table class="mini-tab"><thead><tr><th>Jogador</th><th>Assist.</th></tr></thead><tbody>${ass.map((g, i) => {
+        const tt = timeDe(g.time);
+        return `<tr><td><span class="t"><span class="pos">${i+1}</span><img class="esc-link" data-time="${g.time}" src="${escudo(g.time)}" alt="">
+          <span class="txt"><span class="nm">${esc(g.jogador)}</span><span class="sub2">${esc(tt ? tt.nome : "")}</span></span></span></td>
+          <td><b>${g.n}</b></td></tr>`;
+      }).join("")}</tbody></table></div>`;
+  }
+
   /* defesa */
   html += `<div class="ccard"><h3>Defesa menos vazada</h3>${defs.length
     ? `<table class="mini-tab"><thead><tr><th>Time</th><th>J</th><th>GS</th><th>Média</th></tr></thead><tbody>${defs.map((d, i) =>
@@ -1690,8 +1726,9 @@ function viewNumeros(lista){
     <p class="nota-card">2 amarelos na fase de grupos ou 1 vermelho = suspensão no jogo seguinte. Amarelos zeram nas semis.</p></div>`;
 
   html += `<div class="ccard"><h3>Premiações individuais</h3>
-    <div class="premios"><div><span>👟</span><b>Artilheiro</b><small>mais gols na copa</small></div>
-    <div><span>🧤</span><b>Melhor goleiro</b><small>escolhido pela organização</small></div></div></div>`;
+    <div class="premios tres"><div><span>👟</span><b>Artilheiro</b><small>mais gols</small></div>
+    <div><span>🎯</span><b>Assistências</b><small>mais passes para gol</small></div>
+    <div><span>🧤</span><b>Melhor goleiro</b><small>escolha da organização</small></div></div></div>`;
   return html;
 }
 
@@ -2067,7 +2104,7 @@ function viewRegras(){
     </div>
     <div class="ccard"><h3>Premiação</h3>
       ${R("🏅", "Equipes", "Troféus e medalhas para os primeiros colocados.")}
-      ${R("👟", "Individuais", "Artilheiro e melhor goleiro.")}
+      ${R("👟", "Individuais", "Artilheiro, líder em assistências e melhor goleiro.")}
     </div>`;
 }
 
@@ -2536,14 +2573,15 @@ function viewAdminJogo(){
 
   if (c && f){
     const eventos = [
-      ...gols.map((g, i) => ({k:"gol", i, time:g.time, nome:g.jogador || "Sem autor"})),
+      ...gols.map((g, i) => ({k:"gol", i, time:g.time, nome:g.jogador || "Sem autor", as:g.assistencia, temAutor:!!g.jogador})),
       ...cartoes.map((k, i) => ({k:k.tipo === "vermelho" ? "vermelho" : "amarelo", i, time:k.time, nome:k.jogador || "Jogador"})),
     ];
     const ic = k => k === "gol" ? ICONE_BOLA : `<i class="cartao-ic ${k}"></i>`;
     const listaEv = eventos.length ? eventos.map(e => {
       const doCasa = e.time === m.casa;
       return `<div class="adm-ev ${doCasa ? "esq" : "dir"}">
-        <span class="ic">${ic(e.k)}</span><span class="nm">${esc(e.nome)}</span>
+        <span class="ic">${ic(e.k)}</span><span class="nm">${esc(e.nome)}${e.k === "gol" && e.temAutor
+          ? `<button class="adm-as" data-adm-edita-assist="${e.i}">${e.as ? "assist. " + esc(e.as) : "+ assistência"}</button>` : ""}</span>
         <button class="tirar" ${e.k === "gol" ? `data-adm-tirar="${e.i}"` : `data-adm-tirar-cartao="${e.i}"`} aria-label="Remover">×</button>
       </div>`;
     }).join("") : `<p class="adm-vazio">Nenhum gol ou cartão lançado.${(gc + gf) ? " O placar acima já vale mesmo sem autor." : ""}</p>`;
@@ -2558,6 +2596,20 @@ function viewAdminJogo(){
       const t = admPainel.lado === "casa" ? c : f;
       const nomes = nomesDoTime(t.id);
       const gol = admPainel.tipo === "gol";
+      const assist = admPainel.tipo === "assist";
+      if (assist){
+        const g = (m.gols || [])[admPainel.idx] || {};
+        painel = `<div class="adm-painel-fundo" data-adm-fechar-painel></div>
+        <div class="adm-painel">
+          <div class="cab"><img src="${escudo(t.id)}" alt=""><b>Assistência do gol de ${esc(g.jogador || "")}</b>
+            <button class="x" data-adm-fechar-painel aria-label="Fechar">×</button></div>
+          <p class="dica">Quem deu o passe?</p>
+          <div class="adm-nomes">${nomes.filter(n => n !== g.jogador).map(n => `<button data-adm-assist="${esc(n)}">${esc(n)}</button>`).join("")}</div>
+          <div class="adm-outro"><input id="adm-outro" placeholder="Outro nome" autocapitalize="words">
+            <button data-adm-assist-outro>OK</button></div>
+          <button class="adm-sem-autor destaque" data-adm-assist="">Sem assistência</button>
+        </div>`;
+      } else {
       painel = `<div class="adm-painel-fundo" data-adm-fechar-painel></div>
         <div class="adm-painel">
           <div class="cab"><img src="${escudo(t.id)}" alt=""><b>${gol ? "Gol do " : "Cartão para "}${esc(t.nome)}</b>
@@ -2571,6 +2623,7 @@ function viewAdminJogo(){
             <button data-adm-escolhe-outro>OK</button></div>
           ${gol ? `<button class="adm-sem-autor" data-adm-escolhe="">Gol sem autor definido</button>` : ""}
         </div>`;
+      }
     }
 
     html += `<div class="adm-st ${admSujo ? "sujo" : fim ? "ok" : ""}">${
@@ -2783,11 +2836,29 @@ function ligarAdmin(){
         const alvo = admPainel.lado === "casa" ? "golsCasa" : "golsFora";
         m[alvo] = (Number(m[alvo]) || 0) + 1;
         if (m.status !== "encerrado") m.status = "encerrado";
+        /* com autor, o painel segue para a assistência */
+        if (nome){ admPainel = {tipo:"assist", lado:admPainel.lado, idx:m.gols.length - 1}; admSujo = true; render(); return; }
       } else {
         m.cartoes = Array.isArray(m.cartoes) ? m.cartoes : [];
         m.cartoes.push({time, jogador:nome, tipo:admPainel.cor || "amarelo"});
       }
       admPainel = null; admSujo = true; render(); return;
+    }
+
+    const as = ev.target.closest("[data-adm-assist], [data-adm-assist-outro]");
+    if (as && admPainel && admPainel.tipo === "assist"){
+      const outro = as.hasAttribute("data-adm-assist-outro");
+      const nome = outro ? (document.getElementById("adm-outro").value || "").trim() : as.dataset.admAssist;
+      if (outro && !nome){ document.getElementById("adm-outro").focus(); return; }
+      const g = (m.gols || [])[admPainel.idx];
+      if (g){ if (nome) g.assistencia = nome; else delete g.assistencia; }
+      admPainel = null; admSujo = true; render(); return;
+    }
+    const editaAs = ev.target.closest("[data-adm-edita-assist]");
+    if (editaAs){
+      const i = Number(editaAs.dataset.admEditaAssist), g = (m.gols || [])[i];
+      if (g && g.jogador){ admPainel = {tipo:"assist", lado: g.time === m.casa ? "casa" : "fora", idx:i}; render(); }
+      return;
     }
 
     const pen = ev.target.closest("[data-adm-pen]");
