@@ -2340,14 +2340,12 @@ async function gravarRemoto(doc, sha, mensagem){
 }
 
 /* ---------- entrada: configurar o acesso ---------- */
+const GH_OWNER = "gestaomedapp", GH_REPO = "Meller-Cup";
+
 function viewAdminAcesso(){
   const cfg = ghConfig(), sug = repoDoEndereco();
   return `${cabecalhoAdmin("Acesso")}
     <p class="campo dica" style="margin-top:14px">Esta tela grava direto no repositório do app. Ela pede um token do GitHub com permissão de escrita — ele fica guardado só neste celular.</p>
-    <label class="campo"><span>Usuário ou organização</span>
-      <input id="adm-owner" value="${esc(cfg.owner || sug.owner)}" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
-    <label class="campo"><span>Repositório</span>
-      <input id="adm-repo" value="${esc(cfg.repo || sug.repo)}" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
     <label class="campo"><span>Token</span>
       <input id="adm-token" type="password" value="" placeholder="github_pat_..." autocapitalize="off" autocorrect="off" spellcheck="false">
       <span class="dica">No GitHub: Settings → Developer settings → Personal access tokens → Fine-grained. Dê acesso só a este repositório, com <b>Contents: Read and write</b>. Guarde o token em algum lugar — o GitHub só mostra uma vez.</span></label>
@@ -2680,10 +2678,10 @@ function ligarAdmin(){
     }
 
     if (ev.target.closest("#adm-entrar")){
-      const owner = document.getElementById("adm-owner").value.trim();
-      const repo  = document.getElementById("adm-repo").value.trim();
+      /* repositório fixo: só o token é pedido */
+      const owner = GH_OWNER, repo = GH_REPO;
       const token = document.getElementById("adm-token").value.trim();
-      if (!owner || !repo || !token){ admAviso = {tipo:"erro", texto:"Preencha os três campos."}; render(); return; }
+      if (!token){ admAviso = {tipo:"erro", texto:"Cole o token."}; render(); return; }
       ghGuardar({owner, repo, token});
       admAviso = null; render();
       return;
