@@ -77,7 +77,7 @@ img{display:block}
 .btn-turma img{width:22px;height:22px;border-radius:50%}
 .btn-turma:hover{color:var(--text)}
 
-main{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 18px calc(104px + env(safe-area-inset-bottom,0px));scroll-behavior:smooth}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 18px calc(84px + env(safe-area-inset-bottom,0px));scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){main{scroll-behavior:auto}}
 
 /* ---------- abas: barra flutuante (estilo Instagram) ----------
@@ -86,38 +86,37 @@ main{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 18px calc(104p
    a bolha acompanha o dedo e a aba onde ele solta é aberta. */
 .tabbar{
   position:fixed;z-index:30;left:0;right:0;
-  bottom:calc(env(safe-area-inset-bottom,0px) + 12px);
-  padding:0 16px;pointer-events:none;
+  bottom:max(10px, calc(env(safe-area-inset-bottom,0px) - 6px));
+  padding:0 18px;pointer-events:none;
 }
 .tabbar-inner{
   pointer-events:auto;position:relative;max-width:420px;margin:0 auto;
   display:grid;grid-template-columns:repeat(4,1fr);
-  height:64px;padding:6px;border-radius:999px;
-  background:rgba(22,30,36,.62);
-  -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
-  border:1px solid rgba(255,255,255,.09);
-  box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);
+  height:58px;padding:5px;border-radius:999px;
+  background:rgba(10,16,20,.28);
+  -webkit-backdrop-filter:blur(3px) saturate(120%);backdrop-filter:blur(3px) saturate(120%);
+  border:1px solid rgba(255,255,255,.07);
+  box-shadow:0 6px 20px rgba(0,0,0,.25);
   touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
 }
 .tab-bolha{
-  position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px) / 4);
-  border-radius:999px;background:rgba(255,255,255,.13);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px) / 4);
+  border-radius:999px;background:rgba(197,155,71,.12);
   transition:transform .32s cubic-bezier(.3,1.25,.5,1),scale .2s ease;
   pointer-events:none;
 }
-.tabbar-inner.arrastando .tab-bolha{transition:scale .2s ease;scale:1.08 1.12;background:rgba(255,255,255,.18)}
+.tabbar-inner.arrastando .tab-bolha{transition:scale .2s ease;scale:1.06 1.1;background:rgba(197,155,71,.2)}
 .tab{
   position:relative;z-index:1;display:grid;place-items:center;border-radius:999px;
-  color:rgba(237,240,242,.55);-webkit-tap-highlight-color:transparent;
+  color:rgba(200,210,214,.62);-webkit-tap-highlight-color:transparent;
 }
-.tab svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;transition:transform .2s}
-.tab .escudo-aba{width:28px;height:28px;border-radius:50%;opacity:.6;transition:opacity .2s}
+.tab svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;transition:transform .2s}
+.tab .escudo-aba{width:25px;height:25px;border-radius:50%;opacity:.6;transition:opacity .2s}
 .tab .rot-aba{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.tab[aria-selected="true"]{color:#fff}
-.tab[aria-selected="true"] svg{stroke-width:2.2}
-.tab[aria-selected="true"] .escudo-aba{opacity:1;box-shadow:0 0 0 2px #fff}
-.tab.sob-dedo{color:#fff}
+.tab[aria-selected="true"]{color:var(--gold)}
+.tab[aria-selected="true"] svg{stroke-width:2}
+.tab[aria-selected="true"] .escudo-aba{opacity:1;box-shadow:0 0 0 2px var(--gold)}
+.tab.sob-dedo{color:var(--gold)}
 
 /* ---------- segmentado ---------- */
 .segmento{display:flex;gap:22px;margin:4px 0 6px;border-bottom:1px solid var(--line-solid)}
@@ -1868,12 +1867,12 @@ function moverBolha(x){
   const bolha = document.getElementById("tab-bolha");
   if (!barra || !bolha) return;
   const tabs = [...barra.querySelectorAll(".tab")];
-  const larg = (barra.clientWidth - 12) / tabs.length;
+  const larg = (barra.clientWidth - 10) / tabs.length;
   if (x == null){
     const i = Math.max(0, tabs.findIndex(b => b.getAttribute("aria-selected") === "true"));
     bolha.style.transform = `translateX(${i * larg}px)`;
   } else {
-    const pos = Math.min(Math.max(x - 6 - larg / 2, 0), larg * (tabs.length - 1));
+    const pos = Math.min(Math.max(x - 5 - larg / 2, 0), larg * (tabs.length - 1));
     bolha.style.transform = `translateX(${pos}px)`;
   }
 }
@@ -1884,8 +1883,8 @@ window.addEventListener("resize", () => moverBolha());
   let ativo = false, inicioX = 0, moveu = false;
   const tabEm = x => {
     const tabs = [...barra.querySelectorAll(".tab")];
-    const larg = (barra.clientWidth - 12) / tabs.length;
-    return tabs[Math.min(tabs.length - 1, Math.max(0, Math.floor((x - 6) / larg)))];
+    const larg = (barra.clientWidth - 10) / tabs.length;
+    return tabs[Math.min(tabs.length - 1, Math.max(0, Math.floor((x - 5) / larg)))];
   };
   const xLocal = ev => ev.clientX - barra.getBoundingClientRect().left;
   const marcar = alvo => barra.querySelectorAll(".tab").forEach(b => b.classList.toggle("sob-dedo", b === alvo));
