@@ -81,7 +81,7 @@ img{display:block}
   display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--gold);
   border:1px solid rgba(197,155,71,.35);border-radius:999px;padding:6px 12px;
 }
-.btn-turma img{width:22px;height:22px;border-radius:50%}
+.btn-turma img{width:20px;height:20px;margin-left:-4px}
 .btn-turma:hover{color:var(--text)}
 
 main{flex:1;position:relative;padding:0 18px calc(100px + env(safe-area-inset-bottom,0px));}
@@ -1858,8 +1858,7 @@ function viewMeuTime(){
     ${faixaSimulacao()}
     ${segmento}
     ${perfilAba === "elenco" ? viewElenco(id, lista) : geral}
-
-    <button class="trocar" id="btn-trocar">Trocar de time</button>`;
+`;
 }
 
 /* ---------- aba: a copa ---------- */
@@ -1995,8 +1994,12 @@ function render(){
   moverBolha();
 
   const btn = document.getElementById("btn-turma");
-  btn.hidden = !!t;
-  if (!t) btn.textContent = "Escolher time";
+  /* sempre visível: sem time escolhido, "Escolher time"; com time,
+     "Trocar time" com o escudo dele — abre a mesma grade de escolha */
+  btn.hidden = false;
+  btn.innerHTML = t
+    ? `<img src="${escudo(t.id)}" alt="" width="20" height="20">Trocar time`
+    : "Escolher time";
 
   if (aba === "jogos" && !telaJogo && !jaRolou){
     const alvo = document.getElementById("ancora");
