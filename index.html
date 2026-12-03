@@ -51,8 +51,12 @@ body{
   -webkit-font-smoothing:antialiased;display:flex;flex-direction:column;
   /* a tela inteira é o app: só o miolo rola, nada de rolagem na página */
   overflow:hidden;
-  /* altura dinâmica: acompanha a barra do navegador ao aparecer e sumir */
-  height:100dvh;
+  /* O app ocupa a tela INTEIRA, até a borda de baixo (atrás da barrinha
+     do iPhone). Antes era height:100dvh, mas no app instalado o iOS
+     desconta a faixa de segurança dessa altura e sobrava um rodapé vazio
+     da cor do fundo embaixo do conteúdo. Preso nas quatro bordas, o
+     conteúdo rola até o fim da tela e passa por trás do menu flutuante. */
+  position:fixed;inset:0;height:auto;
 }
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;letter-spacing:inherit}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:5px}
