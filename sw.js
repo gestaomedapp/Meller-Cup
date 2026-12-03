@@ -2,7 +2,7 @@
    Guarda o app para abrir offline e busca os resultados sempre da rede.
    Ao publicar uma versão nova, troque o número em VERSAO. */
 
-const VERSAO = "meller-cup-v6";
+const VERSAO = "meller-cup-v7";
 
 const CASCA = [
   "./",
@@ -12,19 +12,19 @@ const CASCA = [
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
   "./icons/apple-touch-icon.png",
-  "./escudos/bro.png",
-  "./escudos/cdb.png",
-  "./escudos/cui.png",
-  "./escudos/galo.png",
-  "./escudos/lhc.png",
-  "./escudos/maf.png",
-  "./escudos/mbj.png",
+  "./escudos/bro.png?v=2",
+  "./escudos/cdb.png?v=2",
+  "./escudos/cui.png?v=2",
+  "./escudos/galo.png?v=2",
+  "./escudos/lhc.png?v=2",
+  "./escudos/maf.png?v=2",
+  "./escudos/mbj.png?v=2",
   "./escudos/meller.png",
   "./escudos/meller-sem-fundo.png",
-  "./escudos/nam.png",
-  "./escudos/pip.png",
-  "./escudos/sop.png",
-  "./escudos/vdb.png",
+  "./escudos/nam.png?v=2",
+  "./escudos/pip.png?v=2",
+  "./escudos/sop.png?v=2",
+  "./escudos/vdb.png?v=2",
   "./patrocinadores/100mobiliado.jpg",
   "./patrocinadores/cassiobanuth.jpg",
   "./patrocinadores/makro.jpg",
@@ -34,7 +34,7 @@ const CASCA = [
 self.addEventListener("install", ev => {
   ev.waitUntil(
     caches.open(VERSAO)
-      .then(c => c.addAll(CASCA))
+      .then(c => c.addAll(CASCA.map(u => new Request(u, {cache:"reload"}))))
       .then(() => self.skipWaiting())
   );
 });

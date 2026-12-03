@@ -78,7 +78,8 @@ img{display:block}
 .wordmark em{font-style:normal;color:var(--red)}
 .topbar-spacer{flex:1}
 .btn-turma{
-  display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--faint);
+  display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--gold);
+  border:1px solid rgba(197,155,71,.35);border-radius:999px;padding:6px 12px;
 }
 .btn-turma img{width:22px;height:22px;border-radius:50%}
 .btn-turma:hover{color:var(--text)}
@@ -180,11 +181,14 @@ main{flex:1;position:relative;padding:0 18px calc(100px + env(safe-area-inset-bo
 }
 .jogo.fim .centro .val{color:var(--text)}
 .esc-link{cursor:pointer;border-radius:50%;display:block;flex:none}
+/* vaga ainda indefinida: escudo-fantasma com "?" no lugar do círculo vazio */
 .sem-escudo{
-  width:27px;height:27px;border-radius:50%;flex:none;
-  border:1px dashed var(--line-solid);
+  width:27px;height:27px;flex:none;display:grid;place-items:center;
+  background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6 20 5.8v6c0 4.6-3.3 8-8 9.6-4.7-1.6-8-5-8-9.6v-6z' fill='%23C59B47' fill-opacity='.08' stroke='%23C59B47' stroke-opacity='.45' stroke-width='1.2'/%3E%3C/svg%3E");
 }
-.sem-escudo.grande{width:58px;height:58px;border-width:2px}
+.sem-escudo::after{content:"?";font-size:.5em;font-weight:800;color:rgba(197,155,71,.75);font-size:13px}
+.sem-escudo.grande::after{font-size:24px}
+.sem-escudo.grande{width:58px;height:58px}
 .lado.indef .nm{color:var(--faint);font-weight:500;font-size:13px}
 .jogo:not(.fim) .lado.indef .nm{color:var(--faint)}
 .placar .eq.indef .nm{color:var(--faint);font-weight:500}
@@ -248,6 +252,8 @@ main{flex:1;position:relative;padding:0 18px calc(100px + env(safe-area-inset-bo
 .cc-eq .sem-escudo{width:34px;height:34px}
 .cc.grande .cc-eq{width:104px}
 .cc.grande .cc-eq img,.cc.grande .cc-eq .sem-escudo{width:54px;height:54px}
+.cc-eq .sem-escudo::after{font-size:16px}
+.cc.grande .cc-eq .sem-escudo::after{font-size:22px}
 .cc-tn{font-size:10.5px;font-weight:600;color:var(--text);line-height:1.3}
 .cc-eq.indef .cc-tn{color:var(--faint);font-weight:500}
 .cc-meio{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:9px;min-width:46px}
@@ -645,6 +651,9 @@ img[src*="escudos/"]{border-radius:0!important;object-fit:contain;background:non
 .regra .ic{flex:none;width:30px;height:30px;border-radius:9px;background:var(--red-soft);display:grid;place-items:center;font-size:15px}
 .regra b{display:block;font-size:13.5px;margin-bottom:2px}
 .regra span{font-size:12.5px;color:var(--muted);line-height:1.4}
+/* nome curto só em tela estreita, para a linha do jogo não quebrar em duas */
+.nm-curto{display:none}
+@media (max-width:440px){.nm-longo{display:none}.nm-curto{display:inline}}
 </style>
 </head>
 <body>
@@ -744,19 +753,19 @@ function destino(i){
 const TIMES = [
   {id:"pip", turma:"PIP", nome:"Pipizudos FC",       grupo:"A", cor:"#3D9BE0",
    insta:"pipizudos_fc",       bio:"Equipe fundadora da Meller Cup. 3ª participação."},
-  {id:"bro", turma:"BRO", nome:"Brocha Juniors",     grupo:"A", cor:"#C69738",
+  {id:"bro", turma:"BRO", nome:"Brocha Juniors", curto:"Brocha Jrs",     grupo:"A", cor:"#C69738",
    insta:"",                   bio:"Estreia na Meller Cup."},
-  {id:"mbj", turma:"MBJ", nome:"Meia Boca Juniors",  grupo:"A", cor:"#D99B26",
+  {id:"mbj", turma:"MBJ", nome:"Meia Boca Juniors", curto:"Meia Boca",  grupo:"A", cor:"#D99B26",
    insta:"",                   bio:"Estreia na Meller Cup."},
   {id:"cui", turma:"CUI", nome:"Cuiudos",            grupo:"A", cor:"#4A86C8",
    insta:"cuiudos.futebol",    bio:"2ª participação na Meller Cup."},
   {id:"lhc", turma:"HAL", nome:"Los Halcones",       grupo:"B", cor:"#F2B729",
    insta:"loshalconesoficial", bio:"Atual campeão. 3ª participação na Meller Cup."},
-  {id:"vdb", turma:"VDB", nome:"Vasco da Brahma",    grupo:"B", cor:"#E04048",
+  {id:"vdb", turma:"VDB", nome:"Vasco da Brahma", curto:"V. da Brahma",    grupo:"B", cor:"#E04048",
    insta:"",                   bio:"Estreia na Meller Cup."},
   {id:"nam", turma:"NAM", nome:"NaMoral",            grupo:"B", cor:"#F3F3F3",
    insta:"",                   bio:"Vice-campeão da 2ª edição. 2ª participação."},
-  {id:"cdb", turma:"CDB", nome:"Coringas do Brioli", grupo:"B", cor:"#00E619",
+  {id:"cdb", turma:"CDB", nome:"Coringas do Brioli", curto:"Coringas", grupo:"B", cor:"#00E619",
    insta:"",                   bio:"Estreia na Meller Cup."},
 ];
 
@@ -823,7 +832,11 @@ const INSTA_COPA = "mellercup";
 
 const timeDe = id => TIMES.find(t => t.id === id) || null;
 const qualquerTime = id => timeDe(id) || ANTIGOS.find(t => t.id === id) || null;
-const escudo = id => "escudos/" + id + ".png";
+/* "?v=" força o celular/PC a baixar o escudo de novo quando a imagem
+   muda com o mesmo nome — sem isso o navegador mostra a versão antiga
+   guardada em cache. Troque o número ao substituir escudos. */
+const VERSAO_ESCUDOS = "2";
+const escudo = id => "escudos/" + id + ".png?v=" + VERSAO_ESCUDOS;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 const hash = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; };
@@ -1309,7 +1322,7 @@ function linhaJogo(m){
   const lado = (t, rotulo, pos, venceu, previa) => {
     const img = t ? `<img src="${escudo(t.id)}" alt="" width="27" height="27">`
                   : `<span class="sem-escudo"></span>`;
-    const nm = `<span class="nm">${esc(t ? t.nome : (rotulo || "A definir"))}${
+    const nm = `<span class="nm">${t ? `<span class="nm-longo">${esc(t.nome)}</span><span class="nm-curto">${esc(t.curto || t.nome)}</span>` : esc(rotulo || "A definir")}${
       previa ? " · prévia" : ""}</span>`;
     return `<span class="lado ${pos}${venceu ? " venceu" : ""}${t ? "" : " indef"}${previa ? " previa" : ""}">
       ${pos === "casa" ? `${nm}${img}` : `${img}${nm}`}
@@ -1483,7 +1496,7 @@ function viewClassificacao(){
               <img src="${escudo(l.time.id)}" alt="" width="26" height="26">
               <span class="txt">
                 <span class="nm">${esc(l.time.nome)}</span>
-                <span class="sub">${l.j ? `${l.v}V ${l.e}E ${l.d}D` : "—"}${l.am ? ` · <i class="cartao-ic amarelo"></i> ${l.am}` : ""}${l.vm ? ` · <i class="cartao-ic vermelho"></i> ${l.vm}` : ""}${d ? ` · <b class="${d.cls}">${d.txt}</b>` : ""}${l.cd ? " · CD" : ""}</span>
+                <span class="sub">${l.j ? `${l.v}V ${l.e}E ${l.d}D` : ""}${l.am ? ` · <i class="cartao-ic amarelo"></i> ${l.am}` : ""}${l.vm ? ` · <i class="cartao-ic vermelho"></i> ${l.vm}` : ""}${d ? ` · <b class="${d.cls}">${d.txt}</b>` : ""}${l.cd ? " · CD" : ""}</span>
               </span>
             </span>
           </button>
@@ -1789,7 +1802,21 @@ function viewMeuTime(){
       <button class="seg" data-perfil="elenco" aria-pressed="${perfilAba === "elenco"}">Elenco</button>
     </div>`;
 
-  const geral = `<div class="sec">Fase de grupos<span class="hint">${l.j ? (pos+1) + "º no grupo " + t.grupo : "ainda sem jogos"}</span></div>
+  const estreia = proximos[0];
+  const adv = estreia ? timeDe(estreia.casa === id ? estreia.fora : estreia.casa) : null;
+  const geral = (!l.j && estreia && adv) ? `<div class="ccard" style="margin-top:18px"><h3>Estreia</h3>
+      <div class="det-topo" style="grid-template-columns:1fr auto 1fr">
+        <div class="det-time"><img src="${escudo(id)}" alt=""><span class="nm">${esc(t.nome)}</span></div>
+        <div style="text-align:center;align-self:center"><div style="font-size:22px;font-weight:800">${esc(hora(estreia.dataHora))}</div>
+          <div class="k" style="font-size:11.5px;color:var(--faint)">${esc(rotuloDia(chaveDia(estreia.dataHora)))} · ${esc(estreia.local || "")}</div></div>
+        <div class="det-time" data-time-perfil="${adv.id}"><img src="${escudo(adv.id)}" alt=""><span class="nm">${esc(adv.nome)}</span></div>
+      </div></div>
+    <div class="sec">Jogos na fase de grupos</div>
+    <div class="lista">${proximos.map(linhaJogo).join("")}</div>
+    ${conquistas.length ? `<div class="sec">Na história da copa</div>
+      <div class="hero-meta" style="gap:7px;margin-top:10px">${conquistas.map(c =>
+        `<span style="border:1px solid var(--line-solid);border-radius:999px;padding:4px 10px;color:var(--gold);font-size:11.5px;font-weight:600">${c}</span>`).join("")}</div>` : ""}`
+  : `<div class="sec">Fase de grupos<span class="hint">${l.j ? (pos+1) + "º no grupo " + t.grupo : "ainda sem jogos"}</span></div>
     <div class="resumo">
       <div><div class="v">${l.p}</div><div class="k">Pts</div></div>
       <div><div class="v">${l.j}</div><div class="k">J</div></div>
