@@ -2,7 +2,7 @@
    Guarda o app para abrir offline e busca os resultados sempre da rede.
    Ao publicar uma versão nova, troque o número em VERSAO. */
 
-const VERSAO = "meller-cup-v18";
+const VERSAO = "meller-cup-v19";
 
 const CASCA = [
   "./",
