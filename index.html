@@ -2427,6 +2427,8 @@ async function gravarRemoto(doc, sha, mensagem){
     const t = await r.text().catch(() => "");
     throw new Error(r.status === 409
       ? "O arquivo mudou no GitHub enquanto você editava. Abra a tela de novo e refaça este lançamento."
+      : r.status === 403 || r.status === 401
+      ? "O código de acesso consegue ler, mas não tem permissão para gravar. No GitHub, edite o token e coloque Contents em Read and write."
       : "Não consegui salvar (GitHub " + r.status + "). " + t.slice(0, 120));
   }
 }
