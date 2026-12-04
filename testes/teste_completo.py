@@ -31,7 +31,7 @@ def confere(cond, nome, detalhe=""):
 
 # As telas de abertura (Patrimônio) e de entrada têm testes próprios (seção 7).
 # Nas demais seções o usuário já "entrou" e a abertura não aparece.
-JA_ENTROU = """try{localStorage.setItem('mellercup-entrada-v1','teste')}catch(e){}
+JA_ENTROU = """try{localStorage.setItem('mellercup-entrada-v2','teste')}catch(e){}
 document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='#abertura{display:none!important}';document.head.appendChild(s)});"""
 async def nova_pagina(nav, **kw):
     pg = await nav.new_page(**kw)
@@ -389,7 +389,7 @@ async def principal():
 
         # ---------- 7. abertura da Patrimônio + entrada (nome e celular) ----------
         URL_T = "https://script.google.com/macros/s/TESTE/exec"
-        html_t = open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read().replace('const URL_LEADS = "";', f'const URL_LEADS = "{URL_T}";')
+        html_t = open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read().replace(re.search(r'const URL_LEADS = "[^"]*";', open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read()).group(0), f'const URL_LEADS = "{URL_T}";')
         confere(html_t.count(URL_T) == 1, "URL_LEADS existe no código para ser preenchida")
         for maior in (True, False):
             e = await nav.new_page(viewport={"width":390,"height":844})
