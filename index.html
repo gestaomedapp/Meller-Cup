@@ -827,6 +827,12 @@ img[src*="escudos/"]{border-radius:0!important;object-fit:contain;background:non
 /* entrada: 16px nos campos (o iPhone não dá zoom ao tocar) e nada de largura sobrando */
 html,body{overflow-x:hidden}
 #entrada .campo input{font-size:16px}
+.ent-idade{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ent-idade label{position:relative;cursor:pointer}
+.ent-idade input{position:absolute;opacity:0;pointer-events:none}
+.ent-idade span{display:block;text-align:center;padding:11px 8px;border-radius:8px;border:1px solid var(--line-solid);background:var(--surface);font-size:14px;font-weight:600;color:var(--muted);transition:all .15s}
+.ent-idade input:checked+span{border-color:var(--gold);background:var(--red-soft);color:var(--gold)}
+.ent-idade input:focus-visible+span{outline:2px solid var(--red);outline-offset:1px}
 #entrada{z-index:80}
 .entrada-topo{display:flex;align-items:center;gap:10px;margin-bottom:26px}
 .entrada-topo img{width:30px;height:30px}
@@ -875,8 +881,12 @@ html,body{overflow-x:hidden}
     <form id="form-entrada" novalidate>
       <div class="campo"><label for="ent-nome">Nome completo</label><input id="ent-nome" autocomplete="name" placeholder="Nome e sobrenome" maxlength="120"></div>
       <div class="campo"><label for="ent-cel">Celular (WhatsApp)</label><input id="ent-cel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(44) 99999-9999"></div>
-      <label class="entrada-chk"><input type="checkbox" id="ent-18"><span>Tenho 18 anos ou mais.</span></label>
-      <label class="entrada-chk"><input type="checkbox" id="ent-termos"><span>Li e aceito os <a href="#" class="abrir-termos">Termos de Uso</a>, inclusive o compartilhamento do meu nome e celular com a <b>Patrimônio Inteligência Imobiliária</b>, patrocinadora master, para contato sobre imóveis (somente para maiores de 18 anos).</span></label>
+      <div class="campo" style="margin-bottom:-4px"><label>Idade</label></div>
+      <div class="ent-idade" role="radiogroup" aria-label="Idade">
+        <label><input type="radio" name="ent-idade" id="ent-18" value="maior"><span>Maior de 18</span></label>
+        <label><input type="radio" name="ent-idade" id="ent-menor" value="menor"><span>Menor de 18</span></label>
+      </div>
+      <label class="entrada-chk"><input type="checkbox" id="ent-termos"><span>Li e aceito os <a href="#" class="abrir-termos">Termos de Uso</a>, inclusive o compartilhamento do meu nome e celular com a <b>Patrimônio Inteligência Imobiliária</b>, patrocinadora master, para contato sobre imóveis.</span></label>
       <div class="entrada-erro" id="ent-erro" role="alert"></div>
       <button class="btn" type="submit" id="ent-btn">Entrar</button>
     </form>
@@ -2507,6 +2517,7 @@ document.getElementById("form-entrada").addEventListener("submit", ev => {
   let erro = "";
   if (nome.split(" ").length < 2) erro = "Digite nome e sobrenome.";
   else if (cel.length < 10) erro = "Celular inválido. Use DDD + número.";
+  else if (!document.querySelector('input[name="ent-idade"]:checked')) erro = "Informe se você é maior ou menor de 18.";
   else if (!aceite) erro = "Para entrar, aceite os Termos de Uso.";
   document.getElementById("ent-erro").textContent = erro;
   if (erro) return;
