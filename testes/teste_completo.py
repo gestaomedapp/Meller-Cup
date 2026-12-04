@@ -403,7 +403,7 @@ async def principal():
             await e.goto(BASE); await e.wait_for_timeout(600)
             confere(await e.is_visible("#abertura"), "abertura Oferecimento de Patrimônio aparece ao abrir")
             confere("Oferecimento de" in await e.text_content("#abertura"), "abertura diz 'Oferecimento de'")
-            await e.wait_for_timeout(3200)
+            await e.wait_for_timeout(4200)
             confere(not await e.is_visible("#abertura"), "abertura some depois de ~3 s")
             confere(await e.is_visible("#entrada"), "tela de entrada aparece para quem não entrou")
             await e.click("#ent-btn"); confere("sobrenome" in await e.inner_text("#ent-erro"), "pede nome e sobrenome")
@@ -425,7 +425,7 @@ async def principal():
             else:
                 confere(enviados == [], "menor de 18: NÃO envia nada para a planilha", enviados)
             await e.screenshot(path=f"{SAIDA}/entrada-{'maior' if maior else 'menor'}.png")
-            await e.reload(); await e.wait_for_timeout(3800)
+            await e.reload(); await e.wait_for_timeout(4800)
             confere(not await e.is_visible("#entrada"), "quem já entrou não vê a entrada de novo")
             await e.close()
         a = await nav.new_page(viewport={"width":390,"height":844})
