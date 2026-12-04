@@ -123,6 +123,12 @@ main{flex:1;position:relative;padding:0 18px calc(100px + env(safe-area-inset-bo
 .tab[aria-selected="true"] svg{stroke-width:2}
 .tab[aria-selected="true"] .escudo-aba{opacity:1;box-shadow:0 0 0 2px var(--gold)}
 .tab.sob-dedo{color:var(--gold)}
+/* troca de aba pelo arrasto lateral no conteúdo */
+@keyframes entra-dir{from{opacity:.35;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes entra-esq{from{opacity:.35;transform:translateX(-28px)}to{opacity:1;transform:none}}
+#main.entra-dir{animation:entra-dir .22s ease-out}
+#main.entra-esq{animation:entra-esq .22s ease-out}
+@media (prefers-reduced-motion:reduce){#main.entra-dir,#main.entra-esq{animation:none}}
 
 /* ---------- segmentado ---------- */
 .segmento{display:flex;gap:22px;margin:4px 0 6px;border-bottom:1px solid var(--line-solid)}
@@ -2190,35 +2196,73 @@ window.addEventListener("resize", () => moverBolha());
   const xLocal = ev => ev.clientX - barra.getBoundingClientRect().left;
   const marcar = alvo => barra.querySelectorAll(".tab").forEach(b => b.classList.toggle("sob-dedo", b === alvo));
 
+  /* BUG (dez/2026): o menu "travava" no iPhone. A troca de aba dependia
+     só do pointerup; quando o iOS cancela o toque (rolagem ainda
+     deslizando, gesto da barrinha, toolbar do Safari) chega pointercancel
+     ou a captura some sem aviso, e o toque era descartado. Agora:
+     - TOQUE simples abre a aba pelo click nativo (o caminho mais confiável);
+     - o ARRASTO pela barra continua no pointerup;
+     - qualquer cancelamento só limpa o estado, nunca deixa a barra presa. */
+  let ultimoArrasto = 0;
+  const limpar = () => { ativo = false; barra.classList.remove("arrastando"); marcar(null); moverBolha(); };
   barra.addEventListener("pointerdown", ev => {
     ativo = true; moveu = false; inicioX = ev.clientX;
-    barra.setPointerCapture(ev.pointerId);
+    try { barra.setPointerCapture(ev.pointerId); } catch (e) {}
     barra.classList.add("arrastando");
-    moverBolha(xLocal(ev)); marcar(tabEm(xLocal(ev)));
+    marcar(tabEm(xLocal(ev)));
   });
   barra.addEventListener("pointermove", ev => {
     if (!ativo) return;
-    if (Math.abs(ev.clientX - inicioX) > 4) moveu = true;
+    if (Math.abs(ev.clientX - inicioX) > 8) moveu = true;
+    if (!moveu) return;
     const alvo = tabEm(xLocal(ev));
-    if (moveu && navigator.vibrate && !alvo.classList.contains("sob-dedo")) navigator.vibrate(8);
+    if (navigator.vibrate && !alvo.classList.contains("sob-dedo")) navigator.vibrate(8);
     moverBolha(xLocal(ev)); marcar(alvo);
   });
-  const soltar = ev => {
+  barra.addEventListener("pointerup", ev => {
     if (!ativo) return;
-    ativo = false;
-    barra.classList.remove("arrastando"); marcar(null);
-    const alvo = ev.type === "pointerup" ? tabEm(xLocal(ev)) : null;
-    if (alvo) abrirAba(alvo.dataset.aba);
-    moverBolha();
-  };
-  barra.addEventListener("pointerup", soltar);
-  barra.addEventListener("pointercancel", soltar);
-  /* teclado: Enter/Espaço numa aba continuam funcionando */
+    const arrastou = moveu, alvo = tabEm(xLocal(ev));
+    limpar();
+    if (arrastou && alvo){ ultimoArrasto = Date.now(); abrirAba(alvo.dataset.aba); }
+  });
+  barra.addEventListener("pointercancel", limpar);
+  barra.addEventListener("lostpointercapture", () => { if (ativo) limpar(); });
+  /* toque, mouse e teclado (Enter/Espaço) */
   barra.addEventListener("click", ev => {
-    if (ev.detail !== 0) return;   // clique de mouse/dedo já tratado no pointerup
-    const b = ev.target.closest(".tab");
+    if (Date.now() - ultimoArrasto < 400) return;   // o arrasto já abriu a aba
+    /* com a captura do ponteiro o click chega na barra, não no botão:
+       nesse caso a aba é a que está sob a posição do toque */
+    const b = ev.target.closest(".tab") || (ev.detail ? tabEm(xLocal(ev)) : null);
     if (b) abrirAba(b.dataset.aba);
   });
+})();
+
+/* Arrastar o dedo para o lado no conteúdo troca de aba (como no Instagram).
+   Só nas abas principais — dentro de um jogo/time o gesto fica com o
+   "voltar" do iPhone. Ignora toques perto das bordas (gesto do sistema)
+   e movimentos mais verticais que horizontais (rolagem normal). */
+(() => {
+  const ORDEM = ["jogos", "classificacao", "meutime", "copa"];
+  let x0 = 0, y0 = 0, t0 = 0, valido = false;
+  document.addEventListener("touchstart", ev => {
+    const t = ev.touches[0];
+    valido = ev.touches.length === 1 && !modoAdmin && !telaJogo && !telaTime
+      && !ev.target.closest("#tabbar, .overlay, .menu-anos, input, textarea, select")
+      && t.clientX > 24 && t.clientX < window.innerWidth - 24;
+    x0 = t.clientX; y0 = t.clientY; t0 = Date.now();
+  }, {passive:true});
+  document.addEventListener("touchend", ev => {
+    if (!valido) return; valido = false;
+    const t = ev.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+    if (Date.now() - t0 > 700 || Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.7) return;
+    const i = ORDEM.indexOf(aba) + (dx < 0 ? 1 : -1);
+    if (i < 0 || i >= ORDEM.length) return;
+    const main = document.getElementById("main");
+    main.classList.remove("entra-dir", "entra-esq"); void main.offsetWidth;
+    main.classList.add(dx < 0 ? "entra-dir" : "entra-esq");
+    abrirAba(ORDEM[i]);
+  }, {passive:true});
+  document.addEventListener("touchcancel", () => { valido = false; }, {passive:true});
 })();
 
 document.getElementById("main").addEventListener("click", ev => {
