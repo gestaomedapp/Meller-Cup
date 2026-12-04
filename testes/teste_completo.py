@@ -28,6 +28,16 @@ falhas, oks = [], []
 def confere(cond, nome, detalhe=""):
     (oks if cond else falhas).append(nome + ("" if cond else f"  →  {detalhe}"))
 
+
+# As telas de abertura (Patrimônio) e de entrada têm testes próprios (seção 7).
+# Nas demais seções o usuário já "entrou" e a abertura não aparece.
+JA_ENTROU = """try{localStorage.setItem('mellercup-entrada-v1','teste')}catch(e){}
+document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='#abertura{display:none!important}';document.head.appendChild(s)});"""
+async def nova_pagina(nav, **kw):
+    pg = await nav.new_page(**kw)
+    await pg.add_init_script(JA_ENTROU)
+    return pg
+
 # ---------------- servidor local ----------------
 class Silencioso(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -172,7 +182,7 @@ async def principal():
         erros = []
 
         # ---------- 2/3. regras isoladas ----------
-        pg = await nav.new_page(viewport={"width":390,"height":844})
+        pg = await nova_pagina(nav, viewport={"width":390,"height":844})
         pg.on("pageerror", lambda e: erros.append("pageerror: " + str(e)))
         await pg.goto(BASE); await pg.wait_for_timeout(800)
         r = await pg.evaluate("""() => {
@@ -217,7 +227,7 @@ async def principal():
 
         # ---------- 4. admin: casos de borda ----------
         gh = GitHubFalso(ORIGINAL)
-        pg = await nav.new_page(viewport={"width":390,"height":844})
+        pg = await nova_pagina(nav, viewport={"width":390,"height":844})
         pg.on("pageerror", lambda e: erros.append("pageerror: " + str(e)))
         pg.on("dialog", lambda d: asyncio.ensure_future(d.accept()))
         await entrar(pg, gh)
@@ -259,7 +269,7 @@ async def principal():
         await pg.locator("#adm-voltar").click(); await pg.wait_for_timeout(200)
         # token recusado
         gh2 = GitHubFalso(ORIGINAL); gh2.modo = "401"
-        pg2 = await nav.new_page(viewport={"width":390,"height":844})
+        pg2 = await nova_pagina(nav, viewport={"width":390,"height":844})
         await entrar(pg2, gh2); await abrir_jogo(pg2, "j3")
         await pg2.locator('[data-adm-gol="+casa"]').click(); await pg2.locator("#adm-salvar").click(); await pg2.wait_for_timeout(300)
         confere("Token recusado" in await pg2.inner_text("main"), "token inválido mostra aviso claro")
@@ -267,7 +277,7 @@ async def principal():
 
         # ---------- 5. simulação completa do dia ----------
         gh = GitHubFalso(ORIGINAL)
-        pg = await nav.new_page(viewport={"width":390,"height":844})
+        pg = await nova_pagina(nav, viewport={"width":390,"height":844})
         pg.on("pageerror", lambda e: erros.append("pageerror: " + str(e)))
         pg.on("console", lambda m: m.type == "error" and erros.append("console: " + m.text))
         pg.on("dialog", lambda d: asyncio.ensure_future(d.accept()))
@@ -324,7 +334,7 @@ async def principal():
         confere(len(gh.puts) == 15, "15 gravações no total", len(gh.puts))
 
         # visão do público depois de tudo (recarrega lendo o dados.json simulado)
-        pub = await nav.new_page(viewport={"width":390,"height":844})
+        pub = await nova_pagina(nav, viewport={"width":390,"height":844})
         pub.on("pageerror", lambda e: erros.append("pageerror pub: " + str(e)))
         await pub.route(BASE + "dados.json*", gh.publico)
         await pub.goto(BASE); await pub.wait_for_timeout(900)
@@ -360,7 +370,7 @@ async def principal():
         # ---------- 6. visual ----------
         telas = [("jogos",None),("classificacao","grupos"),("classificacao","mata"),("classificacao","numeros"),("meutime",None),("copa",None)]
         for w, h, tag in ((390,844,"celular"),(1280,800,"pc")):
-            v = await nav.new_page(viewport={"width":w,"height":h})
+            v = await nova_pagina(nav, viewport={"width":w,"height":h})
             v.on("pageerror", lambda e: erros.append(f"pageerror {tag}: " + str(e)))
             await v.route(BASE + "dados.json*", gh.publico)
             await v.goto(BASE); await v.wait_for_timeout(800)
@@ -376,6 +386,53 @@ async def principal():
             await v.click('.tab[data-aba=copa]'); await v.click('[data-copa=regras]'); await v.wait_for_timeout(150)
             await v.screenshot(path=f"{SAIDA}/{tag}-copa-regras.png", full_page=True)
             await v.close()
+
+        # ---------- 7. abertura da Patrimônio + entrada (nome e celular) ----------
+        URL_T = "https://script.google.com/macros/s/TESTE/exec"
+        html_t = open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read().replace('const URL_LEADS = "";', f'const URL_LEADS = "{URL_T}";')
+        confere(html_t.count(URL_T) == 1, "URL_LEADS existe no código para ser preenchida")
+        for maior in (True, False):
+            e = await nav.new_page(viewport={"width":390,"height":844})
+            e.on("pageerror", lambda x: erros.append("pageerror entrada: " + str(x)))
+            enviados = []
+            async def capta(route, req):
+                enviados.append(req.post_data); await route.fulfill(status=200, body="ok")
+            await e.route(URL_T, capta)
+            await e.route(BASE, lambda r: r.fulfill(status=200, content_type="text/html; charset=utf-8", body=html_t))
+            await e.route(BASE + "dados.json*", gh.publico)
+            await e.goto(BASE); await e.wait_for_timeout(600)
+            confere(await e.is_visible("#abertura"), "abertura Oferecimento de Patrimônio aparece ao abrir")
+            confere("Oferecimento de" in await e.text_content("#abertura"), "abertura diz 'Oferecimento de'")
+            await e.wait_for_timeout(3200)
+            confere(not await e.is_visible("#abertura"), "abertura some depois de ~3 s")
+            confere(await e.is_visible("#entrada"), "tela de entrada aparece para quem não entrou")
+            await e.click("#ent-btn"); confere("sobrenome" in await e.inner_text("#ent-erro"), "pede nome e sobrenome")
+            await e.fill("#ent-nome", "Lucas  Almeida"); await e.type("#ent-cel", "449998877", delay=5)
+            await e.click("#ent-btn"); confere("Celular" in await e.inner_text("#ent-erro"), "recusa celular incompleto")
+            await e.fill("#ent-cel", ""); await e.type("#ent-cel", "44999887766", delay=5)
+            confere(await e.input_value("#ent-cel") == "(44) 99988-7766", "máscara do celular", await e.input_value("#ent-cel"))
+            await e.click("#ent-btn"); confere("Termos" in await e.inner_text("#ent-erro"), "exige aceitar os Termos")
+            await e.click(".abrir-termos"); confere(await e.is_visible("#termos"), "link abre os Termos de Uso")
+            confere("Patrimônio Inteligência Imobiliária" in await e.inner_text("#termos"), "Termos citam a Patrimônio")
+            await e.click("#btn-fechar-termos"); confere(not await e.is_visible("#termos"), "Termos fecham")
+            if maior: await e.check("#ent-18")
+            await e.check("#ent-termos"); await e.click("#ent-btn"); await e.wait_for_timeout(400)
+            confere(not await e.is_visible("#entrada"), f"entra no app ({'maior' if maior else 'menor'} de 18)")
+            confere(await e.is_visible("#onboarding"), "depois da entrada vem a escolha do time")
+            if maior:
+                ok = len(enviados) == 1 and json.loads(enviados[0]) == {"nome":"Lucas Almeida","celular":"44999887766","maior18":True,"aceite":True}
+                confere(ok, "maior de 18: envia nome e celular para a planilha", enviados)
+            else:
+                confere(enviados == [], "menor de 18: NÃO envia nada para a planilha", enviados)
+            await e.screenshot(path=f"{SAIDA}/entrada-{'maior' if maior else 'menor'}.png")
+            await e.reload(); await e.wait_for_timeout(3800)
+            confere(not await e.is_visible("#entrada"), "quem já entrou não vê a entrada de novo")
+            await e.close()
+        a = await nav.new_page(viewport={"width":390,"height":844})
+        await a.route(BASE + "dados.json*", gh.publico)
+        await a.goto(BASE + "#admin"); await a.wait_for_timeout(600)
+        confere(not await a.is_visible("#abertura") and not await a.is_visible("#entrada"), "#admin não mostra abertura nem entrada")
+        await a.close()
 
         confere(not erros, "nenhum erro de JavaScript em todo o teste", erros[:5])
         await nav.close()

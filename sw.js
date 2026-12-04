@@ -2,7 +2,7 @@
    Guarda o app para abrir offline e busca os resultados sempre da rede.
    Ao publicar uma versão nova, troque o número em VERSAO. */
 
-const VERSAO = "meller-cup-v14";
+const VERSAO = "meller-cup-v15";
 
 const CASCA = [
   "./",
@@ -29,6 +29,8 @@ const CASCA = [
   "./patrocinadores/cassiobanuth.jpg",
   "./patrocinadores/makro.jpg",
   "./patrocinadores/perin.jpg",
+  "./patrocinadores/patrimonio.png",
+  "./patrocinadores/patrimonio-simbolo.png",
 ];
 
 self.addEventListener("install", ev => {

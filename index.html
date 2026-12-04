@@ -793,9 +793,82 @@ img[src*="escudos/"]{border-radius:0!important;object-fit:contain;background:non
 .acesso .btn{width:100%;margin-top:12px;height:50px;border-radius:14px}
 .acesso-link{margin-top:14px;font-size:12.5px;color:var(--faint)}
 .acesso .aviso-adm{width:100%;margin-top:14px}
+/* ---------- abertura do patrocinador + entrada (Patrimônio) ---------- */
+.abertura{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .5s}
+.abertura.saindo{opacity:0;pointer-events:none}
+.abertura .rot-of{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.abertura img{width:128px;height:auto}
+.abertura .sub-p{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:-6px}
+.abertura .barra{width:160px;height:3px;border-radius:3px;background:var(--red-soft);overflow:hidden;margin-top:6px}
+.abertura .barra i{display:block;height:100%;width:0;background:var(--gold);animation:abert-carga 2.6s ease forwards}
+@keyframes abert-carga{to{width:100%}}
+.abertura .carr{font-size:12.5px;color:var(--faint)}
+#entrada{z-index:80}
+.entrada-topo{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+.entrada-topo img{width:30px;height:30px}
+.entrada-chk{display:flex;gap:10px;margin-top:16px;font-size:12.5px;line-height:1.5;color:var(--muted);cursor:pointer}
+.entrada-chk input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--gold);flex:none}
+.entrada-chk b{color:var(--text);font-weight:700}
+.entrada-chk a,.link-termos{color:var(--gold);text-decoration:underline;text-underline-offset:2px}
+.entrada-erro{color:#E5735E;font-size:12.5px;min-height:18px;margin-top:12px}
+.entrada-ofer{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:34px;padding-top:18px;border-top:1px solid var(--line-solid)}
+.entrada-ofer img{width:22px;height:auto}
+.entrada-ofer span{font-size:11px;color:var(--faint);letter-spacing:.06em}
+.entrada-ofer b{display:block;color:var(--muted);font-weight:600;letter-spacing:.12em;font-size:11.5px}
+#termos{z-index:85}
+#termos .txt h2{font-size:15px;margin:22px 0 6px}
+#termos .txt p,#termos .txt li{font-size:13.5px;line-height:1.6;color:var(--muted)}
+#termos .txt .dest{border:1px solid rgba(197,155,71,.4);background:var(--red-soft);border-radius:10px;padding:12px 14px;margin-top:10px}
+#termos .txt .dest p{color:var(--text);margin:0}
 </style>
 </head>
 <body>
+
+<div class="abertura" id="abertura" hidden>
+  <span class="rot-of">Oferecimento de</span>
+  <img src="patrocinadores/patrimonio.png" alt="Patrimônio" width="128" height="192">
+  <span class="sub-p">Inteligência Imobiliária</span>
+  <div class="barra"><i></i></div>
+  <span class="carr">Carregando a Meller Cup…</span>
+</div>
+
+<div class="overlay" id="entrada" hidden>
+  <div class="overlay-inner">
+    <div class="entrada-topo"><img src="escudos/meller-sem-fundo.png" alt=""><span class="wordmark">MELLER <em>CUP</em></span></div>
+    <h1>Entre para acompanhar a Meller <em>Cup</em></h1>
+    <p class="lede" style="margin-bottom:6px">Tabela, jogos, estatísticas e as fotos da 3ª edição.</p>
+    <form id="form-entrada" novalidate>
+      <div class="campo"><label for="ent-nome">Nome completo</label><input id="ent-nome" autocomplete="name" placeholder="Nome e sobrenome" maxlength="120"></div>
+      <div class="campo"><label for="ent-cel">Celular (WhatsApp)</label><input id="ent-cel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(44) 99999-9999"></div>
+      <label class="entrada-chk"><input type="checkbox" id="ent-18"><span>Tenho 18 anos ou mais.</span></label>
+      <label class="entrada-chk"><input type="checkbox" id="ent-termos"><span>Li e aceito os <a href="#" class="abrir-termos">Termos de Uso</a>, inclusive o compartilhamento do meu nome e celular com a <b>Patrimônio Inteligência Imobiliária</b>, patrocinadora master, para contato sobre imóveis (somente para maiores de 18 anos).</span></label>
+      <div class="entrada-erro" id="ent-erro" role="alert"></div>
+      <button class="btn" type="submit" id="ent-btn">Entrar</button>
+    </form>
+    <div class="entrada-ofer"><img src="patrocinadores/patrimonio-simbolo.png" alt=""><span>Oferecimento de<b>PATRIMÔNIO</b></span></div>
+  </div>
+</div>
+
+<div class="overlay" id="termos" hidden>
+  <div class="overlay-inner txt">
+    <h1>Termos de <em>Uso</em></h1>
+    <p class="lede" style="margin-bottom:6px">Meller Cup · 3ª edição · atualizado em 04/12/2026</p>
+    <h2>1. Sobre o app</h2>
+    <p>O app da Meller Cup mostra tabela, jogos, resultados, estatísticas e fotos do campeonato. O uso é gratuito.</p>
+    <h2>2. Dados coletados</h2>
+    <p>Para entrar, pedimos apenas seu nome completo e seu celular (WhatsApp). Também registramos a data do aceite e se você declarou ter 18 anos ou mais.</p>
+    <h2>3. Para que usamos</h2>
+    <p>Seu nome e celular servem para liberar o acesso ao app e, se você tiver 18 anos ou mais, para o compartilhamento descrito no item 4.</p>
+    <div class="dest"><p><b>4. Compartilhamento com a patrocinadora.</b> Se você tiver 18 anos ou mais e aceitar estes Termos na tela de entrada, seu nome completo e seu celular serão compartilhados com a Patrimônio Inteligência Imobiliária, patrocinadora master do app, para que ela entre em contato com ofertas e informações sobre imóveis. Nenhum outro dado é compartilhado. Dados de menores de 18 anos não são compartilhados.</p></div>
+    <h2>5. Seus direitos</h2>
+    <p>Você pode, a qualquer momento, retirar sua autorização ou pedir a exclusão dos seus dados, mandando uma mensagem direta para o Instagram oficial da Meller Cup ou respondendo SAIR à mensagem da Patrimônio.</p>
+    <h2>6. Por quanto tempo guardamos</h2>
+    <p>Os dados ficam guardados até o fim da próxima edição da Meller Cup ou até você pedir a exclusão, o que vier primeiro.</p>
+    <h2>7. Fotos</h2>
+    <p>As fotos publicadas no app são do próprio campeonato. Se você aparecer em uma foto e quiser que ela seja retirada, peça pelo Instagram oficial da Meller Cup.</p>
+    <button class="btn secundario" id="btn-fechar-termos">Voltar</button>
+  </div>
+</div>
 
 <div class="overlay" id="onboarding" hidden>
   <div class="overlay-inner">
@@ -2355,6 +2428,63 @@ document.getElementById("grade-escolha").addEventListener("click", ev => {
 });
 document.getElementById("btn-pular").addEventListener("click", () => { overlay.hidden = true; render(); });
 if (!favorita && !modoAdmin) overlay.hidden = false;
+
+/* ============================================================
+   ABERTURA DO PATROCINADOR + ENTRADA (nome e celular)
+   ------------------------------------------------------------
+   A abertura "Oferecimento de Patrimônio" aparece por 3 s toda vez
+   que o app abre (menos no #admin). Quem ainda não entrou vê a tela
+   de entrada. O cadastro vai para a planilha da Patrimônio SÓ se a
+   pessoa marcou "18 anos ou mais" (LGPD: menores não são repassados).
+   URL_LEADS = endereço /exec do Apps Script da planilha "Leads Meller Cup".
+   ============================================================ */
+const URL_LEADS = "";
+const CHAVE_ENTRADA = "mellercup-entrada-v1";
+const telaEntrada = document.getElementById("entrada");
+const telaTermos = document.getElementById("termos");
+let jaEntrou = false;
+try { jaEntrou = !!localStorage.getItem(CHAVE_ENTRADA); } catch (e) {}
+const ehAdmin = location.hash === "#admin";
+const precisaTime = !overlay.hidden;
+if (!ehAdmin && !jaEntrou){ overlay.hidden = true; telaEntrada.hidden = false; }
+if (!ehAdmin){
+  const ab = document.getElementById("abertura");
+  ab.hidden = false;
+  setTimeout(() => { ab.classList.add("saindo"); setTimeout(() => { ab.hidden = true; }, 500); }, 3000);
+}
+document.querySelectorAll(".abrir-termos").forEach(a => a.addEventListener("click", ev => {
+  ev.preventDefault(); telaTermos.hidden = false; telaTermos.scrollTop = 0;
+}));
+document.getElementById("btn-fechar-termos").addEventListener("click", () => { telaTermos.hidden = true; });
+const entCel = document.getElementById("ent-cel");
+entCel.addEventListener("input", () => {
+  const d = entCel.value.replace(/\D/g, "").slice(0, 11); let s = d;
+  if (d.length > 2) s = "(" + d.slice(0, 2) + ") " + d.slice(2);
+  if (d.length > 7) s = "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7);
+  entCel.value = s;
+});
+document.getElementById("form-entrada").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const nome = document.getElementById("ent-nome").value.trim().replace(/\s+/g, " ");
+  const cel = entCel.value.replace(/\D/g, "");
+  const maior18 = document.getElementById("ent-18").checked;
+  const aceite = document.getElementById("ent-termos").checked;
+  let erro = "";
+  if (nome.split(" ").length < 2) erro = "Digite nome e sobrenome.";
+  else if (cel.length < 10) erro = "Celular inválido. Use DDD + número.";
+  else if (!aceite) erro = "Para entrar, aceite os Termos de Uso.";
+  document.getElementById("ent-erro").textContent = erro;
+  if (erro) return;
+  if (maior18 && URL_LEADS){
+    /* text/plain + no-cors: o Apps Script recebe sem pedir permissão (CORS) ao navegador. */
+    fetch(URL_LEADS, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body: JSON.stringify({ nome, celular: cel, maior18, aceite }) }).catch(() => {});
+  }
+  try { localStorage.setItem(CHAVE_ENTRADA, new Date().toISOString()); } catch (e) {}
+  telaEntrada.hidden = true;
+  if (precisaTime) overlay.hidden = false;
+  render();
+});
 
 /* ============================================================
    ADMINISTRAÇÃO — abre em #admin, não aparece em nenhum menu
