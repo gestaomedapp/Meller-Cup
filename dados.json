@@ -1,7 +1,7 @@
 {
   "_leiame": "Meller Cup 3ª edição — sábado 05/12/2026, Arena Ferrari. Grupo A no Campo A, Grupo B no Campo B. Use a tela #admin para lançar placares, gols, cartões e pênaltis. Ids: pip Pipizudos FC, bro Brocha Juniors, mbj Meia Boca Juniors, cui Cuiudos, lhc Los Halcones, vdb Vasco da Brahma, nam NaMoral, cdb Coringas do Brioli.",
   "edicao": 3,
-  "atualizadoEm": "2026-12-05T17:52:10.927Z",
+  "atualizadoEm": "2026-12-05T17:53:07.259Z",
   "elencos": {
     "pip": [
       "Daniel Meller",
@@ -22,7 +22,8 @@
       "Rafael Gonçalves da Silva",
       "Joshua Guirado",
       "Felipe Martins Peixoto",
-      "Guilherme Sacoman Navarrete"
+      "Guilherme Sacoman Navarrete",
+      "João Víctor Morrone Lobo"
     ],
     "cdb": [
       "Gustavo Cariani Sylvestre",
@@ -491,17 +492,32 @@
     {
       "id": "j14",
       "fase": "semi",
-      "casa": null,
-      "fora": null,
+      "casa": "lhc",
+      "fora": "pip",
       "casaRotulo": "1º do Grupo B",
       "foraRotulo": "2º do Grupo A",
-      "golsCasa": null,
-      "golsFora": null,
-      "gols": [],
+      "golsCasa": 3,
+      "golsFora": 0,
+      "gols": [
+        {
+          "time": "lhc",
+          "jogador": "Lucas Augusto R Guirado"
+        },
+        {
+          "time": "lhc",
+          "jogador": "Lucas Augusto R Guirado"
+        },
+        {
+          "time": "lhc",
+          "jogador": "João Víctor Morrone Lobo"
+        }
+      ],
       "cartoes": [],
-      "status": "agendado",
+      "status": "encerrado",
       "dataHora": "2026-12-05T12:10:00-03:00",
-      "local": "Campo B"
+      "local": "Campo B",
+      "penaltisCasa": null,
+      "penaltisFora": null
     },
     {
       "id": "j15",
