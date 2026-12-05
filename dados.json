@@ -1,7 +1,7 @@
 {
   "_leiame": "Meller Cup 3ª edição — sábado 05/12/2026, Arena Ferrari. Grupo A no Campo A, Grupo B no Campo B. Use a tela #admin para lançar placares, gols, cartões e pênaltis. Ids: pip Pipizudos FC, bro Brocha Juniors, mbj Meia Boca Juniors, cui Cuiudos, lhc Los Halcones, vdb Vasco da Brahma, nam NaMoral, cdb Coringas do Brioli.",
   "edicao": 3,
-  "atualizadoEm": "2026-12-05T17:08:22.956Z",
+  "atualizadoEm": "2026-12-05T17:47:00.642Z",
   "elencos": {
     "pip": [
       "Daniel Meller",
@@ -18,7 +18,11 @@
     ],
     "lhc": [
       "Lucas Augusto R Guirado",
-      "Renan Bicudo"
+      "Renan Bicudo",
+      "Rafael Gonçalves da Silva",
+      "Joshua Guirado",
+      "Felipe Martins Peixoto",
+      "Guilherme Sacoman Navarrete"
     ],
     "cdb": [
       "Gustavo Cariani Sylvestre"
@@ -355,13 +359,51 @@
       "rodada": 6,
       "casa": "lhc",
       "fora": "vdb",
-      "golsCasa": null,
-      "golsFora": null,
-      "gols": [],
+      "golsCasa": 8,
+      "golsFora": 0,
+      "gols": [
+        {
+          "time": "lhc",
+          "jogador": "Lucas Augusto R Guirado"
+        },
+        {
+          "time": "lhc",
+          "jogador": "Lucas Augusto R Guirado",
+          "assistencia": "Renan Bicudo"
+        },
+        {
+          "time": "lhc",
+          "jogador": "Lucas Augusto R Guirado",
+          "assistencia": "Rafael Gonçalves da Silva"
+        },
+        {
+          "time": "lhc",
+          "jogador": "Lucas Augusto R Guirado"
+        },
+        {
+          "time": "lhc",
+          "jogador": "Rafael Gonçalves da Silva",
+          "assistencia": "Lucas Augusto R Guirado"
+        },
+        {
+          "time": "lhc",
+          "jogador": "Joshua Guirado"
+        },
+        {
+          "time": "lhc",
+          "jogador": "Felipe Martins Peixoto"
+        },
+        {
+          "time": "lhc",
+          "jogador": "Guilherme Sacoman Navarrete"
+        }
+      ],
       "cartoes": [],
-      "status": "agendado",
+      "status": "encerrado",
       "dataHora": "2026-12-05T11:20:00-03:00",
-      "local": "Campo B"
+      "local": "Campo B",
+      "penaltisCasa": null,
+      "penaltisFora": null
     },
     {
       "id": "j13",
