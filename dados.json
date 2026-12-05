@@ -1,7 +1,7 @@
 {
   "_leiame": "Meller Cup 3ª edição — sábado 05/12/2026, Arena Ferrari. Grupo A no Campo A, Grupo B no Campo B. Use a tela #admin para lançar placares, gols, cartões e pênaltis. Ids: pip Pipizudos FC, bro Brocha Juniors, mbj Meia Boca Juniors, cui Cuiudos, lhc Los Halcones, vdb Vasco da Brahma, nam NaMoral, cdb Coringas do Brioli.",
   "edicao": 3,
-  "atualizadoEm": "2026-12-05T17:48:34.000Z",
+  "atualizadoEm": "2026-12-05T17:50:15.540Z",
   "elencos": {
     "pip": [
       "Daniel Meller",
@@ -26,7 +26,10 @@
     ],
     "cdb": [
       "Gustavo Cariani Sylvestre",
-      "Leonardo Barbosa Quevedo"
+      "Leonardo Barbosa Quevedo",
+      "Nicholas Tadei Esteves",
+      "Gabriel Mezuram Previatti",
+      "Gabriel da Silva Defaveri"
     ],
     "nam": [
       "Nicolas Aquoti Gouveia Moreira",
@@ -269,13 +272,39 @@
       "rodada": 4,
       "casa": "vdb",
       "fora": "cdb",
-      "golsCasa": null,
-      "golsFora": null,
-      "gols": [],
+      "golsCasa": 0,
+      "golsFora": 5,
+      "gols": [
+        {
+          "time": "cdb",
+          "jogador": "Nicholas Tadei Esteves"
+        },
+        {
+          "time": "cdb",
+          "jogador": "Gabriel Mezuram Previatti",
+          "assistencia": "Nicholas Tadei Esteves"
+        },
+        {
+          "time": "cdb",
+          "jogador": "Leonardo Barbosa Quevedo",
+          "assistencia": "Nicholas Tadei Esteves"
+        },
+        {
+          "time": "cdb",
+          "jogador": "Gabriel da Silva Defaveri",
+          "assistencia": "Nicholas Tadei Esteves"
+        },
+        {
+          "time": "cdb",
+          "jogador": "Leonardo Barbosa Quevedo"
+        }
+      ],
       "cartoes": [],
-      "status": "agendado",
+      "status": "encerrado",
       "dataHora": "2026-12-05T10:00:00-03:00",
-      "local": "Campo B"
+      "local": "Campo B",
+      "penaltisCasa": null,
+      "penaltisFora": null
     },
     {
       "id": "j9",
