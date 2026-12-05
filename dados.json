@@ -1,7 +1,7 @@
 {
   "_leiame": "Meller Cup 3ª edição — sábado 05/12/2026, Arena Ferrari. Grupo A no Campo A, Grupo B no Campo B. Use a tela #admin para lançar placares, gols, cartões e pênaltis. Ids: pip Pipizudos FC, bro Brocha Juniors, mbj Meia Boca Juniors, cui Cuiudos, lhc Los Halcones, vdb Vasco da Brahma, nam NaMoral, cdb Coringas do Brioli.",
   "edicao": 3,
-  "atualizadoEm": "2026-12-05T13:17:17.983Z",
+  "atualizadoEm": "2026-12-05T14:06:27.212Z",
   "elencos": {
     "pip": [
       "Daniel Meller",
@@ -10,7 +10,10 @@
     ],
     "bro": [
       "João Vitor Preti da Silva",
-      "Renato Henrique Resende Bento"
+      "Renato Henrique Resende Bento",
+      "Vitor Vilhena",
+      "Marcos Paulo Maestri",
+      "Leonardo Henrique Carreira Gomes"
     ],
     "lhc": [
       "Lucas Augusto R Guirado",
@@ -24,6 +27,9 @@
       "Moises Amaral Alarcon",
       "Guilherme Dias Gaspar",
       "Eduardo de França Almeida"
+    ],
+    "mbj": [
+      "Kauã Gabriel Pereira"
     ]
   },
   "partidas": [
@@ -196,13 +202,34 @@
       "rodada": 4,
       "casa": "bro",
       "fora": "mbj",
-      "golsCasa": null,
-      "golsFora": null,
-      "gols": [],
+      "golsCasa": 3,
+      "golsFora": 1,
+      "gols": [
+        {
+          "time": "bro",
+          "jogador": "Vitor Vilhena"
+        },
+        {
+          "time": "bro",
+          "jogador": "Marcos Paulo Maestri",
+          "assistencia": "Bruno Antonio Miguel Soria Toniolo"
+        },
+        {
+          "time": "bro",
+          "jogador": "Leonardo Henrique Carreira Gomes",
+          "assistencia": "Gustavo Carniel Diniz de Souza"
+        },
+        {
+          "time": "mbj",
+          "jogador": "Kauã Gabriel Pereira"
+        }
+      ],
       "cartoes": [],
-      "status": "agendado",
+      "status": "encerrado",
       "dataHora": "2026-12-05T10:00:00-03:00",
-      "local": "Campo A"
+      "local": "Campo A",
+      "penaltisCasa": null,
+      "penaltisFora": null
     },
     {
       "id": "j8",
