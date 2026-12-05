@@ -850,6 +850,8 @@ html,body{overflow-x:hidden}
 #termos .txt p,#termos .txt li{font-size:13.5px;line-height:1.6;color:var(--muted)}
 #termos .txt .dest{border:1px solid rgba(197,155,71,.4);background:var(--red-soft);border-radius:10px;padding:12px 14px;margin-top:10px}
 #termos .txt .dest p{color:var(--text);margin:0}
+.elenco-linha.tecnico{border-top:1px dashed var(--line-solid);margin-top:4px}
+.elenco-linha.tecnico .num-camisa{color:var(--gold);font-weight:800}
 </style>
 </head>
 <body>
@@ -1040,11 +1042,14 @@ const ELENCO_FIXO = {
   bro: ["Vitor Vilhena", "Murilo Adriano Gonçalves", "Gustavo Carniel Diniz de Souza", "Pedro Henrique Salazar Faleiros", "Wanderley Gabriel Zaneli Marones", "Leonardo Henrique Carreira Gomes", "João Vitor Preti da Silva", "Gustavo Henrique Cavalheiro Betim", "Luís Guilherme Barbieri Bogo", "Marcos Paulo Maestri", "Giovanni Dias Goffi", "Bruno Antonio Miguel Soria Toniolo", "Renato Henrique Resende Bento", "Jonathan Eduardo de Almeida", "Luís Augusto Aguiar Melani", "Rafael Razente"],
   mbj: ["Matheus Ribeiro Santos", "Pietro Borim Berbert", "Kenzo Tanaka Tomita", "Kauã Gabriel Pereira", "Mishael Dass", "Daniel Gomes", "Kadu Martins", "Pedro Piloto", "Arthur Ribeiro Fonceca", "Joao Vinícius de Oliveira", "Matheus Henrique de Lima Santos", "Gustavo Azarias Quilici"],
   cui: ["Giovanni de Oliveira", "Victor André Carnelossi", "Raphael Ken Iihoshi", "Rafael Costa Grava", "Thiago Henrique Fernandes", "Ramon Veiga Romanichen", "Davi Gomes", "Felipe Duarte Milleo Consulim", "Guilherme Franco de Oliveira", "Eduardo Souza Salvadego", "Lucas Canselo", "Renan Elias do Prado de Souza", "Giovani Vieira Manoel"],
-  lhc: ["Douglas Meller Guirado", "Guilherme Henrique Beitum Barbosa", "Guilherme Sacoman Navarrete", "João Gabriel Andreazzi Máximo", "Willian Andrade", "Ricardo Augusto Guirado", "Diogo Movio Schmeiske Ruivo", "Diego Henrique Povidaiko", "Joshua Guirado", "Renan Bicudo", "Felipe Martins Peixoto", "Felipe Falaschi Cadedo", "João Víctor Morrone Lobo", "Lucas Augusto R Guiradk", "Rafael Gonçalves da Silva", "Gustavo Boreli de Lima"],
+  lhc: ["Douglas Meller Guirado", "Guilherme Henrique Beitum Barbosa", "Guilherme Sacoman Navarrete", "João Gabriel Andreazzi Máximo", "Willian Andrade", "Ricardo Augusto Guirado", "Diogo Movio Schmeiske Ruivo", "Diego Henrique Povidaiko", "Joshua Guirado", "Renan Bicudo", "Felipe Martins Peixoto", "Felipe Falaschi Cadedo", "João Víctor Morrone Lobo", "Lucas Augusto R Guirado", "Rafael Gonçalves da Silva", "Gustavo Boreli de Lima"],
   vdb: ["Leandro Cordiolli da Silva", "Sergio Passos", "Gustavo Yuji Miyamoto Nedopetalski", "Richard Eduardo Quintino da Silva", "Rodrigo Garcia Duarte", "Alisson Rodrigo Graboscki", "Rafael Senhorini Bigliazzi", "Hugo Henrique Souza Duarte", "Victor Hugo Morais Pinho", "Guilherme Cardoso de Campos", "Eduardo dos Santos", "Kenedy Eduardo Novaes Fiuza da Silva", "Willian Pimenta", "Gustavo Carraro Buosi"],
   nam: ["Henrique Urdiales Men", "João Victor Sela Longhini", "Guilherme Serpa Andriani Pires", "Nicolas Aquoti Gouveia Moreira", "Felipe Sela Longhini", "Moises Amaral Alarcon", "Vitor Keiji Alves Watanabe", "Paulo Eduardo Prates Dainez", "João Vitor Contim Mantovani", "Guilherme Dias Gaspar", "Julio Santos", "Muryllo Vieira Mota", "Vitor Porto Oliveira", "Eduardo de França Almeida"],
   cdb: ["João Pedro Brioli Vieira", "Bernardo Estece", "Nicholas Tadei Esteves", "Papa Sadio Ndiaye", "Felipe Polido Feijolli", "Luiz Felipe Lugo de Andrade", "Leonardo Barbosa Quevedo", "Gabriel Mezuram Previatti", "Gustavo Cariani Sylvestre", "Murilo Volpato", "Gabriel da Silva Defaveri", "Kauã Yudi Hase Spigar"],
 };
+/* Comissão técnica (não entra na lista de jogadores nem no lançamento de gols). */
+const TECNICOS = { mbj: "Fabinho" };
+
 const PAPEIS = {
   "pip|Davi de Mello Lima Meller Silva":"C", "pip|Gabriel Souza Carvalho":"G",
   "nam|Henrique Urdiales Men":"C", "nam|Guilherme Serpa Andriani Pires":"G",
@@ -2003,6 +2008,10 @@ function viewElenco(id, lista){
       </span>
       <span class="marca-gols${j.gols ? "" : " zero"}">${j.gols}${ICONE_GOL}</span>
     </div>`).join("")}
+    ${TECNICOS[id] ? `<div class="elenco-linha tecnico">
+      <span class="num-camisa">T</span>
+      <span class="quem"><span class="a">${esc(TECNICOS[id])}<span class="papel">Técnico</span></span></span>
+    </div>` : ""}
     ${total === 0 ? `<div class="aviso"><span>Ninguém marcou ainda nesta edição.</span></div>` : ""}`;
 }
 
