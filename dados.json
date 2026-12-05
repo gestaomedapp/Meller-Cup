@@ -1,7 +1,7 @@
 {
   "_leiame": "Meller Cup 3ª edição — sábado 05/12/2026, Arena Ferrari. Grupo A no Campo A, Grupo B no Campo B. Use a tela #admin para lançar placares, gols, cartões e pênaltis. Ids: pip Pipizudos FC, bro Brocha Juniors, mbj Meia Boca Juniors, cui Cuiudos, lhc Los Halcones, vdb Vasco da Brahma, nam NaMoral, cdb Coringas do Brioli.",
   "edicao": 3,
-  "atualizadoEm": "2026-12-05T14:06:27.212Z",
+  "atualizadoEm": "2026-12-05T14:09:48.044Z",
   "elencos": {
     "pip": [
       "Daniel Meller",
@@ -29,7 +29,11 @@
       "Eduardo de França Almeida"
     ],
     "mbj": [
-      "Kauã Gabriel Pereira"
+      "Kauã Gabriel Pereira",
+      "Mishael Dass"
+    ],
+    "cui": [
+      "Guilherme Franco de Oliveira"
     ]
   },
   "partidas": [
@@ -157,13 +161,35 @@
       "rodada": 3,
       "casa": "mbj",
       "fora": "cui",
-      "golsCasa": null,
-      "golsFora": null,
-      "gols": [],
+      "golsCasa": 3,
+      "golsFora": 1,
+      "gols": [
+        {
+          "time": "mbj",
+          "jogador": "Kauã Gabriel Pereira",
+          "assistencia": "Joao Vinícius de Oliveira"
+        },
+        {
+          "time": "mbj",
+          "jogador": "Kauã Gabriel Pereira",
+          "assistencia": "Matheus Ribeiro Santos"
+        },
+        {
+          "time": "mbj",
+          "jogador": "Mishael Dass",
+          "assistencia": "Kadu Martins"
+        },
+        {
+          "time": "cui",
+          "jogador": "Guilherme Franco de Oliveira"
+        }
+      ],
       "cartoes": [],
-      "status": "agendado",
+      "status": "encerrado",
       "dataHora": "2026-12-05T09:20:00-03:00",
-      "local": "Campo A"
+      "local": "Campo A",
+      "penaltisCasa": null,
+      "penaltisFora": null
     },
     {
       "id": "j6",
