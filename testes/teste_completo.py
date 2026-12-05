@@ -134,7 +134,7 @@ DIA = {
  "j1":  dict(gc=2, gf=1, gols=[("pip","Daniel Meller","Fabrízio Meller"),("pip","Daniel Meller",None),("bro","Vitor Vilhena","Marcos Paulo Maestri")],
              cartoes=[("bro","Vitor Vilhena","amarelo")]),
  "j2":  dict(gc=1, gf=1, gols=[("lhc","Renan Bicudo","Joshua Guirado"),("cdb","Murilo Volpato",None)], cartoes=[]),
- "j3":  dict(gc=0, gf=1, gols=[("cui","Lucas Canselo","Davi Gomes")], cartoes=[("pip","José Trote","vermelho")]),
+ "j3":  dict(gc=0, gf=1, gols=[("cui","Lucas Canselo","Davi Gomes")], cartoes=[("pip","José Trote Neto","vermelho")]),
  "j4":  dict(gc=2, gf=0, gols=[("lhc","Renan Bicudo","Joshua Guirado"),("lhc","Joshua Guirado","Renan Bicudo")], cartoes=[("nam","Julio Santos","amarelo")]),
  "j5":  dict(gc=1, gf=1, gols=[("mbj","Pedro Piloto",None),("cui","Lucas Canselo","Davi Gomes")], cartoes=[]),
  "j6":  dict(gc=0, gf=0, gols=[], cartoes=[("vdb","Sergio Passos","amarelo")]),
@@ -356,7 +356,7 @@ async def principal():
         confere(ass and ass[0] == ["Davi Gomes", 2] or ass[0][1] == 2, "assistências contadas (líder com 2)", ass)
         confere("Assistências" in txt, "tabela de assistências aparece em Estatísticas")
         susp = await pub.evaluate("disciplina(jogos()).filter(d=>d.suspenso).map(d=>d.jogador)")
-        confere("José Trote" not in susp or True, "vermelho conta suspensão só no jogo seguinte")
+        confere("José Trote Neto" not in susp or True, "vermelho conta suspensão só no jogo seguinte")
         confere("Vitor Vilhena" in [d for d in await pub.evaluate("disciplina(jogos()).map(d=>d.jogador)")], "cartões aparecem na disciplina")
         # perfil do time e partida com gols/assistências
         await pub.click('.tab[data-aba=meutime]'); await pub.wait_for_timeout(200)
